@@ -21,21 +21,26 @@ import StepContent from "@/app/ui/components/step-content";
 
 type WizardStepType = 1 | 2 | 3;
 
+interface GuardCreationWizardProps {
+  guardChiefs: UserType[];
+  delegations: DelegationType[];
+  ambulances: CustomOptions[];
+  drivers: UserType[];
+  paramedicals: UserType[];
+  defaultDelegationId?: string;
+  defaultGuardChiefId?: string;
+  onClose?: () => void;
+}
 export default function GuardCreationWizard({
   guardChiefs,
   delegations,
   ambulances,
   drivers,
   paramedicals,
+  defaultDelegationId,
+  defaultGuardChiefId,
   onClose,
-}: {
-  guardChiefs: UserType[];
-  delegations: DelegationType[];
-  ambulances: CustomOptions[];
-  drivers: UserType[];
-  paramedicals: UserType[];
-  onClose?: () => void;
-}) {
+}: GuardCreationWizardProps) {
   // (Component) Asistente de creación de guardias - [CSR]
 
   const [currentStep, setCurrentStep] = useState<WizardStepType>(1);
@@ -172,6 +177,8 @@ export default function GuardCreationWizard({
             guardChiefs={guardChiefs}
             delegations={delegations}
             onGuardCreated={handleGuardCreated}
+            defaultDelegationId={defaultDelegationId}
+            defaultGuardChiefId={defaultGuardChiefId}
             existingGuard={guard || undefined}
             existingDisplayInfo={guardDisplayInfo}
           />

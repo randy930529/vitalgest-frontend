@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState, useEffect, useMemo, useState } from "react";
-import toast from "react-hot-toast";
 import { SaveIcon } from "@/app/ui/components/icons";
 import {
   CustomOptions,
@@ -16,6 +15,7 @@ import GuardInfoCard, {
   GuardDisplayInfo,
 } from "@/app/ui/dashboard/guards/create/guard-info-card";
 import { FormDatepicker, FormSelect } from "@/app/ui/dashboard/form-fields";
+import { useFormNotifications } from "@/app/lib/hooks/useFormNotifications";
 
 interface GuardCreationStepProps {
   guardChiefs: UserType[];
@@ -23,6 +23,8 @@ interface GuardCreationStepProps {
   onGuardCreated: (guard: GuardType, displayInfo?: GuardDisplayInfo) => void;
   existingGuard?: GuardType;
   existingDisplayInfo?: GuardDisplayInfo;
+  defaultDelegationId?: string;
+  defaultGuardChiefId?: string;
 }
 
 export default function GuardCreationStep({
@@ -31,6 +33,8 @@ export default function GuardCreationStep({
   onGuardCreated,
   existingGuard,
   existingDisplayInfo,
+  defaultDelegationId,
+  defaultGuardChiefId,
 }: GuardCreationStepProps) {
   // (Component) Paso 1: Crear guardia - [CSR]
 
@@ -50,17 +54,15 @@ export default function GuardCreationStep({
     return () => clearTimeout(timeoutId);
   }, []);
 
-  useEffect(() => {
-    if (state.guard) {
-      toast.success(state.message || "Guardia creada exitosamente");
-      onGuardCreated(state.guard, guardDisplayInfo);
-    }
-  }, [state.guard, state.message, onGuardCreated, guardDisplayInfo]);
-
-  useEffect(() => {
-    state.errors?.success &&
-      state.errors?.success.map((error: string) => toast.error(error));
-  }, [state.errors?.success]);
+  useFormNotifications({
+    state,
+    onClose: () => {},
+    onSuccess: () => {
+      if (state.guard) {
+        onGuardCreated(state.guard, guardDisplayInfo);
+      }
+    },
+  });
 
   const captureDisplayInfo = (event: React.FormEvent<HTMLFormElement>) => {
     const form = event.currentTarget;
@@ -105,6 +107,8 @@ export default function GuardCreationStep({
             <DelegationGuardChiefSelector
               delegations={delegations}
               guardChiefs={guardChiefs}
+              defaultDelegationId={defaultDelegationId}
+              defaultGuardChiefId={defaultGuardChiefId}
               state={state}
             />
 
@@ -150,6 +154,8 @@ export default function GuardCreationStep({
 
 interface DelegationGuardChiefSelectorProps {
   delegations: DelegationType[];
+  defaultDelegationId?: string;
+  defaultGuardChiefId?: string;
   guardChiefs: UserType[];
   state: GuardState;
 }
@@ -158,12 +164,14 @@ export function DelegationGuardChiefSelector({
   delegations,
   guardChiefs,
   state,
+  defaultDelegationId,
+  defaultGuardChiefId,
 }: DelegationGuardChiefSelectorProps) {
   const [delegationId, setDelegation] = useState(
-    state.guard?.delegation?.id || "",
+    defaultDelegationId || state.guard?.delegation?.id || "",
   );
   const [guardChiefId, setGuardChief] = useState(
-    state.guard?.guardChief?.id || "",
+    defaultGuardChiefId || state.guard?.guardChief?.id || "",
   );
 
   const selectedGuardChiefs = () =>
@@ -212,6 +220,7 @@ export function DelegationGuardChiefSelector({
         handleOption={handleOption}
         defaultValue={delegationId}
         errors={state.errors?.delegationId}
+        disabled={!!defaultDelegationId}
         required
       />
 
@@ -223,7 +232,7 @@ export function DelegationGuardChiefSelector({
         options={guardChiefsDelegations}
         handleOption={(name, value) => setGuardChief(value)}
         errors={state.errors?.guardChief}
-        disabled={!delegationId}
+        disabled={!delegationId || !!defaultGuardChiefId}
         required
       />
     </>

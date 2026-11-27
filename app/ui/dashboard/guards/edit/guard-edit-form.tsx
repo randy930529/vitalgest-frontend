@@ -22,6 +22,7 @@ export default function GuardEditForm({
     AmbulanceType[],
     DelegationType[],
     [UserType[], UserType[], UserType[]],
+    boolean,
   ];
 }) {
   // (Component) Formulario de edicion de guardias - [CSR]
@@ -35,6 +36,7 @@ export default function GuardEditForm({
     ambulances,
     delegations,
     [guardChiefs, drivers, paramedicals],
+    isAdmin,
   ] = data;
 
   if (!guard) {
@@ -67,6 +69,7 @@ export default function GuardEditForm({
           paramedicals={paramedicals}
           currentGuard={guard}
           currentShifts={shifts}
+          isAdmin={isAdmin}
           onClose={() => router.push(goBack)}
         />
       </div>

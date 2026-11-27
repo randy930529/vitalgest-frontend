@@ -92,7 +92,6 @@ export default async function GuardsPage({
           WrappedComponent={GuardsTable}
           readonly={readonly}
           route="/history/guards"
-          userRole={user.role}
         />
       </Suspense>
     </section>

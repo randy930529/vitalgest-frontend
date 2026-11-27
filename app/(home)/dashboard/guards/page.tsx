@@ -27,13 +27,6 @@ export default async function GuardsPage({
   searchParams: Promise<QueryParamsType>;
 }) {
   // (Página) Gestionar guardias - [SSR]
-  const session = await getSession();
-  if (!session) {
-    redirect("/login");
-  }
-
-  const userRole = session.user?.role;
-  const isAdmin = ROLE_MANAGER.isAdmin(userRole);
 
   const { page, display } = await searchParams;
   const params = getPaginationParams(Number(page), Number(display));
@@ -43,7 +36,7 @@ export default async function GuardsPage({
       fetchGuards(params),
       fetchAmbulances().then((result) => result.data),
       fetchDelegations().then((result) => result.data),
-      fetchStaffMembers(session.user?.delegationId, isAdmin),
+      fetchStaffMembers("", true),
     ]);
 
   return (
@@ -65,8 +58,6 @@ export default async function GuardsPage({
         <WrapperTable
           fetchData={fetchGuardsGuardChiefsAndDelegations}
           WrappedComponent={GuardsTable}
-          readonly={!isAdmin}
-          userRole={userRole}
         />
       </Suspense>
     </section>

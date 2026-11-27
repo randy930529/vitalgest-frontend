@@ -64,6 +64,7 @@ export default async function EditGuardPage(props: {
               paramedicals,
             ],
       ),
+      isAdmin,
     ]);
 
   return (
