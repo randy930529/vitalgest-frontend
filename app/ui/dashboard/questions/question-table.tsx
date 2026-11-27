@@ -33,12 +33,14 @@ const customHeaders = [
 
 export default function QuestionTable({
   data,
+  isSuperUser,
 }: {
   data: [
     PaginatedResult<ChecklistQuestionsType>,
     QuestionCategoryType[],
     QuestionSubcategoryType[],
   ];
+  isSuperUser?: boolean;
 }) {
   // (Component) Tabla interactiva de preguntas - [CSR]
 
@@ -54,29 +56,33 @@ export default function QuestionTable({
   return (
     <main className={clsx(STYLES.mainTable)}>
       <Filters>
-        {selectedIds.length > 0 && (
-          <TableActionDeleteAllSelected
-            selectedIds={selectedIds}
-            actionDelete={async (ids: string[]) => {
-              return runBulkDeleteWithFeedback({
-                ids,
-                deleteAction: deleteQuestion,
-                setFailedSelection: setSelectedIds,
-                pluralLabel: "pregunta(s)",
-                singularLabel: "la pregunta",
-              });
-            }}
-          />
-        )}
-        <ModalTrigger
-          title="Crear Pregunta"
-          modelContent={
-            <ModalComponent
-              categories={categories}
-              subcategories={subcategories}
+        {isSuperUser && (
+          <>
+            {selectedIds.length > 0 && (
+              <TableActionDeleteAllSelected
+                selectedIds={selectedIds}
+                actionDelete={async (ids: string[]) => {
+                  return runBulkDeleteWithFeedback({
+                    ids,
+                    deleteAction: deleteQuestion,
+                    setFailedSelection: setSelectedIds,
+                    pluralLabel: "pregunta(s)",
+                    singularLabel: "la pregunta",
+                  });
+                }}
+              />
+            )}
+            <ModalTrigger
+              title="Crear Pregunta"
+              modelContent={
+                <ModalComponent
+                  categories={categories}
+                  subcategories={subcategories}
+                />
+              }
             />
-          }
-        />
+          </>
+        )}
       </Filters>
       <p className="px-4 py-2 text-xs text-slate-500" aria-live="polite">
         {selectedIds.length > 0
@@ -119,9 +125,11 @@ export default function QuestionTable({
                   {header.label}
                 </th>
               ))}
-              <th scope="col" className="px-4 py-3 text-right">
-                Acciones
-              </th>
+              {isSuperUser && (
+                <th scope="col" className="px-4 py-3 text-right">
+                  Acciones
+                </th>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -152,17 +160,19 @@ export default function QuestionTable({
                 <td className="px-4 py-3.5">
                   {CHECKLIST_RESPONSE_TYPES[question.type_response]}
                 </td>
-                <TableActions>
-                  <TableActionEdit
-                    editLink={`/dashboard/questions/${question.id}/edit`}
-                  />
-                  <TableActionDelete
-                    id={question.id}
-                    title="Eliminar Pregunta"
-                    question={`¿Está seguro que desea eliminar la pregunta: ${question.question}?`}
-                    actionDelete={deleteQuestion}
-                  />
-                </TableActions>
+                {isSuperUser && (
+                  <TableActions>
+                    <TableActionEdit
+                      editLink={`/dashboard/questions/${question.id}/edit`}
+                    />
+                    <TableActionDelete
+                      id={question.id}
+                      title="Eliminar Pregunta"
+                      question={`¿Está seguro que desea eliminar la pregunta: ${question.question}?`}
+                      actionDelete={deleteQuestion}
+                    />
+                  </TableActions>
+                )}
               </tr>
             ))}
           </tbody>
