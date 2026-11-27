@@ -1,14 +1,11 @@
 import { Suspense } from "react";
 import { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { QueryParamsType } from "@/app/lib/definitions";
 import { fetchGuards } from "@/app/lib/data/guards";
 import { fetchAmbulances } from "@/app/lib/data/ambulances";
 import { fetchStaffMembers } from "@/app/lib/data/users";
 import { fetchDelegations } from "@/app/lib/data/delegations";
-import { ROLE_MANAGER } from "@/app/lib/config/constants";
 import { getPaginationParams } from "@/app/lib/utils";
-import { getSession } from "@/app/lib/dal";
 import Breadcrumbs from "@/app/ui/breadcrumbs";
 import GuardsTable from "@/app/ui/dashboard/guards/guards-table";
 import {
