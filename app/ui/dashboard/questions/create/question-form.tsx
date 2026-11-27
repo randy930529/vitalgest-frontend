@@ -28,6 +28,7 @@ export default function QuestionForm({
   const [showCategoryForm, setShowCategoryForm] = useState(false);
   const [showSubcategoryForm, setShowSubcategoryForm] = useState(false);
   const [isStepContentVisible, setIsStepContentVisible] = useState(false);
+  const [categoryId, setCategoryId] = useState("");
 
   useEffect(() => {
     setIsStepContentVisible(false);
@@ -46,6 +47,8 @@ export default function QuestionForm({
           subcategories={subcategories}
           setShowCategoryForm={setShowCategoryForm}
           setShowSubcategoryForm={setShowSubcategoryForm}
+          categoryId={categoryId}
+          setCategoryId={setCategoryId}
         />
       ),
     },
@@ -68,6 +71,7 @@ export default function QuestionForm({
           </h3>
           <SubcategoryForm
             categories={categories}
+            categoryId={categoryId}
             onClose={() => setShowSubcategoryForm(false)}
           />
         </StepContent>
@@ -87,17 +91,20 @@ export default function QuestionForm({
 function CustomFiles({
   categories = [],
   subcategories = [],
+  categoryId,
   state,
+  setCategoryId,
   setShowCategoryForm,
   setShowSubcategoryForm,
 }: {
   categories?: QuestionCategoryType[];
   subcategories?: QuestionSubcategoryType[];
+  categoryId?: string;
   state?: QuestionState;
+  setCategoryId: (id: string) => void;
   setShowCategoryForm?: (show: boolean) => void;
   setShowSubcategoryForm?: (show: boolean) => void;
 }) {
-  const [categoryId, setCategoryId] = useState("");
   const subcategoryOptions = useMemo(
     () => [
       { id: "", value: "", label: "Sin subcategoría" },
@@ -118,11 +125,14 @@ function CustomFiles({
         name="categoryId"
         title="Categoría"
         required
-        options={categories.map((category) => ({
-          id: category.id,
-          value: category.id,
-          label: category.name,
-        }))}
+        options={[
+          { id: "", value: "", label: "Seleccione una categoría" },
+          ...categories.map((category) => ({
+            id: category.id,
+            value: category.id,
+            label: category.name,
+          })),
+        ]}
         errors={state?.errors?.categoryId}
         handleOption={(_, value) => setCategoryId(value)}
         handlePin={() => {
