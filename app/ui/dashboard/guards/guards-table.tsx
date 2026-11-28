@@ -209,6 +209,7 @@ export default function GuardsTable({
                     title="Detalles de la Guardia"
                     readonly={!!readonly}
                     currentUserRole={userRole || ""}
+                    currentUserId={isAdmin ? undefined : userId}
                   />
                   {!readonly && (
                     <>

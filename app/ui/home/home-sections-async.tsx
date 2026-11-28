@@ -43,7 +43,11 @@ export async function CurrentGuardSection({ user }: { user: UserType }) {
       </header>
 
       {inlineGuard ? (
-        <GuardStats guard={inlineGuard} currentUserRole={user.role} />
+        <GuardStats
+          guard={inlineGuard}
+          currentUserRole={user.role}
+          currentUserId={user.id}
+        />
       ) : (
         <EmptyStateCard
           title="No tienes una guardia en curso."
