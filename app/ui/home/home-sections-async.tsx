@@ -12,9 +12,13 @@ import { UserType } from "@/app/lib/definitions";
 import { closeGuard } from "@/app/lib/actions/guard";
 import { ROLE_MANAGER } from "@/app/lib/config/constants";
 import { formatDateToDDMMYYYY } from "@/app/lib/utils";
+import { fetchUserMe } from "@/app/lib/data/users";
 import { getHomeGuardData } from "@/app/ui/home/home-guard-data";
 
-export async function FirstStepsSection({ user }: { user: UserType }) {
+export async function FirstStepsSection({ gridArea }: { gridArea?: string }) {
+  const user = await fetchUserMe();
+  if (!user) return null;
+
   const [guards] = await getHomeGuardData(user);
   const canCheckAmbulance = ROLE_MANAGER.accessChlAmbulance(user.role, [
     "head_guard",
@@ -45,22 +49,24 @@ export async function FirstStepsSection({ user }: { user: UserType }) {
     },
     {
       label: "Completar checklist",
-      completed: guards.data.some((guard) =>
-        guard.shifts.some((shift) => {
-          const applicableChecklists = [
-            ...(canCheckAmbulance
-              ? [Boolean(shift.checklistAmbulance?.sign_recipient_path)]
-              : []),
-            ...(canCheckSupplies
-              ? [Boolean(shift.checklistSupplies?.sign_recipient_path)]
-              : []),
-          ];
+      completed: guards.data.some(
+        (guard) =>
+          guard.state === "Cerrada" ||
+          guard.shifts.some((shift) => {
+            const applicableChecklists = [
+              ...(canCheckAmbulance
+                ? [Boolean(shift.checklistAmbulance?.sign_recipient_path)]
+                : []),
+              ...(canCheckSupplies
+                ? [Boolean(shift.checklistSupplies?.sign_recipient_path)]
+                : []),
+            ];
 
-          return (
-            applicableChecklists.length > 0 &&
-            applicableChecklists.every(Boolean)
-          );
-        }),
+            return (
+              applicableChecklists.length > 0 &&
+              applicableChecklists.every(Boolean)
+            );
+          }),
       ),
       href: ROLE_MANAGER.isHeadGuard(user.role)
         ? "/history/guards"
@@ -68,12 +74,12 @@ export async function FirstStepsSection({ user }: { user: UserType }) {
     },
     {
       label: "Registrar insumos",
-      completed: guards.data.some((guard) =>
-        guard.shifts.some(
-          (shift) =>
-            Boolean(shift.checklistSupplies?.sign_recipient_path) ||
-            Boolean(shift.checklistSupplies?.answers?.length),
-        ),
+      completed: guards.data.some(
+        (guard) =>
+          guard.state === "Cerrada" ||
+          guard.shifts.some((shift) =>
+            Boolean(shift.checklistSupplies?.sign_recipient_path),
+          ),
       ),
       href: ROLE_MANAGER.isHeadGuard(user.role)
         ? "/history/guards"
@@ -88,7 +94,7 @@ export async function FirstStepsSection({ user }: { user: UserType }) {
   return (
     <section
       aria-labelledby="first-steps-title"
-      className="rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] sm:p-5"
+      className={`${gridArea} rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] sm:p-5`}
     >
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -183,7 +189,13 @@ export async function FirstStepsSection({ user }: { user: UserType }) {
   );
 }
 
-export async function OperationalStatusSection({ user }: { user: UserType }) {
+export async function OperationalStatusSection({
+  user,
+  gridArea,
+}: {
+  user: UserType;
+  gridArea?: string;
+}) {
   const [userGuards, activeGuard] = await getHomeGuardData(user);
   const shiftMe = activeGuard?.shifts.find(
     ({ driver, paramedical }) =>
@@ -284,7 +296,7 @@ export async function OperationalStatusSection({ user }: { user: UserType }) {
       <section
         id="guardia-curso-title"
         aria-labelledby="operational-status-title"
-        className={`rounded-2xl border p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] sm:p-5 ${
+        className={`${gridArea} rounded-2xl border p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] sm:p-5 ${
           hasActiveGuard
             ? "border-emerald-200 bg-emerald-50/70"
             : "border-rose-200 bg-rose-50/70"
