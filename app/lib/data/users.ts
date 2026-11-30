@@ -63,7 +63,21 @@ export async function fetchUserById(id: string): Promise<UserType | undefined> {
   try {
     const endPoint = `/api/adm/get/user/${id}`;
 
-    const dataFetching = new DataFetch<UserType>(endPoint, true);
+    const dataFetching = new DataFetch<UserType>(endPoint);
+    const user = await dataFetching.getOne();
+
+    return user;
+  } catch (error) {
+    console.log("Database Error:", error);
+    return;
+  }
+}
+
+export async function fetchUserMe(): Promise<UserType | undefined> {
+  try {
+    const endPoint = `/api/user/me`;
+
+    const dataFetching = new DataFetch<UserType>(endPoint);
     const user = await dataFetching.getOne();
 
     return user;
