@@ -166,7 +166,11 @@ function GuardDetail({
                   </div>
                 </div>
                 <div className="flex gap-4 flex-wrap">
-                  {accessChlSupplies(currentUserRole, ["head_guard"]) && (
+                  {accessChlSupplies(currentUserRole, [
+                    "admin",
+                    "general_admin",
+                    "head_guard",
+                  ]) && (
                     <ChecklistCard
                       key={chkSupplies?.id || "chkSupplies"}
                       typeChecklist="supplies"
@@ -176,7 +180,11 @@ function GuardDetail({
                       readonly={isHeadGuard(currentUserRole) || readonly}
                     />
                   )}
-                  {accessChlAmbulance(currentUserRole, ["head_guard"]) && (
+                  {accessChlAmbulance(currentUserRole, [
+                    "admin",
+                    "general_admin",
+                    "head_guard",
+                  ]) && (
                     <ChecklistCard
                       key={chkAmbulance?.id || "chkAmbulancia"}
                       typeChecklist="ambulance"
