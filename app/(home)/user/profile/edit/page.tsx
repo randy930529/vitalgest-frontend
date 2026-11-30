@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { getSession } from "@/app/lib/dal";
 import { UserType } from "@/app/lib/definitions";
 import { fetchDelegationById } from "@/app/lib/data/delegations";
-import { fetchUserById } from "@/app/lib/data/users";
+import { fetchUserMe } from "@/app/lib/data/users";
 import { createSignatureURL } from "@/app/lib/utils";
 import { ROLE_MANAGER } from "@/app/lib/config/constants";
 import Breadcrumbs from "@/app/ui/breadcrumbs";
@@ -34,22 +34,20 @@ export default async function EditProfilePage() {
       />
 
       <Suspense fallback={<ProfileEditSkeleton />}>
-        <LoadUserInfo id={session.user.id} WrappedComponent={ProfileForm} />
+        <LoadUserInfo WrappedComponent={ProfileForm} />
       </Suspense>
     </div>
   );
 }
 
 async function LoadUserInfo({
-  id,
   WrappedComponent,
 }: {
-  id: string;
   WrappedComponent: React.ComponentType<{
     user: UserType;
   }>;
 }) {
-  const user = await fetchUserById(id);
+  const user = await fetchUserMe();
   if (!user) notFound();
 
   if (!user.delegation.name) {
