@@ -40,6 +40,7 @@ export default async function EditGuardPage(props: {
       fetchAmbulances().then((result) => result.data),
       fetchDelegations().then((result) => result.data),
       fetchStaffMembers(session.user?.delegationId, isAdmin),
+      isAdmin,
     ]);
 
   return (

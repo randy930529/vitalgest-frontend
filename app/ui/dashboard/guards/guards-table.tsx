@@ -40,8 +40,11 @@ const customHeaders = [
 export default function GuardsTable({
   data,
   readonly,
-  userRole: currentUserRole,
+  userRole,
   route,
+  userId,
+  isAdmin,
+  delegationId,
 }: {
   data: [
     PaginatedResult<GuardType>,
@@ -51,7 +54,10 @@ export default function GuardsTable({
   ];
   readonly?: boolean;
   route?: string;
+  userId?: string;
   userRole?: string;
+  isAdmin?: boolean;
+  delegationId?: string;
 }) {
   // (Component) Lista de guardias existentes - [CSR]
 
@@ -102,6 +108,8 @@ export default function GuardsTable({
                 ambulances={customAmbulances}
                 drivers={drivers}
                 paramedicals={paramedicals}
+                defaultGuardChiefId={isAdmin ? undefined : userId}
+                defaultDelegationId={isAdmin ? undefined : delegationId}
               />
             }
           />
@@ -200,7 +208,8 @@ export default function GuardsTable({
                     guard={guard}
                     title="Detalles de la Guardia"
                     readonly={!!readonly}
-                    currentUserRole={currentUserRole || ""}
+                    currentUserRole={userRole || ""}
+                    currentUserId={isAdmin ? undefined : userId}
                   />
                   {!readonly && (
                     <>

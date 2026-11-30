@@ -6,8 +6,11 @@ import { DelegationInfoCard } from "@/app/ui/dashboard/cards";
 
 export default async function Banner({ user }: { user: UserType }) {
   return (
-    <section className="relative isolate px-3 sm:px-5 md:gap-8" role="banner">
-      <div className="flex justify-between gap-3 w-full">
+    <section
+      className="relative isolate px-3 hidden sm:px-5 md:gap-8 md:block"
+      role="banner"
+    >
+      <div className="flex flex-col justify-between gap-3 w-full md:flex-row">
         <div className="pt-6 sm:pt-8">
           <h2 className="text-2xl font-semibold tracking-tight">
             Hola, {user.name}

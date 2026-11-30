@@ -28,6 +28,7 @@ type GuardDetailProps = {
   details?: string;
   readonly: boolean;
   currentUserRole: string;
+  currentUserId?: string;
   onClose?: () => void;
 };
 
@@ -37,6 +38,7 @@ export function TableActionDetail({
   details,
   readonly,
   currentUserRole,
+  currentUserId,
   onClose,
 }: GuardDetailProps) {
   return (
@@ -49,6 +51,7 @@ export function TableActionDetail({
           guard={guard}
           readonly={readonly}
           currentUserRole={currentUserRole}
+          currentUserId={currentUserId}
           onClose={onClose}
         />
       }
@@ -61,11 +64,13 @@ function GuardDetail({
   guard,
   readonly,
   currentUserRole,
+  currentUserId,
   onClose,
 }: {
   guard: GuardType;
   readonly: boolean;
   currentUserRole: string;
+  currentUserId?: string;
   onClose?: () => void;
 }) {
   const initialState = { errors: {}, message: null };
@@ -127,48 +132,65 @@ function GuardDetail({
           Ambulancias y Checklists
         </h4>
 
-        {guard.shifts.map((shift) => {
-          const chkSupplies = shift.checklistSupplies;
-          const chkAmbulance = shift.checklistAmbulance;
-          return (
-            <div
-              key={shift.id}
-              className="border dark:border-gray-600 rounded-lg p-4 bg-[#fdfdfd]"
-            >
-              <div className="flex justify-between items-center mb-4">
-                <div className="font-semibold text-xs flex items-center">
-                  <TruckIcon className="inline-block w-4 h-4 mr-2 text-slate-500" />
-                  Ambulancia {shift.ambulance.number}
+        {guard.shifts.map(
+          ({
+            id,
+            checklistSupplies,
+            checklistAmbulance,
+            driver,
+            paramedical,
+            ambulance,
+          }) => {
+            const chkSupplies = checklistSupplies;
+            const chkAmbulance = checklistAmbulance;
+            const showCard = currentUserId
+              ? driver.id === currentUserId ||
+                paramedical.id === currentUserId ||
+                guard.guardChief.id === currentUserId
+              : true;
+
+            if (!showCard) return null;
+
+            return (
+              <div
+                key={id}
+                className="border dark:border-gray-600 rounded-lg p-4 bg-[#fdfdfd]"
+              >
+                <div className="flex justify-between items-center mb-4">
+                  <div className="font-semibold text-xs flex items-center">
+                    <TruckIcon className="inline-block w-4 h-4 mr-2 text-slate-500" />
+                    Ambulancia {ambulance.number}
+                  </div>
+                  <div className="text-xs text-slate-500">
+                    Op: {driver.name} | Paramédico: {paramedical.name}
+                  </div>
                 </div>
-                <div className="text-xs text-slate-500">
-                  Op: {shift.driver.name} | Paramédico: {shift.paramedical.name}
+                <div className="flex gap-4 flex-wrap">
+                  {accessChlSupplies(currentUserRole, ["head_guard"]) && (
+                    <ChecklistCard
+                      key={chkSupplies?.id || "chkSupplies"}
+                      typeChecklist="supplies"
+                      checklist={chkSupplies}
+                      guardState={guard.state}
+                      delegationName={guard.delegation.name}
+                      readonly={isHeadGuard(currentUserRole) || readonly}
+                    />
+                  )}
+                  {accessChlAmbulance(currentUserRole, ["head_guard"]) && (
+                    <ChecklistCard
+                      key={chkAmbulance?.id || "chkAmbulancia"}
+                      typeChecklist="ambulance"
+                      checklist={chkAmbulance}
+                      guardState={guard.state}
+                      delegationName={guard.delegation.name}
+                      readonly={isHeadGuard(currentUserRole) || readonly}
+                    />
+                  )}
                 </div>
               </div>
-              <div className="flex gap-4 flex-wrap">
-                {accessChlSupplies(currentUserRole, ["head_guard"]) && (
-                  <ChecklistCard
-                    key={chkSupplies?.id || "chkSupplies"}
-                    typeChecklist="supplies"
-                    checklist={chkSupplies}
-                    guardState={guard.state}
-                    delegationName={guard.delegation.name}
-                    readonly={isHeadGuard(currentUserRole) || readonly}
-                  />
-                )}
-                {accessChlAmbulance(currentUserRole, ["head_guard"]) && (
-                  <ChecklistCard
-                    key={chkAmbulance?.id || "chkAmbulancia"}
-                    typeChecklist="ambulance"
-                    checklist={chkAmbulance}
-                    guardState={guard.state}
-                    delegationName={guard.delegation.name}
-                    readonly={isHeadGuard(currentUserRole) || readonly}
-                  />
-                )}
-              </div>
-            </div>
-          );
-        })}
+            );
+          },
+        )}
       </div>
       <div className="flex w-full flex-col-reverse gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-end">
         {!readonly && guard.state === "Nueva" && (

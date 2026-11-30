@@ -17,11 +17,9 @@ import {
 } from "@/app/lib/data/delegations";
 import Breadcrumbs from "@/app/ui/breadcrumbs";
 import GuardsTable from "@/app/ui/dashboard/guards/guards-table";
-import {
-  GuardFormSkeleton,
-  TableSkeleton,
-} from "@/app/ui/components/skeletons";
+import { TableSkeletonBase } from "@/app/ui/components/skeletons";
 import { WrapperTable } from "@/app/ui/dashboard/wrappers";
+import Filters from "@/app/ui/dashboard/table-filters";
 
 export const metadata: Metadata = {
   title: "Historial de Guardias",
@@ -81,10 +79,9 @@ export default async function GuardsPage({
       />
       <Suspense
         fallback={
-          <TableSkeleton
-            title="Crear Guardia"
-            modelContent={<GuardFormSkeleton />}
-          />
+          <TableSkeletonBase>
+            <Filters></Filters>
+          </TableSkeletonBase>
         }
       >
         <WrapperTable
@@ -92,7 +89,6 @@ export default async function GuardsPage({
           WrappedComponent={GuardsTable}
           readonly={readonly}
           route="/history/guards"
-          userRole={user.role}
         />
       </Suspense>
     </section>

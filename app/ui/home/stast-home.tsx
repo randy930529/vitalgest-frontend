@@ -131,10 +131,12 @@ export function ShiftStats({
   guardId,
   shifts,
   currentUserRole,
+  currentUserId,
 }: {
   guardId: string;
   shifts: ShiftType[];
   currentUserRole: string;
+  currentUserId: string;
 }) {
   return (
     <ul
@@ -144,7 +146,6 @@ export function ShiftStats({
       {shifts.map(
         ({
           id,
-          name,
           updatedAt,
           updated_at,
           ambulance,
@@ -152,30 +153,31 @@ export function ShiftStats({
           paramedical,
           checklistAmbulance,
           checklistSupplies,
-        }) => (
-          <li
-            key={"shift-" + id}
-            className="flex flex-col gap-3 md:flex-row md:gap-8"
-          >
-            <ShiftCard
-              title={name || "Turno operativo"}
-              value={updatedAt || updated_at}
-              color="purple"
-              icon={ShieldCheckIcon}
-              ambulanceNumber={ambulance.number}
-              driver={driver}
-              paramedical={paramedical}
-            />
-            <CheckListStats
-              guardId={guardId}
-              id={id}
-              ambulanceId={ambulance.id}
-              checklistAmbulance={checklistAmbulance}
-              checklistSupplies={checklistSupplies}
-              currentUserRole={currentUserRole}
-            />
-          </li>
-        ),
+        }) =>
+          (driver.id === currentUserId || paramedical.id === currentUserId) && (
+            <li
+              key={"shift-" + id}
+              className="flex flex-col gap-3 md:flex-row md:gap-8"
+            >
+              <ShiftCard
+                title=""
+                value={updatedAt || updated_at}
+                color="purple"
+                icon={ShieldCheckIcon}
+                ambulanceNumber={ambulance.number}
+                driver={driver}
+                paramedical={paramedical}
+              />
+              <CheckListStats
+                guardId={guardId}
+                id={id}
+                ambulanceId={ambulance.id}
+                checklistAmbulance={checklistAmbulance}
+                checklistSupplies={checklistSupplies}
+                currentUserRole={currentUserRole}
+              />
+            </li>
+          ),
       )}
     </ul>
   );
@@ -184,9 +186,11 @@ export function ShiftStats({
 export function GuardStats({
   guard,
   currentUserRole,
+  currentUserId,
 }: {
   guard: GuardType;
   currentUserRole: string;
+  currentUserId: string;
 }) {
   const totalShifts = guard.shifts.length;
   const date = formatDateToDDMMYYYY(guard.date);
@@ -229,6 +233,7 @@ export function GuardStats({
           guardId={guard.id}
           shifts={guard.shifts}
           currentUserRole={currentUserRole}
+          currentUserId={currentUserId}
         />
       </div>
     </section>

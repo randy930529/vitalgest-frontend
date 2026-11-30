@@ -53,6 +53,25 @@ export async function fetchGuardsAndInlineGuardByUserMe(
   }
 }
 
+export async function fetchLastGuardsByUserId(
+  userId: string,
+  count: number = 5,
+): Promise<GuardType[]> {
+  try {
+    const endPoint = "/api/guards/many";
+    const dataFetching = new DataFetch<GuardType>(endPoint);
+    const guards = await dataFetching.getAll();
+
+    if (!guards.data.length) return [];
+
+    const userGuards = getGuardsByUserId(guards.data, userId);
+    return userGuards.slice(0, count);
+  } catch (error) {
+    console.log("Database Error:", error);
+    return [];
+  }
+}
+
 function getGuardsByUserId(guards: GuardType[], userId: string): GuardType[] {
   return guards.filter(
     ({ guardChief, shifts }) =>

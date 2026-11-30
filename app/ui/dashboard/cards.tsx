@@ -90,7 +90,7 @@ export async function DelegationInfoCard({
           <MapPinIcon className="h-6 w-6 text-white" />
         </div>
         <div className="min-w-0">
-          <h2 className="text-sm font-semibold tracking-tight hidden sm:block truncate">
+          <h2 className="text-sm font-semibold tracking-tight truncate">
             {delegationNameShort}
           </h2>
           <p className="mt-0 tracking-tight text-slate-500 sm:mt-1 text-sm truncate">

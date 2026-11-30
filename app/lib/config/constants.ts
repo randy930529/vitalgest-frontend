@@ -144,6 +144,13 @@ export const ROLE_MANAGER = {
     return this.adminRoles().has(normalized);
   },
 
+  isSuperUser(role?: string | null): boolean {
+    const normalized = (
+      role || ""
+    ).trim() as (typeof this.roleCatalog)[number]["value"];
+    return normalized === "general_admin";
+  },
+
   isHeadGuard(role?: string | null): boolean {
     const normalized = (
       role || ""

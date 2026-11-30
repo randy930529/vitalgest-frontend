@@ -14,12 +14,14 @@ interface GuardEditionStepProps {
   guardChiefs: UserType[];
   delegations: DelegationType[];
   existingGuard: GuardType;
+  isAdmin?: boolean;
 }
 
 export default function GuardEditionStep({
   guardChiefs,
   delegations,
   existingGuard,
+  isAdmin,
 }: GuardEditionStepProps) {
   // (Component) Paso 1: Editar guardia - [CSR]
 
@@ -64,6 +66,12 @@ export default function GuardEditionStep({
             delegations={delegations}
             guardChiefs={guardChiefs}
             state={{ ...state, guard: existingGuard }}
+            defaultDelegationId={
+              isAdmin ? undefined : existingGuard.delegation?.id
+            }
+            defaultGuardChiefId={
+              isAdmin ? undefined : existingGuard.guardChief?.id
+            }
           />
 
           <div className="relative max-w-sm mt-4 mb-2">

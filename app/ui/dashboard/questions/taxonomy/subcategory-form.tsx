@@ -22,11 +22,14 @@ export function SubcategoryForm({
       type: "select",
       title: "Categoría",
       required: true,
-      options: categories.map((category) => ({
-        id: category.id,
-        value: category.id,
-        label: category.name,
-      })),
+      options: [
+        { id: "", value: "", label: "Seleccione una categoría" },
+        ...categories.map((category) => ({
+          id: category.id,
+          value: category.id,
+          label: category.name,
+        })),
+      ],
       defaultValue: categoryId || "",
     },
   ]);

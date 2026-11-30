@@ -1,5 +1,8 @@
-import { getNotificationsData } from "@/app/lib/data/notifications";
+import { redirect } from "next/navigation";
 import { CriticalSuppliesType, PendingOrdersType } from "@/app/lib/definitions";
+import { getNotificationsData } from "@/app/lib/data/notifications";
+import { ROLE_MANAGER } from "@/app/lib/config/constants";
+import { getSession } from "@/app/lib/dal";
 
 export async function WrapperTable<T>({
   fetchData,
@@ -7,7 +10,6 @@ export async function WrapperTable<T>({
   onClose,
   readonly,
   route,
-  userRole,
 }: {
   fetchData: () => Promise<T>;
   WrappedComponent: React.ComponentType<{
@@ -15,14 +17,28 @@ export async function WrapperTable<T>({
     onClose?: () => void;
     readonly?: boolean;
     route?: string;
+    userId?: string;
     userRole?: string;
+    isAdmin?: boolean;
+    isSuperUser?: boolean;
+    delegationId?: string;
   }>;
   onClose?: () => void;
   readonly?: boolean;
   route?: string;
-  userRole?: string;
 }) {
   //(Component) Wrapper Tabla fetch data - [SSR]
+
+  const session = await getSession();
+  if (!session) {
+    redirect("/login");
+  }
+
+  const userRole = session.user?.role;
+  const isAdmin = ROLE_MANAGER.isAdmin(userRole);
+  const isSuperUser = ROLE_MANAGER.isSuperUser(userRole);
+  const delegationId = session.user?.delegationId;
+  const userId = session.user?.id;
 
   const data = await fetchData();
 
@@ -32,7 +48,11 @@ export async function WrapperTable<T>({
       onClose={onClose}
       readonly={readonly}
       route={route}
-      userRole={userRole || ""}
+      userRole={userRole}
+      isAdmin={isAdmin}
+      isSuperUser={isSuperUser}
+      delegationId={delegationId}
+      userId={userId}
     />
   );
 }

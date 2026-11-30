@@ -27,6 +27,7 @@ type GuardEditionWizardProps = {
   paramedicals: UserType[];
   currentGuard: GuardType;
   currentShifts: ShiftType[];
+  isAdmin?: boolean;
   onClose?: () => void;
 };
 
@@ -38,6 +39,7 @@ export default function GuardEditionWizard({
   paramedicals,
   currentGuard,
   currentShifts,
+  isAdmin,
   onClose,
 }: GuardEditionWizardProps) {
   // (Component) Asistente de edición de guardias - [CSR]
@@ -169,6 +171,7 @@ export default function GuardEditionWizard({
             guardChiefs={guardChiefs}
             delegations={delegations}
             existingGuard={currentGuard || undefined}
+            isAdmin={isAdmin}
           />
         )}
 
