@@ -33,7 +33,7 @@ export default async function EditCheckListAmbulancePage({
 }) {
   // (Página) Editar el CheckList de Ambulancia - [SSR]
 
-  const { guardId, id } = await params;
+  const { guardId, id: ambulanceId } = await params;
   const { step, notes } = await searchParams;
 
   return (
@@ -43,11 +43,11 @@ export default async function EditCheckListAmbulancePage({
           { label: "", href: "/" },
           {
             label: "Chequeo de Ambulancia",
-            href: `/checklists/${guardId}/ambulances/${id}/create`,
+            href: `/checklists/${guardId}/ambulances/${ambulanceId}/create`,
           },
           {
             label: "Checklist",
-            href: `/checklists/${guardId}/ambulances/${id}/edit?step=${step}`,
+            href: `/checklists/${guardId}/ambulances/${ambulanceId}/edit?step=${step}`,
             active: true,
           },
         ]}
