@@ -8,7 +8,13 @@ import { UserType } from "@/app/lib/definitions";
 import { getHomeGuardData } from "@/app/ui/home/home-guard-data";
 import { getElapsedMessage } from "@/app/lib/utils";
 
-export default async function OperationalSummary({ user }: { user: UserType }) {
+export default async function OperationalSummary({
+  user,
+  gridArea,
+}: {
+  user: UserType;
+  gridArea?: string;
+}) {
   const [guards, currentGuard] = await getHomeGuardData(user);
   const shifts = guards.data.flatMap((guard) => guard.shifts || []);
 
@@ -63,7 +69,7 @@ export default async function OperationalSummary({ user }: { user: UserType }) {
   return (
     <section
       aria-labelledby="operational-summary-title"
-      className="rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] sm:p-5"
+      className={`${gridArea} rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] sm:p-5`}
     >
       <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
         <div>

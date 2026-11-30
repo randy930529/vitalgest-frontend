@@ -29,11 +29,11 @@ const frequentlyAskedQuestions = [
   },
 ];
 
-export default function HomeHelpCard() {
+export default function HomeHelpCard({ gridArea }: { gridArea?: string }) {
   return (
     <section
       aria-labelledby="home-help-title"
-      className="rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] sm:p-5 sm:min-h-full"
+      className={`${gridArea} rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] sm:p-5 sm:min-h-full`}
     >
       <div className="flex items-start gap-4">
         <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">

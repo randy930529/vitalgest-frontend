@@ -1,13 +1,10 @@
-import {
-  SkeletonBlock,
-  SkeletonLine,
-} from "@/app/ui/components/skeletons";
+import { SkeletonBlock, SkeletonLine } from "@/app/ui/components/skeletons";
 
-export function FirstStepsSkeleton() {
+export function FirstStepsSkeleton({ gridArea }: { gridArea?: string }) {
   return (
     <section
       aria-label="Cargando primeros pasos"
-      className="rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] sm:p-5"
+      className={`${gridArea} rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] sm:p-5`}
     >
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -32,11 +29,11 @@ export function FirstStepsSkeleton() {
   );
 }
 
-export function OperationalStatusSkeleton() {
+export function OperationalStatusSkeleton({ gridArea }: { gridArea?: string }) {
   return (
     <section
       aria-label="Cargando estado operativo"
-      className="grid gap-5 rounded-2xl border border-rose-100 bg-rose-50/70 p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] min-[480px]:grid-cols-[1.2fr_1fr] min-[480px]:items-center sm:p-5"
+      className={`${gridArea} grid gap-5 rounded-2xl border border-rose-100 bg-rose-50/70 p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] min-[480px]:grid-cols-[1.2fr_1fr] min-[480px]:items-center sm:p-5`}
     >
       <div className="space-y-3">
         <SkeletonLine className="h-4 w-32" />
@@ -53,11 +50,15 @@ export function OperationalStatusSkeleton() {
   );
 }
 
-export function OperationalSummarySkeleton() {
+export function OperationalSummarySkeleton({
+  gridArea,
+}: {
+  gridArea?: string;
+}) {
   return (
     <section
       aria-label="Cargando resumen de operación"
-      className="rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] sm:p-5"
+      className={`${gridArea} rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] sm:p-5`}
     >
       <div className="mb-3 flex items-start justify-between gap-3">
         <div className="space-y-2">
@@ -75,15 +76,39 @@ export function OperationalSummarySkeleton() {
   );
 }
 
-export function LastGuardsSkeleton() {
+export function QuickActionsSkeleton({ gridArea }: { gridArea?: string }) {
   return (
-    <>
+    <section
+      aria-label="Cargando acciones rápidas"
+      className={`${gridArea} rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] sm:p-5`}
+    >
+      <div className="mb-3 flex items-start justify-between gap-3">
+        <div className="space-y-2">
+          <SkeletonLine className="h-5 w-44" />
+          <SkeletonLine className="h-3 w-56 max-w-full" />
+        </div>
+      </div>
+      <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2 sm:grid-cols-4">
+        {Array.from({ length: 3 }, (_, index) => (
+          <SkeletonBlock key={index} className="h-20 rounded-xl" />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function LastGuardsSkeleton({ gridArea }: { gridArea?: string }) {
+  return (
+    <section
+      className={`${gridArea} rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] sm:p-5`}
+      aria-label="Últimas guardias"
+    >
       <span className="mb-3 flex h-24 w-24 items-center justify-center rounded-full bg-slate-100">
         <SkeletonBlock className="h-12 w-12 rounded-lg" />
       </span>
       <SkeletonLine className="h-5 w-64 max-w-full" />
       <SkeletonLine className="mt-2 h-4 w-80 max-w-full" />
       <SkeletonBlock className="mt-4 h-10 w-56 max-w-full rounded-lg" />
-    </>
+    </section>
   );
 }

@@ -21,7 +21,13 @@ type QuickActionItem = {
   arrowClassName: string;
 };
 
-export default async function QuickActions({ user }: { user: UserType }) {
+export default async function QuickActions({
+  user,
+  gridArea,
+}: {
+  user: UserType;
+  gridArea?: string;
+}) {
   const [_, activeGuard] = await getHomeGuardData(user);
   const shiftMe = activeGuard?.shifts.find(
     ({ driver, paramedical }) =>
@@ -101,7 +107,7 @@ export default async function QuickActions({ user }: { user: UserType }) {
   return (
     <section
       aria-labelledby="quick-actions-title"
-      className="rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] sm:p-5"
+      className={`${gridArea} rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] sm:p-5`}
     >
       <header className="mb-3">
         <h2
