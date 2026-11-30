@@ -83,6 +83,8 @@ export async function FirstStepsSection({ user }: { user: UserType }) {
   const completedSteps = steps.filter(({ completed }) => completed).length;
   const progress = Math.round((completedSteps / steps.length) * 100);
 
+  if (progress === 100) return null;
+
   return (
     <section
       aria-labelledby="first-steps-title"
