@@ -8,6 +8,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { UserType } from "@/app/lib/definitions";
 import { ROLE_MANAGER } from "@/app/lib/config/constants";
+import { getHomeGuardData } from "@/app/ui/home/home-guard-data";
 
 type QuickActionItem = {
   href: string;
@@ -20,12 +21,41 @@ type QuickActionItem = {
   arrowClassName: string;
 };
 
-export default function QuickActions({ user }: { user: UserType }) {
+export default async function QuickActions({ user }: { user: UserType }) {
+  const [_, activeGuard] = await getHomeGuardData(user);
+  const shiftMe = activeGuard?.shifts.find(
+    ({ driver, paramedical }) =>
+      driver.id === user.id || paramedical.id === user.id,
+  );
   const isAdmin = ROLE_MANAGER.isAdmin(user.role);
   const canCreateGuards = isAdmin || ROLE_MANAGER.isHeadGuard(user.role);
   const canContinueChecklist =
-    ROLE_MANAGER.accessChlAmbulance(user.role, ["head_guard"]) ||
-    ROLE_MANAGER.accessChlSupplies(user.role, ["head_guard"]);
+    ROLE_MANAGER.accessChlAmbulance(user.role) ||
+    ROLE_MANAGER.accessChlSupplies(user.role);
+  const checklistAmbulancePath =
+    canContinueChecklist &&
+    shiftMe?.checklistAmbulance &&
+    shiftMe?.checklistAmbulance.sign_recipient_path
+      ? ""
+      : "ambulances";
+  const checklistSuppliesPath =
+    canContinueChecklist &&
+    shiftMe?.checklistSupplies &&
+    shiftMe?.checklistSupplies.sign_recipient_path
+      ? ""
+      : "supplies";
+
+  const checklistPending = {
+    path: ROLE_MANAGER.accessChlAmbulance(user.role)
+      ? checklistAmbulancePath
+      : checklistSuppliesPath,
+    param: ROLE_MANAGER.accessChlAmbulance(user.role)
+      ? "edit?step=1"
+      : `edit?ambulance=${shiftMe?.ambulance.id}&step=1`,
+    checklistUrl(): string {
+      return `/checklists/${activeGuard?.id}/${this.path}/${shiftMe?.id}/${this.param}`;
+    },
+  };
 
   const actions: QuickActionItem[] = [
     ...(canCreateGuards
@@ -45,9 +75,7 @@ export default function QuickActions({ user }: { user: UserType }) {
     ...(canContinueChecklist
       ? [
           {
-            href: ROLE_MANAGER.isHeadGuard(user.role)
-              ? "/history/guards"
-              : "#guardia-curso-title",
+            href: checklistPending.checklistUrl(),
             title: "Continuar checklist",
             description: "Completa los pendientes",
             icon: ClipboardDocumentCheckIcon,

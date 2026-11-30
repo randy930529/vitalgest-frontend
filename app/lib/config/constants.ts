@@ -166,12 +166,7 @@ export const ROLE_MANAGER = {
 
     const normalized =
       role.trim() as (typeof this.roleCatalog)[number]["value"];
-    return new Set([
-      "general_admin",
-      "admin",
-      "vehicle_operator",
-      ...accessOtherRoles,
-    ]).has(normalized);
+    return new Set(["vehicle_operator", ...accessOtherRoles]).has(normalized);
   },
 
   accessChlSupplies(
@@ -182,12 +177,7 @@ export const ROLE_MANAGER = {
 
     const normalized =
       role.trim() as (typeof this.roleCatalog)[number]["value"];
-    return new Set([
-      "general_admin",
-      "admin",
-      "paramedical",
-      ...accessOtherRoles,
-    ]).has(normalized);
+    return new Set(["paramedical", ...accessOtherRoles]).has(normalized);
   },
 
   selectOptions() {

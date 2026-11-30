@@ -183,11 +183,40 @@ export async function FirstStepsSection({ user }: { user: UserType }) {
 
 export async function OperationalStatusSection({ user }: { user: UserType }) {
   const [userGuards, activeGuard] = await getHomeGuardData(user);
+  const shiftMe = activeGuard?.shifts.find(
+    ({ driver, paramedical }) =>
+      driver.id === user.id || paramedical.id === user.id,
+  );
   const isAdmin = ROLE_MANAGER.isAdmin(user.role);
   const canCreateGuards = ROLE_MANAGER.isHeadGuard(user.role) || isAdmin;
   const canContinueChecklist =
-    ROLE_MANAGER.accessChlAmbulance(user.role, ["head_guard"]) ||
-    ROLE_MANAGER.accessChlSupplies(user.role, ["head_guard"]);
+    ROLE_MANAGER.accessChlAmbulance(user.role) ||
+    ROLE_MANAGER.accessChlSupplies(user.role);
+
+  const checklistAmbulancePath =
+    canContinueChecklist &&
+    shiftMe?.checklistAmbulance &&
+    shiftMe?.checklistAmbulance.sign_recipient_path
+      ? ""
+      : "ambulances";
+  const checklistSuppliesPath =
+    canContinueChecklist &&
+    shiftMe?.checklistSupplies &&
+    shiftMe?.checklistSupplies.sign_recipient_path
+      ? ""
+      : "supplies";
+
+  const checklistPending = {
+    path: ROLE_MANAGER.accessChlAmbulance(user.role)
+      ? checklistAmbulancePath
+      : checklistSuppliesPath,
+    param: ROLE_MANAGER.accessChlAmbulance(user.role)
+      ? "edit?step=1"
+      : `edit?ambulance=${shiftMe?.ambulance.id}&step=1`,
+    checklistUrl(): string {
+      return `/checklists/${activeGuard?.id}/${this.path}/${shiftMe?.id}/${this.param}`;
+    },
+  };
 
   if (activeGuard?.shifts.length) {
     const isGuardCompleted = activeGuard.shifts.every(
@@ -218,11 +247,9 @@ export async function OperationalStatusSection({ user }: { user: UserType }) {
 
     return latest;
   }, undefined);
-  const municipality = user.delegation?.municipality?.name;
-  const state = user.delegation?.state?.name;
+
   const delegationLocation =
-    [municipality, state].filter(Boolean).join(", ") ||
-    user.delegation?.name ||
+    activeGuard?.delegation?.name?.replace("Delegación ", "") ||
     "Sin delegación";
   const formattedLastGuard = lastGuard
     ? Number.isNaN(new Date(lastGuard.date).getTime())
@@ -242,7 +269,7 @@ export async function OperationalStatusSection({ user }: { user: UserType }) {
     ? canContinueChecklist
       ? ROLE_MANAGER.isHeadGuard(user.role)
         ? "/history/guards"
-        : "#guardia-curso-title"
+        : checklistPending.checklistUrl()
       : "/history/guards"
     : canCreateGuards
       ? isAdmin
@@ -302,7 +329,9 @@ export async function OperationalStatusSection({ user }: { user: UserType }) {
                     +
                   </span>
                 )}
-                {hasActiveGuard ? "Continuar checklist" : "Crear nueva guardia"}
+                {hasActiveGuard && canContinueChecklist
+                  ? "Continuar checklist"
+                  : "Crear nueva guardia"}
                 <ArrowRightIcon aria-hidden="true" className="h-4 w-4" />
               </Link>
             )}
