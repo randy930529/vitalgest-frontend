@@ -50,11 +50,13 @@ export default function OrdersTable({
   return (
     <main className={clsx(STYLES.mainTable)}>
       <Filters />
-      <p className="px-4 py-2 text-xs text-slate-500" aria-live="polite">
-        {selectedIds.length > 0
-          ? `${selectedIds.length} pedido(s) seleccionado(s)`
-          : "Selecciona pedidos para acciones masivas"}
-      </p>
+      {!readonly && (
+        <p className="px-4 py-2 text-xs text-slate-500" aria-live="polite">
+          {selectedIds.length > 0
+            ? `${selectedIds.length} pedido(s) seleccionado(s)`
+            : "Selecciona pedidos para acciones masivas"}
+        </p>
+      )}
       <div className="overflow-x-auto">
         <table className={clsx(STYLES.table)}>
           <caption className="sr-only">
@@ -62,29 +64,31 @@ export default function OrdersTable({
           </caption>
           <thead className={clsx(STYLES.headerTable)}>
             <tr>
-              <th scope="col" className="px-4 py-3">
-                <div className="flex items-center">
-                  <input
-                    id="checkbox-all"
-                    type="checkbox"
-                    className="h-4 w-4 rounded-sm border-slate-300 bg-white text-rose-600 focus:ring-2 focus:ring-rose-300"
-                    data-tooltip-id="checkbox-all-tooltip"
-                    checked={allSelected}
-                    aria-label="Seleccionar todos los pedidos"
-                    onChange={(event) => {
-                      handleSelectAllChange(event.target.checked);
-                    }}
-                  />
-                  <Tooltip
-                    id="checkbox-all-tooltip"
-                    content="Seleccionar Todos"
-                    className="font-normal capitalize"
-                  />
-                  <label htmlFor="checkbox-all" className="sr-only">
-                    checkbox
-                  </label>
-                </div>
-              </th>
+              {!readonly && (
+                <th scope="col" className="px-4 py-3">
+                  <div className="flex items-center">
+                    <input
+                      id="checkbox-all"
+                      type="checkbox"
+                      className="h-4 w-4 rounded-sm border-slate-300 bg-white text-rose-600 focus:ring-2 focus:ring-rose-300"
+                      data-tooltip-id="checkbox-all-tooltip"
+                      checked={allSelected}
+                      aria-label="Seleccionar todos los pedidos"
+                      onChange={(event) => {
+                        handleSelectAllChange(event.target.checked);
+                      }}
+                    />
+                    <Tooltip
+                      id="checkbox-all-tooltip"
+                      content="Seleccionar Todos"
+                      className="font-normal capitalize"
+                    />
+                    <label htmlFor="checkbox-all" className="sr-only">
+                      checkbox
+                    </label>
+                  </div>
+                </th>
+              )}
               {customHeaders.map((header) => (
                 <th key={header.id} scope="col" className="px-4 py-3">
                   {header.label}

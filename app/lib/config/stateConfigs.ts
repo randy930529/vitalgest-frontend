@@ -38,6 +38,7 @@ export type UploadSignatureState = StateType<{
 export type DelegationState = StateType<{
   state?: string[];
   municipality?: string[];
+  identifier?: string[];
   success?: string[];
 }>;
 

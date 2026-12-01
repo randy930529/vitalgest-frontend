@@ -1,8 +1,12 @@
 import { Suspense } from "react";
 import { Metadata } from "next";
 import Breadcrumbs from "@/app/ui/breadcrumbs";
-import { TableSkeleton } from "@/app/ui/components/skeletons";
+import { TableSkeletonBase } from "@/app/ui/components/skeletons";
 import { getPaginationParams } from "@/app/lib/utils";
+import { WrapperTable } from "@/app/ui/dashboard/wrappers";
+import { fetchGuardsChecklistsUserMe } from "@/app/lib/data/guards";
+import ChecklistHistoryTable from "@/app/ui/checklists/checklist-history-table";
+import Filters from "@/app/ui/dashboard/table-filters";
 
 export const metadata: Metadata = {
   title: "Historial de Checklists",
@@ -18,7 +22,8 @@ export default async function ChecklistHistoryPage({
   const { page, display } = await searchParams;
   const params = getPaginationParams(Number(page), Number(display));
 
-  const fetchChecklistsHistory = async () => await Promise.all([]);
+  const fetchChecklistsHistory = async () =>
+    await Promise.all([fetchGuardsChecklistsUserMe(params)]);
 
   return (
     <section className="vital-shell">
@@ -29,12 +34,16 @@ export default async function ChecklistHistoryPage({
         ]}
       />
       <Suspense
-        fallback={<TableSkeleton title="" modelContent={<div></div>} />}
+        fallback={
+          <TableSkeletonBase>
+            <Filters></Filters>
+          </TableSkeletonBase>
+        }
       >
-        {/* <WrapperTable
+        <WrapperTable
           fetchData={fetchChecklistsHistory}
           WrappedComponent={ChecklistHistoryTable}
-        /> */}
+        />
       </Suspense>
     </section>
   );

@@ -24,6 +24,12 @@ export default function DelegationForm({
       name: "estate-municipality",
       component: <CustomFiles customMxStates={customMxStates} />,
     },
+    {
+      type: "text",
+      name: "identifier",
+      title: "Identificador",
+      placeholder: "AMECA-SUR",
+    },
   ]);
 
   return (

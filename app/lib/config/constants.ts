@@ -57,6 +57,9 @@ export const ERROR_MESSAGES = {
     INVALID_STATE: "Estado inválido.",
     INVALID_PHARMACY: "Farmacia inválida.",
 
+    DELEGATION_ACCESS_DENIED: "Acceso denegado a la delegación.",
+    DELEGATION_MISMATCH: "La delegación no corresponde al usuario.",
+    ADMIN_ROLE_RESTRICTED: "El rol de administrador está restringido.",
     DELEGATION_NOT_FOUND: "Delegación no encontrada.",
 
     // * errores de las guardias

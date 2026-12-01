@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { QueryParamsType, UserType } from "@/app/lib/definitions";
-import { fetchGuardsAndInlineGuardByUserMe } from "@/app/lib/data/guards";
+import { fetchGuardsUserMe } from "@/app/lib/data/guards";
 import { getSession } from "@/app/lib/dal";
 import { getPaginationParams } from "@/app/lib/utils";
 import { ROLE_MANAGER } from "@/app/lib/config/constants";
@@ -53,7 +53,7 @@ export default async function GuardsPage({
 
   const fetchGuardsGuardChiefsAndDelegations = async () =>
     await Promise.all([
-      fetchGuardsAndInlineGuardByUserMe(user).then((result) => result[0]),
+      fetchGuardsUserMe(params),
       getAmbulances().then((result) => result.data),
       getDelegations().then((result) => result.data),
       fetchStaffMembers(user.delegationId, isAdmin).then<

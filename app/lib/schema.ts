@@ -74,6 +74,12 @@ const FormDelegationSchema = z.object({
   municipality: z.string({
     invalid_type_error: "Por favor seleccione un municipio.",
   }),
+  identifier: z
+    .string({
+      invalid_type_error:
+        "Por favor ingrese el identificador de la delegación.",
+    })
+    .optional(),
 });
 
 const FormGuardSchema = z.object({
