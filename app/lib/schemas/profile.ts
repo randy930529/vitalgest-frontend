@@ -1,30 +1,11 @@
 import { File } from "buffer";
 import { z } from "zod";
 import { FILE_UPLOAD } from "@/app/lib/config/constants";
+import { FormUserSchema } from "@/app/lib/schema";
 
 const FormProfileSchema = z.object({
-  name: z
-    .string({
-      required_error: "Por favor ingrese el nombre del usuario.",
-    })
-    .min(2, { message: "El nombre debe tener al menos 2 caracteres." })
-    .max(100, { message: "El nombre no debe exceder los 100 caracteres." })
-    .regex(/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s'-]+$/, {
-      message:
-        "El nombre solo puede contener letras, espacios, guiones o apóstrofes",
-    })
-    .trim(),
-  lastname: z
-    .string({
-      required_error: "Por favor ingrese los apellidos del usuario.",
-    })
-    .min(2, { message: "El apellido debe tener al menos 2 caracteres." })
-    .max(250, { message: "El apellido no debe exceder los 250 caracteres." })
-    .regex(/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s'-]+$/, {
-      message:
-        "El apellido solo puede contener letras, espacios, guiones o apóstrofes",
-    })
-    .trim(),
+  name: FormUserSchema.shape.name,
+  lastname: FormUserSchema.shape.lastname,
   phone: z
     .string()
     .trim()
@@ -51,38 +32,8 @@ const FormProfileSchema = z.object({
       (file: File) => !file || file.size <= FILE_UPLOAD.MAX_FILE_SIZE,
       `La firma excede el tamaño máximo de ${FILE_UPLOAD.MAX_FILE_SIZE} MB.`,
     ),
-  password: z
-    .string()
-    .trim()
-    .refine(
-      (value) =>
-        !value ||
-        (value.length >= 8 &&
-          /[a-zA-Z]/.test(value) &&
-          /[0-9]/.test(value) &&
-          /[@$!%#?&]/.test(value)),
-      {
-        message:
-          "La contraseña debe tener al menos 8 caracteres, un número y un carácter especial.",
-      },
-    )
-    .optional(),
-  newPassword: z
-    .string()
-    .trim()
-    .refine(
-      (value) =>
-        !value ||
-        (value.length >= 8 &&
-          /[a-zA-Z]/.test(value) &&
-          /[0-9]/.test(value) &&
-          /[@$!%#?&]/.test(value)),
-      {
-        message:
-          "La contraseña debe tener al menos 8 caracteres, un número y un carácter especial.",
-      },
-    )
-    .optional(),
+  password: FormUserSchema.shape.password,
+  newPassword: FormUserSchema.shape.password,
 });
 
 const FormSignatureSchema = z.object({

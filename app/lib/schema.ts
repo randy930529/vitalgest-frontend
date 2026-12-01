@@ -6,7 +6,7 @@ import {
   FILE_UPLOAD,
 } from "@/app/lib/config/constants";
 
-const FormUserSchema = z.object({
+export const FormUserSchema = z.object({
   id: z.string().uuid(),
   name: z
     .string({

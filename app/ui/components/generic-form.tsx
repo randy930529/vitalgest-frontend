@@ -118,6 +118,7 @@ export function GenericForm<T extends StateType<Record<string, string[]>>>({
             key={field.name}
             id={field.name}
             name={field.name}
+            label={field.title}
             minLength={6}
             errors={fieldError}
             placeholder={field.placeholder}
