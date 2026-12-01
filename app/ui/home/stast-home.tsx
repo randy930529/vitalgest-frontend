@@ -56,7 +56,6 @@ export function CheckListStats({
                     title="CheckList Ambulancia"
                     link=""
                     guardId={guardId}
-                    id={id}
                     isChecked
                   />
                 </li>
@@ -65,9 +64,9 @@ export function CheckListStats({
                   <ChecklistsLinkCard
                     title="CheckList Ambulancia"
                     link="ambulances"
-                    param="edit?step=1"
+                    param={`edit?shiftId=${id}&step=1`}
                     guardId={guardId}
-                    id={checklistAmbulance.id}
+                    checklistId={checklistAmbulance.id}
                   />
                 </li>
               )}
@@ -78,7 +77,7 @@ export function CheckListStats({
                 title="CheckList Ambulancia"
                 link="ambulances"
                 guardId={guardId}
-                id={id}
+                shiftId={id}
               />
             </li>
           )}
@@ -95,7 +94,6 @@ export function CheckListStats({
                     title="CheckList Insumos"
                     link=""
                     guardId={guardId}
-                    id={id}
                     isChecked
                   />
                 </li>
@@ -104,9 +102,9 @@ export function CheckListStats({
                   <ChecklistsLinkCard
                     title="CheckList Insumos"
                     link="supplies"
-                    param={`edit?ambulance=${ambulanceId}&step=1`}
+                    param={`edit?shiftId=${id}&ambulance=${ambulanceId}&step=1`}
                     guardId={guardId}
-                    id={checklistSupplies.id}
+                    checklistId={checklistSupplies.id}
                   />
                 </li>
               )}
@@ -117,7 +115,7 @@ export function CheckListStats({
                 title="CheckList Insumos"
                 link="supplies"
                 guardId={guardId}
-                id={id}
+                shiftId={id}
               />
             </li>
           )}

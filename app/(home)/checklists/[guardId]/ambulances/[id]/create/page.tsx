@@ -15,28 +15,26 @@ export default async function CheckListAmbulancePage(props: {
 }) {
   // (Página) CheckList de Ambulancia - [SSR]
 
-  const params = await props.params;
-  const id = params.id;
-  const guardId = params.guardId;
+  const { guardId, id: shiftId } = await props.params;
 
   return (
-    <div className="bg-gray-50 dark:bg-gray-900 p-3 sm:p-5">
+    <section className="vital-shell">
       <Breadcrumbs
         breadcrumbs={[
           { label: "", href: "/" },
           {
             label: "Chequeo de Ambulancia",
-            href: `/checklists/${guardId}/ambulances/${id}/create`,
+            href: `/checklists/${guardId}/ambulances/${shiftId}/create`,
             active: true,
           },
         ]}
       />
       <Suspense fallback={<ChecklistCreateSkeleton />}>
         <WrapperForm
-          fetchData={async () => await fetchShiftById(id)}
+          fetchData={async () => await fetchShiftById(shiftId)}
           WrappedComponent={ChecklistAmbulanceForm}
         />
       </Suspense>
-    </div>
+    </section>
   );
 }

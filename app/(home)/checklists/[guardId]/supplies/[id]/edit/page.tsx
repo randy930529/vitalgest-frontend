@@ -27,6 +27,7 @@ export default async function EditCheckListInsumosPage({
 }: {
   params: Promise<{ guardId: string; id: string }>;
   searchParams: Promise<{
+    shiftId: string | undefined;
     ambulance: string | undefined;
     step: string | undefined;
     notes: string | undefined;
@@ -34,21 +35,28 @@ export default async function EditCheckListInsumosPage({
 }) {
   // (Página) Editar el CheckList de Insumos - [SSR]
 
-  const { guardId, id } = await params;
-  const { ambulance, step, notes } = await searchParams;
+  const { guardId, id: checklistId } = await params;
+  const { shiftId, ambulance, step, notes } = await searchParams;
+  const editSearchParams = new URLSearchParams();
+  if (shiftId) editSearchParams.set("shiftId", shiftId);
+  if (ambulance) editSearchParams.set("ambulance", ambulance);
+  if (step) editSearchParams.set("step", step);
+  if (notes) editSearchParams.set("notes", notes);
 
   return (
-    <div className="bg-gray-50 dark:bg-gray-900 p-3 sm:p-5">
+    <section className="vital-shell">
       <Breadcrumbs
         breadcrumbs={[
           { label: "", href: "/" },
           {
             label: "Chequeo de Ambulancia",
-            href: `/checklists/${guardId}/supplies/${id}/create`,
+            href: shiftId
+              ? `/checklists/${guardId}/supplies/${shiftId}/create`
+              : "/history/guards",
           },
           {
             label: "Checklist",
-            href: `/checklists/${guardId}/supplies/${id}/edit?step=${step}`,
+            href: `/checklists/${guardId}/supplies/${checklistId}/edit?${editSearchParams.toString()}`,
             active: true,
           },
         ]}
@@ -64,7 +72,7 @@ export default async function EditCheckListInsumosPage({
           notes={notes}
         />
       </Suspense>
-    </div>
+    </section>
   );
 }
 

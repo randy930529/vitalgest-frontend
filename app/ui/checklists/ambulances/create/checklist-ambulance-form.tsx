@@ -45,7 +45,7 @@ export default function ChecklistAmbulanceForm({
     if (state.message && state.checklist) {
       toast.success(state.message);
       redirect(
-        `/checklists/${guard.id}/ambulances/${state.checklist.id}/edit?step=1`,
+        `/checklists/${guard.id}/ambulances/${state.checklist.id}/edit?shiftId=${data.id}&step=1`,
       );
     }
   }, [state.message]);
@@ -70,7 +70,7 @@ export default function ChecklistAmbulanceForm({
           defaultValue={data.id}
           className="hidden"
         />
-        <div className="grid gap-3 sm:mb-4 sm:grid-flow-row sm:grid-cols-3 sm:gap-4">
+        <div className="grid gap-3 sm:mb-4 sm:grid-flow-row sm:gap-4 lg:grid-cols-2 xl:grid-cols-3">
           <section className="font-semibold text-center md:ms-6">
             Ambulancia: <span className="font-normal">{ambulance.number}</span>
             <input

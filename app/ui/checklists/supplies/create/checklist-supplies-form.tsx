@@ -44,7 +44,7 @@ export default function ChecklistSuppliesForm({
     if (state.message && state.checklist) {
       toast.success(state.message);
       redirect(
-        `/checklists/${guard.id}/supplies/${state.checklist.id}/edit?ambulance=${ambulance.id}&step=1`,
+        `/checklists/${guard.id}/supplies/${state.checklist.id}/edit?shiftId=${data.id}&ambulance=${ambulance.id}&step=1`,
       );
     }
   }, [state.message]);
@@ -63,7 +63,7 @@ export default function ChecklistSuppliesForm({
           defaultValue={data.id}
           className="hidden"
         />
-        <div className="grid gap-3 sm:mb-4 sm:grid-flow-row sm:grid-cols-3 sm:gap-4">
+        <div className="grid gap-3 sm:mb-4 sm:grid-flow-row sm:gap-4 lg:grid-cols-2 xl:grid-cols-3">
           <p className="font-semibold text-center md:ms-6">
             Ambulancia: <span className="font-normal">{ambulance.number}</span>
           </p>

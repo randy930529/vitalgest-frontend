@@ -220,7 +220,8 @@ export function PaginationChecklist({
   const searchParams = useSearchParams();
   const currentPage = Number(searchParams.get("step")) || 1;
   const isNotes = !!searchParams.get("notes");
-  const { guardId, id } = useParams<{ guardId: string; id: string }>();
+  const shiftId = searchParams.get("shiftId");
+  const { guardId } = useParams<{ guardId: string }>();
 
   return (
     <div className="flex w-full justify-between gap-4">
@@ -228,7 +229,9 @@ export function PaginationChecklist({
         href={
           currentPage - 1
             ? createPageURL(currentPage - 1, searchParams, pathname)
-            : `/checklists/${guardId}/${link}/${id}/create`
+            : shiftId
+              ? `/checklists/${guardId}/${link}/${shiftId}/create`
+              : "/history/guards"
         }
         direction="left"
       />

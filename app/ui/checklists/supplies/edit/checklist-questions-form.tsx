@@ -68,11 +68,11 @@ export default function ChecklistQuestionsForm({
   return (
     <form
       action={handleSubmit}
-      className="grid grid-cols-1 md:grid-cols-4 auto-rows-auto gap-4 p-4 shadow-md sm:rounded-lg overflow-hidden"
+      className="grid grid-cols-1 xl:grid-cols-4 auto-rows-auto gap-4 p-4 shadow-md sm:rounded-lg overflow-hidden"
     >
-      <div className="p-4 md:col-span-1 md:row-span-1">{children}</div>
+      <div className="p-4 xl:col-span-1 xl:row-span-1">{children}</div>
 
-      <div className="flex flex-col gap-2 md:p-4 md:col-span-3 md:row-span-1">
+      <div className="flex flex-col gap-2 xl:p-4 xl:col-span-3 xl:row-span-1">
         <h2 className="relative left-4 -top-4 w-[90%] text-xl md:text-2xl font-bold dark:text-white text-center md:text-left">
           {title}
         </h2>
@@ -104,11 +104,7 @@ export default function ChecklistQuestionsForm({
           </span>
         )}
       </div>
-      <div className="md:p-4 md:col-span-4 md:row-span-1">
-        {/* 
-        TODO: Corregir ir anterior en la primera pagina //por cambios en la
-        ruta de /checklist/ambulances/shiftId a /checklist/ambulances/shiftId/create.
-        */}
+      <div className="xl:p-4 xl:col-span-4 xl:row-span-1">
         <PaginationChecklist
           isLast={isLastQuestions}
           link="supplies"
@@ -131,7 +127,7 @@ function SupplyRowTable({
   avaible_quantity: number;
 }) {
   return (
-    <li className="grid grid-cols-4 gap-2 border-b border-gray-200 py-2 text-xs sm:text-sm md:gap-4 md:text-base">
+    <li className="grid min-w-[560px] grid-cols-4 gap-2 border-b border-gray-200 py-2 text-xs sm:text-sm md:gap-4 md:text-base">
       <div className="min-w-fit">{category}</div>
       <div className="min-w-fit">{specification}</div>
       <div>
@@ -155,9 +151,9 @@ function SupplyRowTable({
 
 function SuppliesTable({ children }: { children: React.ReactNode }) {
   return (
-    <div className="w-full max-w-4xl mx-auto overflow-x-auto md:p-4">
+    <div className="w-full max-w-4xl mx-auto overflow-x-auto xl:p-4">
       {/* <!-- Encabezado --> */}
-      <div className="grid grid-cols-4 gap-2 font-semibold border-b border-gray-400 pb-2 text-xs text-gray-700 sm:text-sm md:text-base md:gap-4">
+      <div className="grid min-w-[560px] grid-cols-4 gap-2 font-semibold border-b border-gray-400 pb-2 text-xs text-gray-700 sm:text-sm md:text-base md:gap-4">
         <div className="min-w-0 truncate">Categoría</div>
         <div className="min-w-0 truncate">Especificación</div>
         <div className="min-w-0 truncate">Cantidad</div>

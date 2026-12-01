@@ -113,11 +113,11 @@ export default function NotesSignatureForm({
           event.preventDefault();
         }
       }}
-      className="grid grid-cols-1 md:grid-cols-4 auto-rows-auto gap-4 p-4 shadow-md sm:rounded-lg overflow-hidden"
+      className="grid grid-cols-1 xl:grid-cols-4 auto-rows-auto gap-4 p-4 shadow-md sm:rounded-lg overflow-hidden"
     >
-      <div className="p-4 md:col-span-1 md:row-span-1">{children}</div>
+      <div className="p-4 xl:col-span-1 xl:row-span-1">{children}</div>
 
-      <div className="flex flex-col gap-2 p-4 md:col-span-3 md:row-span-1">
+      <div className="flex flex-col gap-2 p-4 xl:col-span-3 xl:row-span-1">
         <h2 className="relative left-4 -top-4 w-[90%] text-xl md:text-2xl font-bold dark:text-white text-center md:text-left">
           {title}
           <span className="inline-block align-middle ms-2">
@@ -127,8 +127,8 @@ export default function NotesSignatureForm({
 
         <FormTextarea key="write-notes" name="notes" rows={10} />
 
-        <div className="flex flex-col gap-4 md:flex-row md:gap-20">
-          <div className="flex flex-col gap-2 md:w-1/2 md:p-4">
+        <div className="flex flex-col gap-4 xl:flex-row xl:gap-20">
+          <div className="flex flex-col gap-2 xl:w-1/2 xl:p-4">
             <FormSignature
               key="write-out-signature"
               name="write-out-signature"
@@ -141,7 +141,7 @@ export default function NotesSignatureForm({
             />
           </div>
 
-          <div className="flex flex-col gap-2 md:w-1/2 md:p-4">
+          <div className="flex flex-col gap-2 xl:w-1/2 xl:p-4">
             <FormSignature
               key="write-in-signature"
               name="write-in-signature"
@@ -156,7 +156,7 @@ export default function NotesSignatureForm({
         </div>
       </div>
 
-      <div className="md:p-4 md:col-span-4 md:row-span-1">
+      <div className="xl:p-4 xl:col-span-4 xl:row-span-1">
         <PaginationChecklist
           isLast
           link={link}

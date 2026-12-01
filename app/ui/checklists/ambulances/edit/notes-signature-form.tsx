@@ -24,15 +24,15 @@ export default function ChecklistAmbulanceSign({
   })[];
 }) {
   const router = useRouter();
-  const { id } = useParams<{ guardId: string; id: string }>();
+  const { id: checklistId } = useParams<{ guardId: string; id: string }>();
   const { answers, reset } = useChecklistAmbulanceStore();
 
   const prepareAnswers = () => purgeDuplicateAnswers(answers);
   const updateCheckListAmbulanceAnswersWithId =
-    updateCheckListAmbulanceAnswers.bind(null, id || "");
+    updateCheckListAmbulanceAnswers.bind(null, checklistId);
   const signCheckListAmbulanceWithId = signCheckListAmbulance.bind(
     null,
-    id || "",
+    checklistId,
   );
 
   return (
