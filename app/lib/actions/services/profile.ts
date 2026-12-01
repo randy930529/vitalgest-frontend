@@ -46,7 +46,7 @@ export class UpdateProfileAction extends BaseServerAction<UserType, UserState> {
     super({
       endpoint: `/api/user/change/info/${id}`,
       method: "PATCH",
-      revalidatePathAfter: ["/profile", "/user/profile/edit"],
+      revalidatePathAfter: ["/user/profile/edit"],
     });
     this.setSchema(UpdateProfile);
   }
@@ -56,7 +56,6 @@ export class UpdateProfileAction extends BaseServerAction<UserType, UserState> {
       const data = this.validate({
         name: formData.get("name"),
         lastname: formData.get("lastname"),
-        phone: formData.get("phone"),
       });
 
       await this.fetchAPI(data);

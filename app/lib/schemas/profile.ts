@@ -5,25 +5,26 @@ import { FILE_UPLOAD } from "@/app/lib/config/constants";
 const FormProfileSchema = z.object({
   name: z
     .string({
-      invalid_type_error: "Por favor ingrese el nombre del usuario.",
+      required_error: "Por favor ingrese el nombre del usuario.",
     })
     .min(2, { message: "El nombre debe tener al menos 2 caracteres." })
+    .max(100, { message: "El nombre no debe exceder los 100 caracteres." })
+    .regex(/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s'-]+$/, {
+      message:
+        "El nombre solo puede contener letras, espacios, guiones o apóstrofes",
+    })
     .trim(),
   lastname: z
     .string({
       required_error: "Por favor ingrese los apellidos del usuario.",
     })
     .min(2, { message: "El apellido debe tener al menos 2 caracteres." })
-    .max(50, { message: "El apellido no debe exceder los 50 caracteres." })
+    .max(250, { message: "El apellido no debe exceder los 250 caracteres." })
     .regex(/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s'-]+$/, {
       message:
         "El apellido solo puede contener letras, espacios, guiones o apóstrofes",
     })
     .trim(),
-  // email: z
-  //   .string()
-  //   .email({ message: "Por favor ingrese un correo electrónico válido." })
-  //   .trim(),
   phone: z
     .string()
     .trim()
@@ -104,6 +105,7 @@ export const UpdateProfile = FormProfileSchema.omit({
   newPassword: true,
   avatarFile: true,
   signatureFile: true,
+  phone: true,
 });
 export const UpdatePassword = FormProfileSchema.omit({
   name: true,

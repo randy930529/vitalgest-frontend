@@ -44,7 +44,7 @@ export async function updateProfile(
 ): Promise<UserState> {
   const signatureResult = await uploadSignature(
     userId,
-    { errors: {}, message: null },
+    { errors: undefined, message: null },
     formData,
   );
 
