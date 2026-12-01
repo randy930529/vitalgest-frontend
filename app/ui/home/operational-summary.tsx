@@ -15,7 +15,7 @@ export default async function OperationalSummary({
   user: UserType;
   gridArea?: string;
 }) {
-  const [guards, currentGuard] = await getHomeGuardData(user);
+  const [guards, currentGuard] = await getHomeGuardData();
   const shifts = guards.data.flatMap((guard) => guard.shifts || []);
 
   const completedChecklists = shifts.reduce(

@@ -19,7 +19,7 @@ export async function FirstStepsSection({ gridArea }: { gridArea?: string }) {
   const user = await fetchUserMe();
   if (!user) return null;
 
-  const [guards] = await getHomeGuardData(user);
+  const [guards] = await getHomeGuardData();
   const canCheckAmbulance = ROLE_MANAGER.accessChlAmbulance(user.role, [
     "head_guard",
   ]);
@@ -196,7 +196,7 @@ export async function OperationalStatusSection({
   user: UserType;
   gridArea?: string;
 }) {
-  const [userGuards, activeGuard] = await getHomeGuardData(user);
+  const [userGuards, activeGuard] = await getHomeGuardData();
   const shiftMe = activeGuard?.shifts.find(
     ({ driver, paramedical }) =>
       driver.id === user.id || paramedical.id === user.id,

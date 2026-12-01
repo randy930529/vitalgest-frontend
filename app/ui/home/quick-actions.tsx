@@ -28,7 +28,7 @@ export default async function QuickActions({
   user: UserType;
   gridArea?: string;
 }) {
-  const [_, activeGuard] = await getHomeGuardData(user);
+  const [_, activeGuard] = await getHomeGuardData();
   const shiftMe = activeGuard?.shifts.find(
     ({ driver, paramedical }) =>
       driver.id === user.id || paramedical.id === user.id,
