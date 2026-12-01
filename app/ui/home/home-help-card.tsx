@@ -1,10 +1,9 @@
-import Link from "next/link";
 import {
-  ArrowRightIcon,
   BookOpenIcon,
   ChevronRightIcon,
   QuestionMarkCircleIcon,
 } from "@heroicons/react/24/outline";
+import ButtonHelp from "@/app/ui/dashboard/button-help";
 
 const frequentlyAskedQuestions = [
   {
@@ -50,15 +49,10 @@ export default function HomeHelpCard({ gridArea }: { gridArea?: string }) {
             Una guardia te permite registrar tu turno, completar checklist de
             ambulancia e insumos, y llevar un control de la operación.
           </p>
-          <Link
-            href="/docs/manual-usuario.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
+          <ButtonHelp
             className="mt-3 inline-flex min-h-9 items-center gap-2 rounded-lg border border-blue-400 px-4 text-sm font-semibold text-blue-700 transition hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          >
-            Ver guía rápida
-            <ArrowRightIcon aria-hidden="true" className="h-4 w-4" />
-          </Link>
+            isNavButton={false}
+          />
         </div>
       </div>
 

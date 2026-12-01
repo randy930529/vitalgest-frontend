@@ -1,32 +1,7 @@
 import { SkeletonBlock, SkeletonLine } from "@/app/ui/components/skeletons";
 
-export function FirstStepsSkeleton({ gridArea }: { gridArea?: string }) {
-  return (
-    <section
-      aria-label="Cargando primeros pasos"
-      className={`${gridArea} rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] sm:p-5`}
-    >
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <SkeletonBlock className="h-10 w-10 rounded-full" />
-          <div className="space-y-2">
-            <SkeletonLine className="h-4 w-28" />
-            <SkeletonLine className="h-3 w-56 max-w-full" />
-          </div>
-        </div>
-        <SkeletonLine className="hidden h-6 w-36 min-[480px]:block" />
-      </div>
-      <div className="mt-4 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4 min-[480px]:grid-cols-4">
-        {Array.from({ length: 4 }, (_, index) => (
-          <div key={index} className="flex flex-col items-center gap-2">
-            <SkeletonBlock className="h-7 w-7 rounded-full" />
-            <SkeletonLine className="h-3 w-24 max-w-full" />
-            <SkeletonLine className="h-3 w-12" />
-          </div>
-        ))}
-      </div>
-    </section>
-  );
+export function FirstStepsSkeleton() {
+  return null;
 }
 
 export function OperationalStatusSkeleton({ gridArea }: { gridArea?: string }) {
@@ -42,9 +17,7 @@ export function OperationalStatusSkeleton({ gridArea }: { gridArea?: string }) {
         <SkeletonBlock className="h-10 w-44 rounded-lg" />
       </div>
       <div className="grid gap-2">
-        <SkeletonBlock className="h-14 rounded-xl" />
-        <SkeletonBlock className="h-14 rounded-xl" />
-        <SkeletonBlock className="h-14 rounded-xl" />
+        <SkeletonBlock className="h-44 rounded-xl" />
       </div>
     </section>
   );
@@ -65,7 +38,6 @@ export function OperationalSummarySkeleton({
           <SkeletonLine className="h-5 w-44" />
           <SkeletonLine className="h-3 w-56 max-w-full" />
         </div>
-        <SkeletonLine className="h-5 w-28" />
       </div>
       <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2 sm:grid-cols-4">
         {Array.from({ length: 4 }, (_, index) => (
