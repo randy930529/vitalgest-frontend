@@ -11,7 +11,7 @@ import {
 import { updateDelegation } from "@/app/lib/actions/delegation";
 import { DelegationState } from "@/app/lib/config/stateConfigs";
 import { FormButtons } from "@/app/ui/button";
-import { FormSelect } from "@/app/ui/dashboard/form-fields";
+import { FormInputSingle, FormSelect } from "@/app/ui/dashboard/form-fields";
 import { getMunicipalitiesOfState } from "@/app/lib/utils";
 import { useFormNotifications } from "@/app/lib/hooks/useFormNotifications";
 
@@ -109,6 +109,18 @@ export default function DelegationEditForm({
               required
               disabled={!mxStateId}
             />
+
+            <div>
+              <FormInputSingle
+                key="identifier"
+                type="text"
+                name="identifier"
+                title="Identificador"
+                placeholder="AMECA-SUR"
+                initialValue={delegation.identifier}
+                errors={state.errors?.identifier}
+              />
+            </div>
           </div>
           <FormButtons
             onCancel={() => router.push("/dashboard/delegations")}

@@ -144,6 +144,7 @@ export type DelegationType = BaseType & {
   pharmacy: {
     id: string;
   };
+  identifier?: string;
 };
 
 export type GuardType = BaseType & {

@@ -25,6 +25,7 @@ export class CreateDelegationAction extends BaseServerAction<
       const data = this.validate({
         state: formData.get("state"),
         municipality: formData.get("municipality"),
+        identifier: formData.get("identifier"),
       });
 
       const stateValues = data.state.split("-");
@@ -34,6 +35,7 @@ export class CreateDelegationAction extends BaseServerAction<
         stateName: stateValues[1],
         municipalityId: Number(municipalityValues[0]),
         municipalityName: municipalityValues[1],
+        identifier: data.identifier,
       };
 
       await this.fetchAPI(newDelegation);
@@ -72,6 +74,7 @@ export class UpdateDelegationAction extends BaseServerAction<
         name: formData.get("name"),
         state: formData.get("state"),
         municipality: formData.get("municipality"),
+        identifier: formData.get("identifier"),
       });
 
       const stateValues = data.state.split("-");
@@ -80,6 +83,7 @@ export class UpdateDelegationAction extends BaseServerAction<
         name: data.name,
         stateId: Number(stateValues[0]),
         municipalityId: Number(municipalityValues[0]),
+        identifier: data.identifier,
       };
       await this.fetchAPI(updatedDelegation);
       await this.revalidate();
