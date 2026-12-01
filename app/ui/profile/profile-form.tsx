@@ -32,9 +32,7 @@ export default function ProfileForm({ user }: { user: UserType }) {
     role: profileUser.role || "",
     status: profileUser.status,
     email: profileUser.email || "",
-    phone: profileUser.phone || "",
     delegation: profileUser.delegation.name || "",
-    avatar: profileUser.avatarUrl || null,
     signature: profileUser.signature || "",
   });
 
@@ -69,13 +67,7 @@ export default function ProfileForm({ user }: { user: UserType }) {
 
     data.append("name", formValue.name.trim());
     data.append("lastname", formValue.lastname.trim());
-    data.append("phone", formValue.phone.trim());
 
-    if (typeof formValue.avatar === "string" && formValue.avatar.trim()) {
-      data.append("avatarUrl", formValue.avatar.trim());
-    }
-
-    appendImageValueToFormData(data, "avatarFile", formValue.avatar);
     appendImageValueToFormData(data, "signatureFile", formValue.signature);
 
     startTransition(() => {
@@ -84,17 +76,14 @@ export default function ProfileForm({ user }: { user: UserType }) {
   }
 
   return (
-    <div className="mt-7">
-      <ProfileEditView
-        value={formValue}
-        onFieldChange={updateField}
-        onSubmit={handleSubmit}
-        isSubmitting={isLoading}
-        onCancel={() => router.push(cancelPath)}
-        title="Editar perfil"
-        subtitle="Actualiza la información visible del usuario, su foto y su firma para documentos internos."
-        extraHeaderContent={<ChangePassword userId={profileUser?.id || ""} />}
-      />
-    </div>
+    <ProfileEditView
+      value={formValue}
+      state={state}
+      onFieldChange={updateField}
+      onSubmit={handleSubmit}
+      isSubmitting={isLoading}
+      onCancel={() => router.push(cancelPath)}
+      changePasswordButton={<ChangePassword userId={profileUser?.id || ""} />}
+    />
   );
 }

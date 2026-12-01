@@ -282,16 +282,6 @@ export const getCustomDelegations = (delegations?: DelegationType[]) => {
   }));
 };
 
-export const formatUserStatusLabel = (
-  status?: boolean | string | null,
-): "Activo" | "Inactivo" => {
-  if (typeof status === "string") {
-    return status.trim().toLowerCase() === "true" ? "Activo" : "Inactivo";
-  }
-
-  return status ? "Activo" : "Inactivo";
-};
-
 /**
  * Sanitiza cadenas de texto de formularios para evitar etiquetas y caracteres peligrosos.
  * @param value Texto de entrada del usuario.

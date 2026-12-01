@@ -388,9 +388,7 @@ export type ProfileFormData = {
   role: string;
   status?: boolean | string;
   email: string;
-  phone: string;
   delegation: string;
-  avatar: ImageUploaderValue;
   signature: ImageUploaderValue;
 };
 

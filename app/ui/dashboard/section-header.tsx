@@ -47,7 +47,8 @@ const customSectionMeta: {
   },
   profile: {
     title: "Edición de Perfil",
-    subtitle: "Actualiza la información del usuario",
+    subtitle:
+      "Actualiza la información del usuario y su firma para documentos internos",
   },
   history: {
     title: "Historial de Operaciones",
