@@ -76,6 +76,9 @@ export const ERROR_MESSAGES = {
     DATE_EXPIRED: "La fecha ya expiró.",
     GUARD_ALREADY_EXISTS: "La guardia ya existe.",
     CHECKLIST_AMBULANCE_NOT_FOUND: "Checklist de ambulancia no encontrado.",
+    AMBULANCE_WITHOUT_SUPPLIES: "La ambulancia no tiene insumos asignados.",
+    AMBULANCE_SUPPLIES_BELOW_MINIMUM:
+      "La ambulancia no tiene suficientes insumos.",
 
     SHIFT_NOT_FOUND: "Turno no encontrado.",
 
