@@ -223,6 +223,9 @@ export function DelegationGuardChiefSelector({
         disabled={!!defaultDelegationId}
         required
       />
+      {defaultDelegationId && (
+        <input type="hidden" name="delegation" value={delegationId} />
+      )}
 
       <FormSelect
         key={`guardChief-select-${guardChiefId}`}
@@ -235,6 +238,9 @@ export function DelegationGuardChiefSelector({
         disabled={!delegationId || !!defaultGuardChiefId}
         required
       />
+      {defaultGuardChiefId && (
+        <input type="hidden" name="guardChief" value={guardChiefId} />
+      )}
     </>
   );
 }
