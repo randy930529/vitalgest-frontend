@@ -27,27 +27,34 @@ export default async function EditCheckListAmbulancePage({
 }: {
   params: Promise<{ guardId: string; id: string }>;
   searchParams: Promise<{
+    shiftId: string | undefined;
     step: string | undefined;
     notes: string | undefined;
   }>;
 }) {
   // (Página) Editar el CheckList de Ambulancia - [SSR]
 
-  const { guardId, id: ambulanceId } = await params;
-  const { step, notes } = await searchParams;
+  const { guardId, id: checklistId } = await params;
+  const { shiftId, step, notes } = await searchParams;
+  const editSearchParams = new URLSearchParams();
+  if (shiftId) editSearchParams.set("shiftId", shiftId);
+  if (step) editSearchParams.set("step", step);
+  if (notes) editSearchParams.set("notes", notes);
 
   return (
-    <section className="bg-gray-50 dark:bg-gray-900 p-3 sm:p-5 pt-0">
+    <section className="vital-shell">
       <Breadcrumbs
         breadcrumbs={[
           { label: "", href: "/" },
           {
             label: "Chequeo de Ambulancia",
-            href: `/checklists/${guardId}/ambulances/${ambulanceId}/create`,
+            href: shiftId
+              ? `/checklists/${guardId}/ambulances/${shiftId}/create`
+              : "/history/guards",
           },
           {
             label: "Checklist",
-            href: `/checklists/${guardId}/ambulances/${ambulanceId}/edit?step=${step}`,
+            href: `/checklists/${guardId}/ambulances/${checklistId}/edit?${editSearchParams.toString()}`,
             active: true,
           },
         ]}

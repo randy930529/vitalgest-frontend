@@ -38,28 +38,26 @@ export default async function QuickActions({
   const canContinueChecklist =
     ROLE_MANAGER.accessChlAmbulance(user.role) ||
     ROLE_MANAGER.accessChlSupplies(user.role);
-  const checklistAmbulancePath =
-    canContinueChecklist &&
-    shiftMe?.checklistAmbulance &&
-    shiftMe?.checklistAmbulance.sign_recipient_path
-      ? ""
-      : "ambulances";
-  const checklistSuppliesPath =
-    canContinueChecklist &&
-    shiftMe?.checklistSupplies &&
-    shiftMe?.checklistSupplies.sign_recipient_path
-      ? ""
-      : "supplies";
+  const useAmbulanceChecklist = ROLE_MANAGER.accessChlAmbulance(user.role);
+  const checklistType = useAmbulanceChecklist ? "ambulances" : "supplies";
+  const checklist = useAmbulanceChecklist
+    ? shiftMe?.checklistAmbulance
+    : shiftMe?.checklistSupplies;
 
   const checklistPending = {
-    path: ROLE_MANAGER.accessChlAmbulance(user.role)
-      ? checklistAmbulancePath
-      : checklistSuppliesPath,
-    param: ROLE_MANAGER.accessChlAmbulance(user.role)
-      ? "edit?step=1"
-      : `edit?ambulance=${shiftMe?.ambulance.id}&step=1`,
     checklistUrl(): string {
-      return `/checklists/${activeGuard?.id}/${this.path}/${shiftMe?.id}/${this.param}`;
+      if (!activeGuard || !shiftMe || checklist?.sign_recipient_path) {
+        return "/history/guards";
+      }
+
+      const routeId = checklist?.id ?? shiftMe.id;
+      const route = !checklist
+        ? "create"
+        : useAmbulanceChecklist
+          ? `edit?shiftId=${shiftMe.id}&step=1`
+          : `edit?shiftId=${shiftMe.id}&ambulance=${shiftMe.ambulance.id}&step=1`;
+
+      return `/checklists/${activeGuard.id}/${checklistType}/${routeId}/${route}`;
     },
   };
 
@@ -78,7 +76,9 @@ export default async function QuickActions({
           },
         ]
       : []),
-    ...(canContinueChecklist
+    ...(canContinueChecklist &&
+    shiftMe &&
+    !checklist?.sign_recipient_path
       ? [
           {
             href: checklistPending.checklistUrl(),

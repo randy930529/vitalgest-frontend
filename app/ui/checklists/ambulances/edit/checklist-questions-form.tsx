@@ -71,11 +71,11 @@ export default function ChecklistQuestionsForm({
   return (
     <form
       action={handleSubmit}
-      className="grid grid-cols-1 md:grid-cols-4 auto-rows-auto gap-4 p-4 shadow-md sm:rounded-lg overflow-hidden"
+      className="grid grid-cols-1 xl:grid-cols-4 auto-rows-auto gap-4 p-4 shadow-md sm:rounded-lg overflow-hidden"
     >
-      <div className="p-4 md:col-span-1 md:row-span-1">{children}</div>
+      <div className="p-4 xl:col-span-1 xl:row-span-1">{children}</div>
 
-      <div className="flex flex-col gap-2 p-4 md:col-span-3 md:row-span-1">
+      <div className="flex flex-col gap-2 p-4 xl:col-span-3 xl:row-span-1">
         <h2 className="relative left-4 -top-4 w-[90%] text-xl md:text-2xl font-bold dark:text-white text-center md:text-left">
           {title}
         </h2>
@@ -105,7 +105,7 @@ export default function ChecklistQuestionsForm({
           </div>
         ))}
       </div>
-      <div className="md:p-4 md:col-span-4 md:row-span-1">
+      <div className="xl:p-4 xl:col-span-4 xl:row-span-1">
         <PaginationChecklist
           isLast={isLastQuestions}
           submitDisabled={isPending}

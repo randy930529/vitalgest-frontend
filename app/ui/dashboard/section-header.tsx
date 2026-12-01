@@ -58,9 +58,25 @@ const customSectionMeta: {
     title: "Reporte de Checklists",
     subtitle: "Consulta el reporte de inspectiones de checklists",
   },
+  "checklist-ambulances": {
+    title: "Checklist de Ambulancia",
+    subtitle: "Registro operativo y revisión de la unidad",
+  },
+  "checklist-supplies": {
+    title: "Checklist de Insumos",
+    subtitle: "Revisión del equipamiento asignado a la ambulancia",
+  },
 } as const;
 
 function getSectionMeta(segments: string[]) {
+  if (segments[0] === "checklists") {
+    return customSectionMeta[
+      segments[2] === "supplies"
+        ? "checklist-supplies"
+        : "checklist-ambulances"
+    ];
+  }
+
   const segment = segments.length === 0 ? "null" : segments[1] || "dashboard";
   return customSectionMeta[segment] || {};
 }

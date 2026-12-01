@@ -17,26 +17,26 @@ export default async function CheckListSuppliesPage({
 }) {
   // (Página) CheckList de Insumos - [SSR]
 
-  const { id, guardId } = await params;
+  const { id: shiftId, guardId } = await params;
 
   return (
-    <div className="bg-gray-50 dark:bg-gray-900 p-3 sm:p-5">
+    <section className="vital-shell">
       <Breadcrumbs
         breadcrumbs={[
           { label: "", href: "/" },
           {
             label: "Chequeo de Insumos",
-            href: `/checklists/${guardId}/supplies/${id}/create`,
+            href: `/checklists/${guardId}/supplies/${shiftId}/create`,
             active: true,
           },
         ]}
       />
       <Suspense fallback={<ChecklistCreateSkeleton />}>
         <WrapperForm
-          fetchData={async () => await fetchShiftById(id)}
+          fetchData={async () => await fetchShiftById(shiftId)}
           WrappedComponent={ChecklistSuppliesForm}
         />
       </Suspense>
-    </div>
+    </section>
   );
 }

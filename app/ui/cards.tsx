@@ -226,14 +226,16 @@ export function ChecklistsLinkCard({
   title,
   link,
   guardId,
-  id,
+  shiftId,
+  checklistId,
   isChecked,
   param = "create",
 }: {
   title: string;
   link: string;
   guardId: string;
-  id: string;
+  shiftId?: string;
+  checklistId?: string;
   isChecked?: boolean;
   param?: string;
 }) {
@@ -242,9 +244,12 @@ export function ChecklistsLinkCard({
     : param.startsWith("edit")
       ? "Pendiente"
       : "No generado";
-  const checklistUrl = link
-    ? `/checklists/${guardId}/${link}/${id}/${param}`
-    : "#";
+  const routeId = param.startsWith("edit") ? checklistId : shiftId;
+  if (link && !isChecked && !routeId) {
+    throw new Error("Se requiere el ID del turno o del checklist.");
+  }
+  const checklistUrl =
+    link && routeId ? `/checklists/${guardId}/${link}/${routeId}/${param}` : "#";
 
   return (
     <div className="flex flex-col gap-2 rounded-lg p-2 shadow-md transition-shadow hover:shadow-lg">

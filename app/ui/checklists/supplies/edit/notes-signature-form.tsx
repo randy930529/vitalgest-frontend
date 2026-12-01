@@ -26,7 +26,7 @@ export default function ChecklistSupplySign({
   })[];
 }) {
   const router = useRouter();
-  const { id } = useParams<{ guardId: string; id: string }>();
+  const { id: checklistId } = useParams<{ guardId: string; id: string }>();
   const { answers, reset } = useChecklistSupplyStore();
 
   const prepareAnswers = () => {
@@ -39,9 +39,9 @@ export default function ChecklistSupplySign({
 
   const updateCheckListAnswersWithId = updateCheckListSupplyAnswers.bind(
     null,
-    id || "",
+    checklistId,
   );
-  const signCheckListWithId = signCheckListSupply.bind(null, id || "");
+  const signCheckListWithId = signCheckListSupply.bind(null, checklistId);
 
   return (
     <NotesSignatureForm
