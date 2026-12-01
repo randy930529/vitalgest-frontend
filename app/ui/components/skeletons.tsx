@@ -253,11 +253,61 @@ export function ChecklistNotesSkeleton() {
 
 export function ProfileEditSkeleton() {
   return (
-    <section className="mt-7 space-y-6">
-      <SkeletonBlock className="h-64" />
+    <section className="min-h-screen px-3 pb-8 sm:px-5 md:gap-8 md:pb-12">
       <div className="grid gap-6 xl:grid-cols-[380px,minmax(0,1fr)]">
-        <SkeletonBlock className="h-[520px]" />
-        <SkeletonBlock className="h-[520px]" />
+        <div className="space-y-6 rounded-[32px] border border-white/80 bg-white/90 p-5 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] backdrop-blur-sm sm:p-6">
+          <div className="grid gap-3 sm:grid-cols-3 xl:grid-cols-1">
+            <SkeletonBlock className="h-20 rounded-[24px] border border-blue-100 bg-blue-50/80 p-4" />
+            <SkeletonBlock className="h-20 rounded-[24px] border border-blue-100 bg-blue-50/80 p-4" />
+            <SkeletonBlock className="h-20 rounded-[24px] border border-blue-100 bg-blue-50/80 p-4" />
+            <SkeletonBlock className="h-64 space-y-6 rounded-[28px] border border-slate-100 p-5 mt-3" />
+          </div>
+        </div>
+
+        <div className="space-y-6 rounded-[32px] border border-white/80 bg-white/90 p-5 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] backdrop-blur-sm sm:p-6 lg:p-8">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="space-y-6 rounded-[28px] border border-slate-100 bg-slate-50/60 p-5">
+              <div className="space-y-1">
+                <h2 className="text-sm font-semibold text-slate-900">
+                  Informacion general
+                </h2>
+                <p className="text-sm text-slate-500">
+                  Aqui puedes actualizar tu nombre y apellidos.
+                </p>
+              </div>
+
+              <div className="grid gap-4">
+                <label className="space-y-2">
+                  <span className="text-sm font-semibold text-slate-700">
+                    Nombre
+                  </span>
+                  <SkeletonBlock className="h-14" />
+                </label>
+                <label className="space-y-2">
+                  <span className="text-sm font-semibold text-slate-700">
+                    Apellidos
+                  </span>
+                  <SkeletonBlock className="h-14" />
+                </label>
+              </div>
+            </div>
+            <div className="rounded-[28px] border border-slate-100 bg-slate-50/60 p-5">
+              <div>
+                <p className="text-sm font-semibold text-slate-800">
+                  Firma digital
+                </p>
+                <p className="text-xs text-slate-500">
+                  Imagen que se imprimira en formatos y validaciones internas
+                </p>
+              </div>
+              <SkeletonBlock className="h-52 mt-3" />
+            </div>
+          </div>
+          <div className="flex w-full flex-col-reverse gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-end">
+            <SkeletonBlock className="h-12 w-28" />
+            <SkeletonBlock className="h-12 w-48" />
+          </div>
+        </div>
       </div>
     </section>
   );
