@@ -1,7 +1,7 @@
 import { ShiftType } from "@/app/lib/definitions";
 import { BaseServerAction } from "@/app/lib/core/base-action";
 import { ShiftState } from "@/app/lib/config/stateConfigs";
-import { CreateShift, UpdateShift } from "@/app/lib/schema";
+import { CreateShift, UpdateShift } from "@/app/lib/schemas/shift";
 
 export class CreateShiftAction extends BaseServerAction<ShiftType, ShiftState> {
   constructor() {

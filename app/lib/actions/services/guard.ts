@@ -1,7 +1,7 @@
 import { GuardType } from "@/app/lib/definitions";
 import { BaseServerAction } from "@/app/lib/core/base-action";
 import { GuardState } from "@/app/lib/config/stateConfigs";
-import { CreateGuard, UpdateGuard } from "@/app/lib/schema";
+import { CreateGuard, UpdateGuard } from "@/app/lib/schemas/guard";
 
 export class CreateGuardAction extends BaseServerAction<GuardType, GuardState> {
   constructor() {

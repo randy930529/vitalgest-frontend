@@ -1,7 +1,7 @@
 import { ChecklistQuestionsType } from "@/app/lib/definitions";
 import { BaseServerAction } from "@/app/lib/core/base-action";
 import { QuestionState } from "@/app/lib/config/stateConfigs";
-import { CreateQuestion, UpdateQuestion } from "@/app/lib/schema";
+import { CreateQuestion, UpdateQuestion } from "@/app/lib/schemas/question";
 
 export class CreateQuestionAction extends BaseServerAction<
   ChecklistQuestionsType,

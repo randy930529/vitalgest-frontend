@@ -14,7 +14,7 @@ import {
   CreateChecklist,
   CreateChecklistSupplies,
   SignChecklist,
-} from "@/app/lib/schema";
+} from "@/app/lib/schemas/checklist";
 
 export class CreateChecklistAmbulanceAction extends BaseServerAction<
   CheckListAmbulanceType,

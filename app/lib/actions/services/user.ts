@@ -1,7 +1,7 @@
 import { UserType } from "@/app/lib/definitions";
 import { BaseServerAction } from "@/app/lib/core/base-action";
 import { UserState } from "@/app/lib/config/stateConfigs";
-import { CreateUser, UpdateUser } from "@/app/lib/schema";
+import { CreateUser, UpdateUser } from "@/app/lib/schemas/user";
 
 export class CreateUserAction extends BaseServerAction<UserType, UserState> {
   constructor() {

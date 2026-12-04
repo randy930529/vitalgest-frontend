@@ -9,7 +9,7 @@ import {
   CreateSupplyPharmacy,
   UpdateSupplyAmbulance,
   UpdateSupplyPharmacy,
-} from "@/app/lib/schema";
+} from "@/app/lib/schemas/supply";
 
 /*--------------Gestión de insumos en las farmacias----------------------*/
 export class CreateSupplyInPharmacyAction extends BaseServerAction<

@@ -12,7 +12,7 @@ import {
   CreateQuestionSubcategory,
   UpdateQuestionCategory,
   UpdateQuestionSubcategory,
-} from "@/app/lib/schema";
+} from "@/app/lib/schemas/question-taxonomy";
 
 export class CreateQuestionCategoryAction extends BaseServerAction<
   QuestionCategoryType,

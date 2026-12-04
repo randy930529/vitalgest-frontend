@@ -1,7 +1,7 @@
 import { DelegationType } from "@/app/lib/definitions";
 import { BaseServerAction } from "@/app/lib/core/base-action";
 import { DelegationState } from "@/app/lib/config/stateConfigs";
-import { CreateDelegation, UpdateDelegation } from "@/app/lib/schema";
+import { CreateDelegation, UpdateDelegation } from "@/app/lib/schemas/delegation";
 
 export class CreateDelegationAction extends BaseServerAction<
   DelegationType,
