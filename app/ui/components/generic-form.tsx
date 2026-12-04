@@ -40,9 +40,6 @@ export interface GenericFormProps<
 
   /** Campos condicionales basados en estado */
   conditionalFields?: Record<string, (state: T) => boolean>;
-
-  /** Callback personalizado para validación cliente */
-  onValidate?: (data: Record<string, any>) => Record<string, string>;
 }
 
 /**
@@ -60,7 +57,6 @@ export function GenericForm<T extends StateType<Record<string, string[]>>>({
   submitIcon,
   cancelIcon,
   conditionalFields = {},
-  onValidate,
 }: GenericFormProps<T>) {
   const [state, formAction, isLoading] = useActionState<T, FormData>(
     onSubmit,

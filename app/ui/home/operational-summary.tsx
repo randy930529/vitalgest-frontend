@@ -4,15 +4,12 @@ import {
   ShieldCheckIcon,
   TruckIcon,
 } from "@heroicons/react/24/outline";
-import { UserType } from "@/app/lib/definitions";
 import { getHomeGuardData } from "@/app/ui/home/home-guard-data";
 import { getElapsedMessage } from "@/app/lib/utils";
 
 export default async function OperationalSummary({
-  user,
   gridArea,
 }: {
-  user: UserType;
   gridArea?: string;
 }) {
   const [guards, currentGuard] = await getHomeGuardData();

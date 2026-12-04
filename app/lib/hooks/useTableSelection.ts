@@ -6,7 +6,7 @@ type SelectableItem = {
   id: string;
 };
 
-type TableSelection<T extends SelectableItem> = {
+type TableSelection = {
   selectedIds: string[];
   setSelectedIds: Dispatch<SetStateAction<string[]>>;
   allSelected: boolean;
@@ -14,9 +14,7 @@ type TableSelection<T extends SelectableItem> = {
   handleSelectAllChange: (checked: boolean) => void;
 };
 
-export function useTableSelection<T extends SelectableItem>(
-  items: T[],
-): TableSelection<T> {
+export function useTableSelection(items: SelectableItem[]): TableSelection {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const itemIds = items.map(({ id }) => id);
   const allSelected =
