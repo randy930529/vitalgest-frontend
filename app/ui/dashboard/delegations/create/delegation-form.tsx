@@ -61,7 +61,7 @@ function CustomFiles({
     );
   }, [mxStateId]);
 
-  function handleOption(name: string, value: string) {
+  function handleOption(_name: string, value: string) {
     setMxStateId(value);
   }
 

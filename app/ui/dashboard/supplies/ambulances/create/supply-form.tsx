@@ -158,12 +158,12 @@ function CustomFiles({
     [avaibleQuantity, requestedQuantity],
   );
 
-  function handleSupply(name: string, supplyId: string) {
+  function handleSupply(_name: string, supplyId: string) {
     setSelectedSupplyId(supplyId);
     setRequestedQuantity(0);
   }
 
-  function handleAvaibleQuantitySupply(name: string, value: string) {
+  function handleAvaibleQuantitySupply(_name: string, value: string) {
     const requested = Number(value);
 
     if (

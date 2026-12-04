@@ -110,7 +110,7 @@ function CustomFilters({ categories }: { categories: AuditLogCategoryType[] }) {
     [selectedCategory],
   );
 
-  function handleOption(name: string, value: string) {
+  function handleOption(_name: string, value: string) {
     setEntity(value);
     setAction("");
   }
@@ -147,7 +147,7 @@ function CustomFilters({ categories }: { categories: AuditLogCategoryType[] }) {
             value: action,
           })),
         ]}
-        handleOption={(name, value) => setAction(value)}
+        handleOption={(_name, value) => setAction(value)}
         required
         disabled={!entity}
       />

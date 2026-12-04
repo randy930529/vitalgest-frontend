@@ -198,7 +198,7 @@ export function DelegationGuardChiefSelector({
     [delegationId, guardChiefs],
   );
 
-  function handleOption(name: string, value: string) {
+  function handleOption(_name: string, value: string) {
     setDelegation(value);
     setGuardChief("");
   }
@@ -233,7 +233,7 @@ export function DelegationGuardChiefSelector({
         title="Jefe de Guardia"
         defaultValue={guardChiefId}
         options={guardChiefsDelegations}
-        handleOption={(name, value) => setGuardChief(value)}
+        handleOption={(_name, value) => setGuardChief(value)}
         errors={state.errors?.guardChief}
         disabled={!delegationId || !!defaultGuardChiefId}
         required

@@ -40,7 +40,6 @@ export default function OrdersTable({
   const { data: orders, totalRecords } = data;
   const {
     selectedIds,
-    setSelectedIds,
     allSelected,
     handleCheckboxChange,
     handleSelectAllChange,

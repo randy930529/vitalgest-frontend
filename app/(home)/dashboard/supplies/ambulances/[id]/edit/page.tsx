@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { fetchDelegations } from "@/app/lib/data/delegations";
 import { fetchAmbulanceSupplyById } from "@/app/lib/data/supplies";
 import {
   fetchAmbulanceAreas,
@@ -17,22 +16,14 @@ export default async function AmbulanceSupplyEditPage({
   params: Promise<{ id: string }>;
   searchParams: Promise<{
     ambulance: string;
-    pharmacy: string;
   }>;
 }) {
   const { id } = await params;
-  let { ambulance: ambulanceId, pharmacy: pharmacyId } = await searchParams;
+  let { ambulance: ambulanceId } = await searchParams;
 
   if (!ambulanceId) {
-    const [delegations, ambulances] = await Promise.all([
-      fetchDelegations().then((result) => result.data),
-      fetchAmbulances().then((result) => result.data),
-    ]);
+    const ambulances = await fetchAmbulances().then((result) => result.data);
     ambulanceId = ambulances[0]?.id || "";
-
-    const delegationId = ambulances[0]?.delegation?.id || "";
-    pharmacyId =
-      delegations.find(({ id }) => id === delegationId)?.pharmacy.id || "";
   }
 
   const fetchSupplyByIdAndAmbulances = async () =>

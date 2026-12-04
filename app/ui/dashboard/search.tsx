@@ -64,7 +64,7 @@ export function SearchPharmacieSupplies({
     }),
   );
 
-  const handleSearch = (name: string, pharmacyId: string) => {
+  const handleSearch = (_name: string, pharmacyId: string) => {
     const params = new URLSearchParams(searchParams);
 
     if (pharmacyId) {
@@ -116,7 +116,7 @@ export function SearchAmbulanceSupplies({
     label: number,
   }));
 
-  const handleSearch = (name: string, ambulanceId: string) => {
+  const handleSearch = (_name: string, ambulanceId: string) => {
     const params = new URLSearchParams(searchParams);
 
     if (ambulanceId) {

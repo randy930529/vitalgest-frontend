@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { notFound, useRouter } from "next/navigation";
 import { PencilSquareIcon } from "@heroicons/react/24/outline";
 import {
@@ -52,11 +52,17 @@ export default function DelegationEditForm({
     CustomOptions[]
   >(getMunicipalitiesOfState(mxStateId, customMxStates));
 
+  useEffect(() => {
+    setCustomMunicipalities(
+      getMunicipalitiesOfState(mxStateId, customMxStates),
+    );
+  }, [mxStateId, customMxStates]);
+
   useFormNotifications({
     state,
   });
 
-  function handleOption(name: string, value: string) {
+  function handleOption(_name: string, value: string) {
     setMxStateId(value);
   }
 
