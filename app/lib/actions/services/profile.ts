@@ -34,7 +34,10 @@ export class UpdateUserPasswordAction extends BaseServerAction<
       });
       await this.revalidate();
 
-      return { message: "Contraseña actualizada exitosamente." };
+      return {
+        ...prevState,
+        message: "Contraseña actualizada exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -61,7 +64,10 @@ export class UpdateProfileAction extends BaseServerAction<UserType, UserState> {
       await this.fetchAPI(data);
       await this.revalidate();
 
-      return { message: "Perfil actualizado exitosamente." };
+      return {
+        ...prevState,
+        message: "Perfil actualizado exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -94,7 +100,11 @@ export class UploadSignatureAction extends BaseServerAction<
 
       const signature = await this.fetchAPI(data);
 
-      return { message: "Firma subida exitosamente.", signature };
+      return {
+        ...prevState,
+        message: "Firma subida exitosamente.",
+        signature,
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -126,7 +136,10 @@ export class UpdateSignatureAction extends BaseServerAction<
       await this.fetchAPI(data);
       await this.revalidate();
 
-      return { message: "Firma actualizada exitosamente." };
+      return {
+        ...prevState,
+        message: "Firma actualizada exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }

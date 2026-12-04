@@ -41,7 +41,10 @@ export class CreateDelegationAction extends BaseServerAction<
       await this.fetchAPI(newDelegation);
       await this.revalidate();
 
-      return { message: "Delegación creada exitosamente." };
+      return {
+        ...prevState,
+        message: "Delegación creada exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -88,7 +91,10 @@ export class UpdateDelegationAction extends BaseServerAction<
       await this.fetchAPI(updatedDelegation);
       await this.revalidate();
 
-      return { message: "Delegación actualizada exitosamente." };
+      return {
+        ...prevState,
+        message: "Delegación actualizada exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }

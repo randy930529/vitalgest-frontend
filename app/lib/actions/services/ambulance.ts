@@ -32,7 +32,10 @@ export class CreateAmbulanceAction extends BaseServerAction<
       await this.fetchAPI(data);
       await this.revalidate();
 
-      return { message: "Ambulancia creada exitosamente." };
+      return {
+        ...prevState,
+        message: "Ambulancia creada exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -68,7 +71,10 @@ export class UpdateAmbulanceAction extends BaseServerAction<
       await this.fetchAPI(data);
       await this.revalidate();
 
-      return { message: "Ambulancia actualizada exitosamente." };
+      return {
+        ...prevState,
+        message: "Ambulancia actualizada exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }

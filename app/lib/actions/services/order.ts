@@ -37,7 +37,10 @@ export class UpdateOrderAction extends BaseServerAction<
       });
       await this.revalidate();
 
-      return { message: "Pedido registrado exitosamente." };
+      return {
+        ...prevState,
+        message: "Pedido registrado exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }

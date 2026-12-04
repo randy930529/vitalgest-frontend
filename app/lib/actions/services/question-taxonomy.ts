@@ -35,7 +35,10 @@ export class CreateQuestionCategoryAction extends BaseServerAction<
     try {
       await this.fetchAPI(this.validate({ name: formData.get("name") }));
       await this.revalidate();
-      return { message: "Categoría creada exitosamente." };
+      return {
+        ...prevState,
+        message: "Categoría creada exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -69,7 +72,10 @@ export class UpdateQuestionCategoryAction extends BaseServerAction<
         }),
       );
       await this.revalidate();
-      return { message: "Categoría actualizada exitosamente." };
+      return {
+        ...prevState,
+        message: "Categoría actualizada exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -126,7 +132,10 @@ export class CreateQuestionSubcategoryAction extends BaseServerAction<
         }),
       );
       await this.revalidate();
-      return { message: "Subcategoría creada exitosamente." };
+      return {
+        ...prevState,
+        message: "Subcategoría creada exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -161,7 +170,10 @@ export class UpdateQuestionSubcategoryAction extends BaseServerAction<
         }),
       );
       await this.revalidate();
-      return { message: "Subcategoría actualizada exitosamente." };
+      return {
+        ...prevState,
+        message: "Subcategoría actualizada exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }

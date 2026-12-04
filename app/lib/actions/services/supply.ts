@@ -43,7 +43,10 @@ export class CreateSupplyInPharmacyAction extends BaseServerAction<
       await this.fetchAPI({ ...data, expirationDate });
       await this.revalidate();
 
-      return { message: "Insumo agregado exitosamente." };
+      return {
+        ...prevState,
+        message: "Insumo agregado exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -82,7 +85,10 @@ export class UpdateSupplyInPharmacyAction extends BaseServerAction<
       await this.fetchAPI({ ...data, expirationDate });
       await this.revalidate();
 
-      return { message: "Insumo actualizado exitosamente." };
+      return {
+        ...prevState,
+        message: "Insumo actualizado exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -153,7 +159,10 @@ export class CreateSupplyInAmbulanceAction extends BaseServerAction<
       });
       await this.revalidate();
 
-      return { message: "Insumo agregado exitosamente." };
+      return {
+        ...prevState,
+        message: "Insumo agregado exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -191,7 +200,10 @@ export class UpdateSupplyInAmbulanceAction extends BaseServerAction<
       await this.fetchAPI(data);
       await this.revalidate();
 
-      return { message: "Insumo actualizado exitosamente." };
+      return {
+        ...prevState,
+        message: "Insumo actualizado exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }

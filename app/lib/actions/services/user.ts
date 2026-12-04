@@ -29,7 +29,10 @@ export class CreateUserAction extends BaseServerAction<UserType, UserState> {
       await this.fetchAPI(data);
       await this.revalidate();
 
-      return { message: "Usuario creado exitosamente." };
+      return {
+        ...prevState,
+        message: "Usuario creado exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -63,7 +66,10 @@ export class UpdateUserAction extends BaseServerAction<UserType, UserState> {
       await this.fetchAPI(data);
       await this.revalidate();
 
-      return { message: "Usuario actualizado exitosamente." };
+      return {
+        ...prevState,
+        message: "Usuario actualizado exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }

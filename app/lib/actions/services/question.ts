@@ -32,7 +32,10 @@ export class CreateQuestionAction extends BaseServerAction<
       await this.fetchAPI(data);
       await this.revalidate();
 
-      return { message: "Pregunta creada exitosamente." };
+      return {
+        ...prevState,
+        message: "Pregunta creada exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -71,7 +74,10 @@ export class UpdateQuestionAction extends BaseServerAction<
       await this.fetchAPI(data);
       await this.revalidate();
 
-      return { message: "Pregunta actualizada exitosamente." };
+      return {
+        ...prevState,
+        message: "Pregunta actualizada exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
