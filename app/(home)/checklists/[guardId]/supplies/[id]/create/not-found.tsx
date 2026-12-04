@@ -1,15 +1,1 @@
-import { FaceFrownIcon } from "@heroicons/react/24/outline";
-import { Notfound404 } from "@/app/ui/page-error";
-
-export default function NotFound() {
-  return (
-    <main className="flex h-full flex-col items-center justify-center gap-2 p-6">
-      <FaceFrownIcon className="w-10 text-gray-400" />
-      <Notfound404
-        error={404}
-        message="No se encontró la guardia solicitada."
-        goBack="/"
-      />
-    </main>
-  );
-}
+export { GuardChecklistNotFound as default } from "@/app/ui/components/not-found-pages";
