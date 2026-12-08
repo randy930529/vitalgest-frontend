@@ -59,7 +59,7 @@ export const ERROR_MESSAGES = {
 
     DELEGATION_ACCESS_DENIED: "Acceso denegado a la delegación.",
     DELEGATION_MISMATCH: "La delegación no corresponde al usuario.",
-    ADMIN_ROLE_RESTRICTED: "El rol de administrador está restringido.",
+    ADMIN_ROLE_RESTRICTED: "Restringido para administradores.",
     DELEGATION_NOT_FOUND: "Delegación no encontrada.",
 
     // * errores de las guardias
@@ -93,6 +93,15 @@ export const ERROR_MESSAGES = {
 
     // * errores de los insumos de farmacia
     QUANTITY_NOT_EXIST: "Cantidad solicitada no disponible en farmacia.",
+
+    // * errores de los checklists
+    KM_NOT_GREATER_THAN_CURRENT:
+      "Los kilómetros no pueden ser menores que los actuales.",
+    MISSING_KM: "Falta el kilometraje.",
+    INVALID_KM: "El kilometraje debe ser un número.",
+    INVALID_DELIVERER_ID: "Entregador inválido.",
+    INVALID_RECIPIENT_ID: "Receptor inválido.",
+    CHECKLIST_SUPPLY_NOT_FOUND: "Insumo de checklist no encontrado.",
   },
   get(code: string): string {
     return (
