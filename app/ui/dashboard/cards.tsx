@@ -1,14 +1,22 @@
+import clsx from "clsx";
+import {
+  MapPinIcon,
+  CalendarIcon,
+  TruckIcon,
+  UsersIcon,
+} from "@heroicons/react/24/outline";
 import { fetchDelegationById } from "@/app/lib/data/delegations";
-import { MapPinIcon } from "@heroicons/react/24/outline";
+import { ToneVariants, UserType } from "@/app/lib/definitions";
+import { getElapsedMessage } from "@/app/lib/utils";
 
-export type StatCardProps = {
+export interface StatCardProps {
   title: string;
   value: string | number;
   icon: React.ElementType;
   color: string;
-};
+}
 
-type DashboardCardShellProps = StatCardProps & {
+interface DashboardCardShellProps extends StatCardProps {
   wrapperClassName: string;
   layoutClassName?: string;
   textContainerClassName?: string;
@@ -19,7 +27,7 @@ type DashboardCardShellProps = StatCardProps & {
   iconContainerClassName?: string;
   iconClassName?: string;
   titleTag?: "p" | "h2";
-};
+}
 
 function DashboardCardShell({
   title,
@@ -125,5 +133,68 @@ export function CardAmbulancesGuard({
       iconContainerClassName="rounded-2xl p-3.5 shadow-[0_20px_35px_-20px_rgba(15,23,42,0.6)]"
       iconClassName="h-8 w-8 text-white"
     />
+  );
+}
+
+export function SummaryCard({
+  title,
+  subtitle,
+  summaryType,
+  summaryIcon: Icon,
+}: {
+  title: string;
+  subtitle?: string;
+  summaryType: ToneVariants;
+  summaryIcon?: React.ElementType;
+}) {
+  return (
+    <div
+      className={clsx("rounded-2xl border p-3 text-center", {
+        "border-emerald-100 bg-emerald-50/70 text-emerald-600":
+          summaryType === "success",
+        "border-orange-100 bg-orange-50/70 text-orange-600":
+          summaryType === "warning",
+        "border-rose-100 bg-rose-50/70 text-rose-600": summaryType === "danger",
+        "border-slate-100 bg-slate-50/70 text-slate-600":
+          summaryType === "neutral",
+        "border-sky-100 bg-sky-50/70 text-sky-600": summaryType === "default",
+      })}
+    >
+      {Icon && (
+        <Icon
+          className={clsx("mx-auto mb-1 h-5 w-5", {
+            "text-emerald-600": summaryType === "success",
+            "text-orange-600": summaryType === "warning",
+            "text-rose-600": summaryType === "danger",
+            "text-slate-600": summaryType === "neutral",
+            "text-sky-600": summaryType === "default",
+          })}
+        />
+      )}
+      <p
+        className={clsx("text-2xl font-semibold", {
+          "text-emerald-900": summaryType === "success",
+          "text-orange-900": summaryType === "warning",
+          "text-rose-900": summaryType === "danger",
+          "text-slate-900": summaryType === "neutral",
+          "text-sky-900": summaryType === "default",
+        })}
+      >
+        {title}
+      </p>
+      {subtitle && (
+        <p
+          className={clsx("text-xs font-medium", {
+            "text-emerald-700": summaryType === "success",
+            "text-orange-700": summaryType === "warning",
+            "text-rose-700": summaryType === "danger",
+            "text-slate-700": summaryType === "neutral",
+            "text-sky-700": summaryType === "default",
+          })}
+        >
+          {subtitle}
+        </p>
+      )}
+    </div>
   );
 }

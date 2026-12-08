@@ -8,7 +8,7 @@ import {
   signCheckListAmbulance,
   updateCheckListAmbulanceAnswers,
 } from "@/app/lib/actions/checklist";
-import NotesSignatureForm from "@/app/ui/components/NotesSignatureForm";
+import NotesSignatureForm from "@/app/ui/checklists/notes-signature-form";
 
 export default function ChecklistAmbulanceSign({
   children,

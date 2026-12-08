@@ -13,13 +13,17 @@ export async function verifySignature(
   const password = String(formData.get("password") ?? "").trim();
 
   if (!email || !password) {
-    return { approved: false, error: "Por favor ingrese la contraseña." };
+    return {
+      ...prevState,
+      approved: false,
+      error: "Por favor ingrese la contraseña.",
+    };
   }
 
   const result = await getLoggedInUser(email, password);
 
   if (!result) {
-    return { approved: false, error: "Contraseña incorrecta." };
+    return { ...prevState, approved: false, error: "Contraseña incorrecta." };
   }
 
   const [userSignature] = result;
@@ -28,5 +32,5 @@ export async function verifySignature(
     createSignatureURL(user?.signature || "") ||
     "/images/logo-vital-gest_red.svg";
 
-  return { approved: true, signatureUrl };
+  return { ...prevState, approved: true, signatureUrl };
 }

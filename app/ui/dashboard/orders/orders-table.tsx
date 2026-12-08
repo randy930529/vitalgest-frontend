@@ -12,13 +12,13 @@ import { STYLES } from "@/app/lib/config/constants";
 import { formatDateToDDMMYYYY } from "@/app/lib/utils";
 import { attendOrder } from "@/app/lib/actions/order";
 import { useTableSelection } from "@/app/lib/hooks/useTableSelection";
-import Filters from "@/app/ui/dashboard/table-filters";
+import Filters from "@/app/ui/components/tables/table-filters";
 import TablePagination from "@/app/ui/components/pagination";
-import TableActions from "@/app/ui/dashboard/tabla-actions";
-import TableActionEdit from "@/app/ui/dashboard/botton-edit";
-import EmptyTableRow from "@/app/ui/components/empty-table-row";
-import TableCheckbox from "@/app/ui/dashboard/table-checkbox";
-import TableActionDelete from "@/app/ui/dashboard/button-delete";
+import TableActions from "@/app/ui/components/tables/tabla-actions";
+import TableActionEdit from "@/app/ui/components/buttons/botton-edit";
+import EmptyTableRow from "@/app/ui/components/tables/empty-table-row";
+import TableCheckbox from "@/app/ui/components/tables/table-checkbox";
+import TableActionDelete from "@/app/ui/components/buttons/button-delete";
 import { Badge } from "@/app/ui/components/badges";
 
 const customHeaders = [
@@ -40,7 +40,6 @@ export default function OrdersTable({
   const { data: orders, totalRecords } = data;
   const {
     selectedIds,
-    setSelectedIds,
     allSelected,
     handleCheckboxChange,
     handleSelectAllChange,

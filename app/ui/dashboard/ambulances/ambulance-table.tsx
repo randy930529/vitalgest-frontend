@@ -11,16 +11,16 @@ import { useTableSelection } from "@/app/lib/hooks/useTableSelection";
 import { modalComponents } from "@/app/lib/config/modalConfig";
 import { deleteAmbulance } from "@/app/lib/actions/ambulance";
 import { STYLES } from "@/app/lib/config/constants";
-import ModalTrigger from "@/app/ui/button-modal";
-import Filters from "@/app/ui/dashboard/table-filters";
+import ModalTrigger from "@/app/ui/components/buttons/button-modal";
+import Filters from "@/app/ui/components/tables/table-filters";
 import TablePagination from "@/app/ui/components/pagination";
-import TableActions from "@/app/ui/dashboard/tabla-actions";
-import TableActionEdit from "@/app/ui/dashboard/botton-edit";
-import TableActionDelete from "@/app/ui/dashboard/button-delete";
-import TableActionDeleteAllSelected from "@/app/ui/dashboard/button-delete-all";
+import TableActions from "@/app/ui/components/tables/tabla-actions";
+import TableActionEdit from "@/app/ui/components/buttons/botton-edit";
+import TableActionDelete from "@/app/ui/components/buttons/button-delete";
+import TableActionDeleteAllSelected from "@/app/ui/components/buttons/button-delete-all";
 import { runBulkDeleteWithFeedback } from "@/app/lib/bulk-delete-feedback";
-import EmptyTableRow from "@/app/ui/components/empty-table-row";
-import TableCheckbox from "@/app/ui/dashboard/table-checkbox";
+import EmptyTableRow from "@/app/ui/components/tables/empty-table-row";
+import TableCheckbox from "@/app/ui/components/tables/table-checkbox";
 
 const ModalComponent = modalComponents.ambulanceForm;
 const customHeaders = [

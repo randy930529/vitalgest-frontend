@@ -1,7 +1,7 @@
 import { AmbulanceType } from "@/app/lib/definitions";
 import { BaseServerAction } from "@/app/lib/core/base-action";
 import { AmbulanceState } from "@/app/lib/config/stateConfigs";
-import { CreateAmbulance, UpdateAmbulance } from "@/app/lib/schema";
+import { CreateAmbulance, UpdateAmbulance } from "@/app/lib/schemas/ambulance";
 
 export class CreateAmbulanceAction extends BaseServerAction<
   AmbulanceType,
@@ -32,7 +32,10 @@ export class CreateAmbulanceAction extends BaseServerAction<
       await this.fetchAPI(data);
       await this.revalidate();
 
-      return { message: "Ambulancia creada exitosamente." };
+      return {
+        ...prevState,
+        message: "Ambulancia creada exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -68,7 +71,10 @@ export class UpdateAmbulanceAction extends BaseServerAction<
       await this.fetchAPI(data);
       await this.revalidate();
 
-      return { message: "Ambulancia actualizada exitosamente." };
+      return {
+        ...prevState,
+        message: "Ambulancia actualizada exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }

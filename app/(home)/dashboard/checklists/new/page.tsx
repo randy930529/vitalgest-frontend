@@ -1,4 +1,4 @@
-import Breadcrumbs from "@/app/ui/breadcrumbs";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
 import ShiftChangeForm from "@/app/ui/dashboard/checklists/new/shift-shange-form";
 
 export default async function Page() {

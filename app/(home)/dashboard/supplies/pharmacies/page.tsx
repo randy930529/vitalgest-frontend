@@ -1,11 +1,12 @@
 import { Suspense } from "react";
 import { Metadata } from "next";
+import { QueryParamsType } from "@/app/lib/definitions";
 import { fetchDelegations } from "@/app/lib/data/delegations";
 import { fetchSuppliesByPharmacyId } from "@/app/lib/data/supplies";
 import { getPaginationParams } from "@/app/lib/utils";
-import Breadcrumbs from "@/app/ui/breadcrumbs";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
 import { TableSkeleton } from "@/app/ui/components/skeletons";
-import { WrapperTable } from "@/app/ui/dashboard/wrappers";
+import { WrapperTable } from "@/app/ui/components/wrappers";
 import PharmacySuppliesTable from "@/app/ui/dashboard/supplies/pharmacies/supplies-table";
 import SupplyForm from "@/app/ui/dashboard/supplies/pharmacies/create/supply-form";
 
@@ -13,23 +14,23 @@ export const metadata: Metadata = {
   title: "Gestión de Insumos en Farmacia",
 };
 
+type PharmacySuppliesSearchParams = QueryParamsType & {
+  pharmacy: string;
+};
+
 export default async function PharmacySuppliesPage({
   searchParams,
 }: {
-  searchParams: Promise<{
-    pharmacy: string;
-    page?: number;
-    display?: number;
-  }>;
+  searchParams: Promise<PharmacySuppliesSearchParams>;
 }) {
   // (Página) Gestionar insumos en farmacia - [SSR]
 
-  let { pharmacy: pharmacyId, page, display } = await searchParams;
-  const params = getPaginationParams(Number(page), Number(display));
+  let { pharmacy: pharmacyId, page, display, search = "" } = await searchParams;
+  const pagination = getPaginationParams(Number(page), Number(display));
 
   const fetchsuppliesByPharmacyId = async () =>
     Promise.all([
-      fetchSuppliesByPharmacyId(pharmacyId, params),
+      fetchSuppliesByPharmacyId(pharmacyId, { ...pagination, search }),
       fetchDelegations().then((result) => result.data),
       pharmacyId,
     ]);

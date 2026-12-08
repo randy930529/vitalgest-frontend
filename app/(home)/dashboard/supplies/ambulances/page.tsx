@@ -8,11 +8,12 @@ import {
   fetchSuppliesByAmbulanceId,
   fetchSuppliesByPharmacyId,
 } from "@/app/lib/data/supplies";
+import { QueryParamsType } from "@/app/lib/definitions";
 import { fetchDelegations } from "@/app/lib/data/delegations";
 import { getPaginationParams } from "@/app/lib/utils";
-import Breadcrumbs from "@/app/ui/breadcrumbs";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
 import { TableSkeleton } from "@/app/ui/components/skeletons";
-import { WrapperTable } from "@/app/ui/dashboard/wrappers";
+import { WrapperTable } from "@/app/ui/components/wrappers";
 import SupplyForm from "@/app/ui/dashboard/supplies/ambulances/create/supply-form";
 import AmbulanceSuppliesTable from "@/app/ui/dashboard/supplies/ambulances/supplies-table";
 
@@ -20,15 +21,15 @@ export const metadata: Metadata = {
   title: "Gestión de Insumos en Ambulancias",
 };
 
+type AmbulancesSuppliesSearchParams = QueryParamsType & {
+  ambulance: string;
+  pharmacy: string;
+};
+
 export default async function AmbulancesSuppliesPage({
   searchParams,
 }: {
-  searchParams: Promise<{
-    ambulance: string;
-    pharmacy: string;
-    page?: number;
-    display?: number;
-  }>;
+  searchParams: Promise<AmbulancesSuppliesSearchParams>;
 }) {
   // (Página) Gestionar insumos en ambulancias - [SSR]
 
@@ -37,13 +38,14 @@ export default async function AmbulancesSuppliesPage({
     pharmacy: pharmacyId,
     page,
     display,
+    search = "",
   } = await searchParams;
-  const params = getPaginationParams(Number(page), Number(display));
+  const pagination = getPaginationParams(Number(page), Number(display));
 
   const fetchAmbulancesAndSupplies = async () =>
     await Promise.all([
       fetchAmbulances().then((result) => result.data),
-      fetchSuppliesByAmbulanceId(ambulanceId, params),
+      fetchSuppliesByAmbulanceId(ambulanceId, { ...pagination, search }),
       ambulanceId,
       fetchAmbulanceAreas().then((result) => result.data),
       fetchSuppliesByPharmacyId(pharmacyId).then((result) => result.data),

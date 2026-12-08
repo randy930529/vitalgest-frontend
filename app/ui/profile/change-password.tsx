@@ -1,5 +1,5 @@
 import { modalComponents } from "@/app/lib/config/modalConfig";
-import ModalTrigger from "@/app/ui/button-modal";
+import ModalTrigger from "@/app/ui/components/buttons/button-modal";
 
 const ModalComponent = modalComponents.changePasswordForm;
 

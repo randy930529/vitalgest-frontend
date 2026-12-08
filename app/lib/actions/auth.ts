@@ -7,7 +7,10 @@ import { getPostLoginRedirect } from "@/auth.config";
 import { getSession } from "@/app/lib/dal";
 import { deleteSession } from "@/app/lib/session";
 
-export async function login(prevState: string | undefined, formData: FormData) {
+export async function login(
+  _prevState: string | undefined,
+  formData: FormData,
+) {
   try {
     await signIn("credentials", {
       email: formData.get("email"),

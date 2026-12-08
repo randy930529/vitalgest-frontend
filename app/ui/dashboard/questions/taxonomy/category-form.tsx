@@ -1,7 +1,7 @@
 "use client";
 
 import { getFormConfigFields } from "@/app/lib/config/formConfigs";
-import { GenericForm } from "@/app/ui/components/generic-form";
+import { GenericForm } from "@/app/ui/components/forms/generic-form";
 import { createQuestionCategory } from "@/app/lib/actions/question-taxonomy";
 
 export function CategoryForm({ onClose }: { onClose?: () => void }) {

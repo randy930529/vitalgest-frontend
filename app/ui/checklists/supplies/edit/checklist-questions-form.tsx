@@ -6,7 +6,7 @@ import { SupplyAmbulanceType } from "@/app/lib/definitions";
 import { createPageURL, createStepSupplyAnswers } from "@/app/lib/utils";
 import { useChecklistSupplyStore } from "@/app/lib/store/checklist-answers";
 import { PaginationChecklist } from "@/app/ui/components/pagination";
-import { FormInputSingle } from "@/app/ui/dashboard/form-fields";
+import { FormInputSingle } from "@/app/ui/components/forms/form-fields";
 
 export default function ChecklistQuestionsForm({
   children,

@@ -11,8 +11,8 @@ import { QuestionState } from "@/app/lib/config/stateConfigs";
 import { updateQuestion } from "@/app/lib/actions/question";
 import { useActionState, useMemo, useState } from "react";
 import { useFormNotifications } from "@/app/lib/hooks/useFormNotifications";
-import { FormButtons } from "@/app/ui/button";
-import { FormInput, FormSelect } from "@/app/ui/dashboard/form-fields";
+import { FormButtons } from "@/app/ui/components/buttons/button";
+import { FormInput, FormSelect } from "@/app/ui/components/forms/form-fields";
 import { CHECKLIST_RESPONSE_TYPES } from "@/app/lib/config/constants";
 
 export default function QuestionEditForm({
@@ -71,25 +71,65 @@ export default function QuestionEditForm({
       <div className="flex md:flex-row items-center justify-center md:space-y-0 p-4">
         <form action={formAction} className="w-full">
           <div className="grid gap-4 mb-4 sm:grid-cols-2">
-            <FormInput name="question" customFormInput={{ question: {
-              type: "text", title: "Pregunta", required: true,
-            } }} initialValue={question.question} errors={state.errors?.question} />
-            <FormSelect name="categoryId" title="Categoría" required
-              options={categories.map((category) => ({ id: category.id, value: category.id, label: category.name }))}
-              defaultValue={categoryId} errors={state.errors?.categoryId}
-              handleOption={(_, value) => setCategoryId(value)} />
-            <FormSelect name="subcategoryId" title="Subcategoría"
-              options={subcategoryOptions} defaultValue={question.subcategory_id || ""}
-              errors={state.errors?.subcategoryId} />
-            <FormSelect name="typeResponse" title="Tipo de respuesta" required
-              options={Object.entries(CHECKLIST_RESPONSE_TYPES).map(([value, label], index) => ({ id: index, value, label }))}
-              defaultValue={question.type_response} errors={state.errors?.typeResponse} />
-            <FormInput name="order" customFormInput={{ order: {
-              type: "number", title: "Orden", required: true,
-            } }} initialValue={String(question.order_question_category)}
-              errors={state.errors?.order} />
+            <FormInput
+              name="question"
+              customFormInput={{
+                question: {
+                  type: "text",
+                  title: "Pregunta",
+                  required: true,
+                },
+              }}
+              initialValue={question.question}
+              errors={state.errors?.question}
+            />
+            <FormSelect
+              name="categoryId"
+              title="Categoría"
+              required
+              options={categories.map((category) => ({
+                id: category.id,
+                value: category.id,
+                label: category.name,
+              }))}
+              defaultValue={categoryId}
+              errors={state.errors?.categoryId}
+              handleOption={(_, value) => setCategoryId(value)}
+            />
+            <FormSelect
+              name="subcategoryId"
+              title="Subcategoría"
+              options={subcategoryOptions}
+              defaultValue={question.subcategory_id || ""}
+              errors={state.errors?.subcategoryId}
+            />
+            <FormSelect
+              name="typeResponse"
+              title="Tipo de respuesta"
+              required
+              options={Object.entries(CHECKLIST_RESPONSE_TYPES).map(
+                ([value, label], index) => ({ id: index, value, label }),
+              )}
+              defaultValue={question.type_response}
+              errors={state.errors?.typeResponse}
+            />
+            <FormInput
+              name="order"
+              customFormInput={{
+                order: {
+                  type: "number",
+                  title: "Orden",
+                  required: true,
+                },
+              }}
+              initialValue={String(question.order_question_category)}
+              errors={state.errors?.order}
+            />
           </div>
-          <FormButtons onCancel={() => router.push("/dashboard/questions")} isLoading={isLoading} />
+          <FormButtons
+            onCancel={() => router.push("/dashboard/questions")}
+            isLoading={isLoading}
+          />
         </form>
       </div>
     </main>

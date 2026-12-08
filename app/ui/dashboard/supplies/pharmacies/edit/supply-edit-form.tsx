@@ -8,12 +8,12 @@ import { useFormNotifications } from "@/app/lib/hooks/useFormNotifications";
 import { formatDateToDDMMYYYY } from "@/app/lib/utils";
 import { updateSupplyInPharmacy } from "@/app/lib/actions/supply";
 import { SupplyPharmacyState } from "@/app/lib/config/stateConfigs";
-import { FormButtons } from "@/app/ui/button";
+import { FormButtons } from "@/app/ui/components/buttons/button";
 import {
   FormDatepicker,
   FormInput,
   FormSelect,
-} from "@/app/ui/dashboard/form-fields";
+} from "@/app/ui/components/forms/form-fields";
 import { customUnits } from "@/app/lib/config/selectOptions";
 
 export default function SupplyEditForm({

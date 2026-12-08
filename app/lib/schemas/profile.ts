@@ -1,7 +1,7 @@
 import { File } from "buffer";
 import { z } from "zod";
 import { FILE_UPLOAD } from "@/app/lib/config/constants";
-import { FormUserSchema } from "@/app/lib/schema";
+import { FormUserSchema } from "@/app/lib/schemas/user";
 
 const FormProfileSchema = z.object({
   name: FormUserSchema.shape.name,

@@ -8,8 +8,8 @@ import {
 import { createQuestion } from "@/app/lib/actions/question";
 import { QuestionState } from "@/app/lib/config/stateConfigs";
 import { getFormConfigFields } from "@/app/lib/config/formConfigs";
-import { FormSelect } from "@/app/ui/dashboard/form-fields";
-import { GenericForm } from "@/app/ui/components/generic-form";
+import { FormSelect } from "@/app/ui/components/forms/form-fields";
+import { GenericForm } from "@/app/ui/components/forms/generic-form";
 import StepContent from "@/app/ui/components/step-content";
 import { CategoryForm } from "@/app/ui/dashboard/questions/taxonomy/category-form";
 import { SubcategoryForm } from "@/app/ui/dashboard/questions/taxonomy/subcategory-form";

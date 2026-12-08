@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { Metadata } from "next";
-import Breadcrumbs from "@/app/ui/breadcrumbs";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
 import { ChecklistCreateSkeleton } from "@/app/ui/components/skeletons";
-import { WrapperForm } from "@/app/ui/dashboard/wrappers";
+import { WrapperForm } from "@/app/ui/components/wrappers";
 import ChecklistSuppliesForm from "@/app/ui/checklists/supplies/create/checklist-supplies-form";
 import { fetchShiftById } from "@/app/lib/data/shifts";
 

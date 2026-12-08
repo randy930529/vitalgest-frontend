@@ -1,13 +1,14 @@
 import { Suspense } from "react";
 import { Metadata } from "next";
+import { QueryParamsType } from "@/app/lib/definitions";
 import { fetchDelegations } from "@/app/lib/data/delegations";
 import { fetchAmbulances } from "@/app/lib/data/ambulances";
-import Breadcrumbs from "@/app/ui/breadcrumbs";
+import { getPaginationParams } from "@/app/lib/utils";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
 import { TableSkeleton } from "@/app/ui/components/skeletons";
-import { WrapperTable } from "@/app/ui/dashboard/wrappers";
+import { WrapperTable } from "@/app/ui/components/wrappers";
 import AmbulanceTable from "@/app/ui/dashboard/ambulances/ambulance-table";
 import AmbulanceForm from "@/app/ui/dashboard/ambulances/create/ambulance-form";
-import { getPaginationParams } from "@/app/lib/utils";
 
 export const metadata: Metadata = {
   title: "Gestión de Ambulancias",
@@ -16,16 +17,16 @@ export const metadata: Metadata = {
 export default async function AmbulancePage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; display?: string }>;
+  searchParams: Promise<QueryParamsType>;
 }) {
   // (Página) Listado de ambulancias - [SSR]
 
-  const { page, display } = await searchParams;
-  const params = getPaginationParams(Number(page), Number(display));
+  const { page, display, search = "" } = await searchParams;
+  const pagination = getPaginationParams(Number(page), Number(display));
 
   const fetchAmbulancesAndDelegations = async () =>
     await Promise.all([
-      fetchAmbulances(params),
+      fetchAmbulances({ ...pagination, search }),
       fetchDelegations().then((result) => result.data),
     ]);
 

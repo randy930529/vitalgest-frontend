@@ -7,8 +7,8 @@ import { AmbulanceType, DelegationType } from "@/app/lib/definitions";
 import { updateAmbulance } from "@/app/lib/actions/ambulance";
 import { AmbulanceState } from "@/app/lib/config/stateConfigs";
 import { useFormNotifications } from "@/app/lib/hooks/useFormNotifications";
-import { FormButtons } from "@/app/ui/button";
-import { FormInput } from "@/app/ui/dashboard/form-fields";
+import { FormButtons } from "@/app/ui/components/buttons/button";
+import { FormInput } from "@/app/ui/components/forms/form-fields";
 import DelegationsSelector from "@/app/ui/dashboard/delegations/delegations-selector";
 
 const customFormInput = {

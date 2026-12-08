@@ -15,11 +15,11 @@ import {
   fetchDelegations,
   fetchDelegationsByIds,
 } from "@/app/lib/data/delegations";
-import Breadcrumbs from "@/app/ui/breadcrumbs";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
 import GuardsTable from "@/app/ui/dashboard/guards/guards-table";
 import { TableSkeletonBase } from "@/app/ui/components/skeletons";
-import { WrapperTable } from "@/app/ui/dashboard/wrappers";
-import Filters from "@/app/ui/dashboard/table-filters";
+import { WrapperTable } from "@/app/ui/components/wrappers";
+import Filters from "@/app/ui/components/tables/table-filters";
 
 export const metadata: Metadata = {
   title: "Historial de Guardias",
@@ -41,8 +41,8 @@ export default async function GuardsPage({
   const isAdmin = ROLE_MANAGER.isAdmin(user.role);
   const readonly = !ROLE_MANAGER.isHeadGuard(user.role) && !isAdmin;
 
-  const { page, display } = await searchParams;
-  const params = getPaginationParams(Number(page), Number(display));
+  const { page, display, search = "" } = await searchParams;
+  const pagination = getPaginationParams(Number(page), Number(display));
 
   const getAmbulances = isAdmin
     ? () => fetchAmbulances()
@@ -53,7 +53,7 @@ export default async function GuardsPage({
 
   const fetchGuardsGuardChiefsAndDelegations = async () =>
     await Promise.all([
-      fetchGuardsUserMe(params),
+      fetchGuardsUserMe({ ...pagination, search }),
       getAmbulances().then((result) => result.data),
       getDelegations().then((result) => result.data),
       fetchStaffMembers(user.delegationId, isAdmin).then<

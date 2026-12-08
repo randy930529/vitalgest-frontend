@@ -5,7 +5,7 @@ import { usePathname, useSearchParams, useParams } from "next/navigation";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import { createPageURL, generatePagination } from "@/app/lib/utils";
-import { Button } from "@/app/ui/button";
+import { Button } from "@/app/ui/components/buttons/button";
 import { PAGINATION_ITEMS } from "@/app/lib/config/constants";
 
 const { ITEMS_PER_PAGE } = PAGINATION_ITEMS;

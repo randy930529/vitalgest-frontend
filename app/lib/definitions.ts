@@ -10,7 +10,7 @@ export type BaseType = {
 };
 
 export type QueryParamsType = {
-  query?: string;
+  search?: string;
   page?: string;
   display?: string;
 };

@@ -1,7 +1,7 @@
 import { GuardType } from "@/app/lib/definitions";
 import { BaseServerAction } from "@/app/lib/core/base-action";
 import { GuardState } from "@/app/lib/config/stateConfigs";
-import { CreateGuard, UpdateGuard } from "@/app/lib/schema";
+import { CreateGuard, UpdateGuard } from "@/app/lib/schemas/guard";
 
 export class CreateGuardAction extends BaseServerAction<GuardType, GuardState> {
   constructor() {
@@ -29,7 +29,11 @@ export class CreateGuardAction extends BaseServerAction<GuardType, GuardState> {
       const guard = await this.fetchAPI({ ...data, date });
       await this.revalidate();
 
-      return { message: "Guardia creada exitosamente.", guard };
+      return {
+        ...prevState,
+        message: "Guardia creada exitosamente.",
+        guard,
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -63,7 +67,10 @@ export class UpdateGuardAction extends BaseServerAction<GuardType, GuardState> {
       await this.fetchAPI({ ...data, date });
       await this.revalidate();
 
-      return { message: "Guardia actualizada exitosamente." };
+      return {
+        ...prevState,
+        message: "Guardia actualizada exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -125,6 +132,7 @@ export class GuardSetStateAction extends BaseServerAction<
       await this.revalidate();
 
       return {
+        ...prevState,
         message: `Guardia ${this.newState.toLowerCase()} exitosamente.`,
       };
     } catch (error) {

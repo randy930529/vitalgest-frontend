@@ -6,8 +6,8 @@ import { fetchUsers } from "@/app/lib/data/users";
 import { fetchLogsFilters, fetchLogs } from "@/app/lib/data/log";
 import { TableSkeletonBase } from "@/app/ui/components/skeletons";
 import LogsTable from "@/app/ui/dashboard/logs/logs-table";
-import { WrapperTable } from "@/app/ui/dashboard/wrappers";
-import Breadcrumbs from "@/app/ui/breadcrumbs";
+import { WrapperTable } from "@/app/ui/components/wrappers";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Historial de Logs",
@@ -17,6 +17,7 @@ type LogsSearchParams = QueryParamsType & {
   entity?: string;
   action?: string;
   userId?: string;
+  userSearch?: string;
   from?: string;
   to?: string;
 };
@@ -34,9 +35,10 @@ export default async function LogsPage({
     entity,
     action,
     userId,
-    query: userSearch,
+    userSearch,
     from,
     to,
+    search = "",
   } = await searchParams;
 
   const pagination = getPaginationParams(Number(page), Number(display));
@@ -51,7 +53,7 @@ export default async function LogsPage({
 
   const fetchLogsAndFilters = async () =>
     await Promise.all([
-      fetchLogs({ ...pagination, ...filters }),
+      fetchLogs({ ...pagination, ...filters, search }),
       fetchUsers().then((res) => res.data),
       fetchLogsFilters(),
     ]);

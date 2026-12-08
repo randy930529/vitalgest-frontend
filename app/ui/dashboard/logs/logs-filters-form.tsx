@@ -10,8 +10,8 @@ import {
   UserType,
 } from "@/app/lib/definitions";
 import { getFormConfigFields } from "@/app/lib/config/formConfigs";
-import { GenericForm } from "@/app/ui/components/generic-form";
-import { FormSelect } from "@/app/ui/dashboard/form-fields";
+import { GenericForm } from "@/app/ui/components/forms/generic-form";
+import { FormSelect } from "@/app/ui/components/forms/form-fields";
 
 export default function LogsFiltersForm({
   filters,
@@ -44,13 +44,20 @@ export default function LogsFiltersForm({
       name: "name",
       component: <CustomFilters categories={filters?.categories ?? []} />,
     },
-
     {
       type: "select",
       name: "userId",
       title: "Usuario",
       defaultValue: searchParams.get("userId") ?? "",
       options: customUsers,
+      required: true,
+    },
+    {
+      type: "text",
+      name: "userSearch",
+      title: "Búsqueda de usuario",
+      defaultValue: searchParams.get("userSearch") ?? "",
+      placeholder: "Buscar responsable por nombre, apellido o correo",
       required: true,
     },
     {
@@ -110,7 +117,7 @@ function CustomFilters({ categories }: { categories: AuditLogCategoryType[] }) {
     [selectedCategory],
   );
 
-  function handleOption(name: string, value: string) {
+  function handleOption(_name: string, value: string) {
     setEntity(value);
     setAction("");
   }
@@ -147,7 +154,7 @@ function CustomFilters({ categories }: { categories: AuditLogCategoryType[] }) {
             value: action,
           })),
         ]}
-        handleOption={(name, value) => setAction(value)}
+        handleOption={(_name, value) => setAction(value)}
         required
         disabled={!entity}
       />

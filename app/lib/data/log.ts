@@ -14,6 +14,7 @@ type AuditLogQuery = {
   userSearch?: string;
   from?: string;
   to?: string;
+  search?: string;
 };
 
 export async function fetchLogs(

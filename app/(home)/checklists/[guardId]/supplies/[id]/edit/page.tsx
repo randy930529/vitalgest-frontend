@@ -8,8 +8,8 @@ import {
   fetchChecklistSuppliesQuestions,
 } from "@/app/lib/data/checklist";
 import { fetchDelegationMembers } from "@/app/lib/data/delegations";
-import Timeline from "@/app/ui/timeline";
-import Breadcrumbs from "@/app/ui/breadcrumbs";
+import Timeline from "@/app/ui/checklists/timeline";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
 import ChecklistSupplySign from "@/app/ui/checklists/supplies/edit/notes-signature-form";
 import ChecklistQuestionsForm from "@/app/ui/checklists/supplies/edit/checklist-questions-form";
 import {

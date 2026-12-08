@@ -12,16 +12,16 @@ import { modalComponents } from "@/app/lib/config/modalConfig";
 import { formatDateToDDMMYYYY } from "@/app/lib/utils";
 import { STYLES } from "@/app/lib/config/constants";
 import { deleteDelegation } from "@/app/lib/actions/delegation";
-import ModalTrigger from "@/app/ui/button-modal";
-import TableActions from "@/app/ui/dashboard/tabla-actions";
+import ModalTrigger from "@/app/ui/components/buttons/button-modal";
+import TableActions from "@/app/ui/components/tables/tabla-actions";
 import TablePagination from "@/app/ui/components/pagination";
-import Filters from "@/app/ui/dashboard/table-filters";
-import TableActionDeleteAllSelected from "@/app/ui/dashboard/button-delete-all";
-import TableActionDelete from "@/app/ui/dashboard/button-delete";
-import TableActionEdit from "@/app/ui/dashboard/botton-edit";
+import Filters from "@/app/ui/components/tables/table-filters";
+import TableActionDeleteAllSelected from "@/app/ui/components/buttons/button-delete-all";
+import TableActionDelete from "@/app/ui/components/buttons/button-delete";
+import TableActionEdit from "@/app/ui/components/buttons/botton-edit";
 import { runBulkDeleteWithFeedback } from "@/app/lib/bulk-delete-feedback";
-import EmptyTableRow from "@/app/ui/components/empty-table-row";
-import TableCheckbox from "@/app/ui/dashboard/table-checkbox";
+import EmptyTableRow from "@/app/ui/components/tables/empty-table-row";
+import TableCheckbox from "@/app/ui/components/tables/table-checkbox";
 
 const ModalComponent = modalComponents.delegationForm;
 const customHeaders = [

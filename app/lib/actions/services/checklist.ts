@@ -14,7 +14,7 @@ import {
   CreateChecklist,
   CreateChecklistSupplies,
   SignChecklist,
-} from "@/app/lib/schema";
+} from "@/app/lib/schemas/checklist";
 
 export class CreateChecklistAmbulanceAction extends BaseServerAction<
   CheckListAmbulanceType,
@@ -45,6 +45,7 @@ export class CreateChecklistAmbulanceAction extends BaseServerAction<
       const checklist = await this.fetchAPI(data);
 
       return {
+        ...prevState,
         message: "Checklist creado exitosamente.",
         checklist: checklist,
       };
@@ -74,6 +75,7 @@ export class UpdateAnswersCheckListAmbulanceAction extends BaseServerAction<
     try {
       if (!this.answers.length) {
         return {
+          ...prevState,
           errors: {
             answers: ["No hay respuestas para enviar."],
           },
@@ -82,7 +84,10 @@ export class UpdateAnswersCheckListAmbulanceAction extends BaseServerAction<
 
       await this.fetchAPI({ answers: this.answers });
 
-      return { message: "Checklist actualizado exitosamente." };
+      return {
+        ...prevState,
+        message: "Checklist actualizado exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error);
     }
@@ -115,7 +120,10 @@ export class SignCheckListAction extends BaseServerAction<
 
       await this.fetchAPI(data);
 
-      return { message: "Checklist aprobado exitosamente." };
+      return {
+        ...prevState,
+        message: "Checklist aprobado exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -147,6 +155,7 @@ export class CreateChecklistSuppliesAction extends BaseServerAction<
       const checklist = await this.fetchAPI(data);
 
       return {
+        ...prevState,
         message: "Checklist creado exitosamente.",
         checklist: checklist,
       };
@@ -176,6 +185,7 @@ export class UpdateCheckListSupplyAnswersAction extends BaseServerAction<
     try {
       if (!this.answers.length) {
         return {
+          ...prevState,
           errors: {
             answers: ["No hay respuestas para enviar."],
           },
@@ -184,7 +194,10 @@ export class UpdateCheckListSupplyAnswersAction extends BaseServerAction<
 
       await this.fetchAPI({ answers: this.answers });
 
-      return { message: "Checklist actualizado exitosamente." };
+      return {
+        ...prevState,
+        message: "Checklist actualizado exitosamente.",
+      };
     } catch (error) {
       console.log(error);
       return this.handleError(error);

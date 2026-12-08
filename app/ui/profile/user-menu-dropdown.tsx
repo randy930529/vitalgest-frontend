@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";
 import { UserIcon } from "@heroicons/react/24/outline";
-import { LinkSignout } from "@/app/ui/button-signout";
+import { LinkSignout } from "@/app/ui/components/buttons/button-signout";
 
 export default function UserMenuDropdown({
   id,

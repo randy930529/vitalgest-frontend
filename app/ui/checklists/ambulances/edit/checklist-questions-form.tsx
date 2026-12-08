@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChecklistQuestionsType } from "@/app/lib/definitions";
 import { createPageURL, createStepAnswers } from "@/app/lib/utils";
 import { useChecklistAmbulanceStore } from "@/app/lib/store/checklist-answers";
-import { FormInputSetter } from "@/app/ui/dashboard/form-fields";
+import { FormInputSetter } from "@/app/ui/components/forms/form-fields";
 import { PaginationChecklist } from "@/app/ui/components/pagination";
 
 export default function ChecklistQuestionsForm({

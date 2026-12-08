@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import toast from "react-hot-toast";
 import { DelegationType } from "@/app/lib/definitions";
-import { FormSelect } from "@/app/ui/dashboard/form-fields";
+import { FormSelect } from "@/app/ui/components/forms/form-fields";
 
 export default function DelegationsSelector({
   delegations,

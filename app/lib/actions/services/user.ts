@@ -1,7 +1,7 @@
 import { UserType } from "@/app/lib/definitions";
 import { BaseServerAction } from "@/app/lib/core/base-action";
 import { UserState } from "@/app/lib/config/stateConfigs";
-import { CreateUser, UpdateUser } from "@/app/lib/schema";
+import { CreateUser, UpdateUser } from "@/app/lib/schemas/user";
 
 export class CreateUserAction extends BaseServerAction<UserType, UserState> {
   constructor() {
@@ -29,7 +29,10 @@ export class CreateUserAction extends BaseServerAction<UserType, UserState> {
       await this.fetchAPI(data);
       await this.revalidate();
 
-      return { message: "Usuario creado exitosamente." };
+      return {
+        ...prevState,
+        message: "Usuario creado exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -63,7 +66,10 @@ export class UpdateUserAction extends BaseServerAction<UserType, UserState> {
       await this.fetchAPI(data);
       await this.revalidate();
 
-      return { message: "Usuario actualizado exitosamente." };
+      return {
+        ...prevState,
+        message: "Usuario actualizado exitosamente.",
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }

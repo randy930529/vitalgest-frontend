@@ -3,7 +3,7 @@
 import { FormFieldType } from "@/app/lib/definitions";
 import { updateOrder } from "@/app/lib/actions/order";
 import { OrderState } from "@/app/lib/config/stateConfigs";
-import { GenericForm } from "@/app/ui/components/generic-form";
+import { GenericForm } from "@/app/ui/components/forms/generic-form";
 
 type OrderEditFormProps = {
   orderId: string;

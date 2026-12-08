@@ -6,13 +6,13 @@ import { fetchAmbulances } from "@/app/lib/data/ambulances";
 import { fetchStaffMembers } from "@/app/lib/data/users";
 import { fetchDelegations } from "@/app/lib/data/delegations";
 import { getPaginationParams } from "@/app/lib/utils";
-import Breadcrumbs from "@/app/ui/breadcrumbs";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
 import GuardsTable from "@/app/ui/dashboard/guards/guards-table";
 import {
   GuardFormSkeleton,
   TableSkeleton,
 } from "@/app/ui/components/skeletons";
-import { WrapperTable } from "@/app/ui/dashboard/wrappers";
+import { WrapperTable } from "@/app/ui/components/wrappers";
 
 export const metadata: Metadata = {
   title: "Gestión de Guardias",
@@ -25,12 +25,12 @@ export default async function GuardsPage({
 }) {
   // (Página) Gestionar guardias - [SSR]
 
-  const { page, display } = await searchParams;
-  const params = getPaginationParams(Number(page), Number(display));
+  const { page, display, search = "" } = await searchParams;
+  const pagination = getPaginationParams(Number(page), Number(display));
 
   const fetchGuardsGuardChiefsAndDelegations = async () =>
     await Promise.all([
-      fetchGuards(params),
+      fetchGuards({ ...pagination, search }),
       fetchAmbulances().then((result) => result.data),
       fetchDelegations().then((result) => result.data),
       fetchStaffMembers("", true),

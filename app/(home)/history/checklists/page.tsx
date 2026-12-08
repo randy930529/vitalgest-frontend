@@ -1,12 +1,13 @@
 import { Suspense } from "react";
 import { Metadata } from "next";
-import Breadcrumbs from "@/app/ui/breadcrumbs";
-import { TableSkeletonBase } from "@/app/ui/components/skeletons";
+import { QueryParamsType } from "@/app/lib/definitions";
 import { getPaginationParams } from "@/app/lib/utils";
-import { WrapperTable } from "@/app/ui/dashboard/wrappers";
 import { fetchGuardsChecklistsUserMe } from "@/app/lib/data/guards";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
+import { WrapperTable } from "@/app/ui/components/wrappers";
+import Filters from "@/app/ui/components/tables/table-filters";
+import { TableSkeletonBase } from "@/app/ui/components/skeletons";
 import ChecklistHistoryTable from "@/app/ui/checklists/checklist-history-table";
-import Filters from "@/app/ui/dashboard/table-filters";
 
 export const metadata: Metadata = {
   title: "Historial de Checklists",
@@ -15,15 +16,15 @@ export const metadata: Metadata = {
 export default async function ChecklistHistoryPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; display?: string }>;
+  searchParams: Promise<QueryParamsType>;
 }) {
   // (Página) Listado de checklists - [SSR]
 
-  const { page, display } = await searchParams;
-  const params = getPaginationParams(Number(page), Number(display));
+  const { page, display, search = "" } = await searchParams;
+  const pagination = getPaginationParams(Number(page), Number(display));
 
   const fetchChecklistsHistory = async () =>
-    await Promise.all([fetchGuardsChecklistsUserMe(params)]);
+    await Promise.all([fetchGuardsChecklistsUserMe({ ...pagination, search })]);
 
   return (
     <section className="vital-shell">

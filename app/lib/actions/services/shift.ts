@@ -1,7 +1,7 @@
 import { ShiftType } from "@/app/lib/definitions";
 import { BaseServerAction } from "@/app/lib/core/base-action";
 import { ShiftState } from "@/app/lib/config/stateConfigs";
-import { CreateShift, UpdateShift } from "@/app/lib/schema";
+import { CreateShift, UpdateShift } from "@/app/lib/schemas/shift";
 
 export class CreateShiftAction extends BaseServerAction<ShiftType, ShiftState> {
   constructor() {
@@ -29,7 +29,12 @@ export class CreateShiftAction extends BaseServerAction<ShiftType, ShiftState> {
       const shift = await this.fetchAPI(data);
       await this.revalidate();
 
-      return { message: "Turno asignado exitosamente.", shift, formData };
+      return {
+        ...prevState,
+        message: "Turno asignado exitosamente.",
+        shift,
+        formData,
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }
@@ -63,7 +68,11 @@ export class UpdateShiftAction extends BaseServerAction<ShiftType, ShiftState> {
       await this.fetchAPI(data);
       await this.revalidate();
 
-      return { message: "Turno actualizado exitosamente.", formData };
+      return {
+        ...prevState,
+        message: "Turno actualizado exitosamente.",
+        formData,
+      };
     } catch (error) {
       return this.handleError(error, formData);
     }

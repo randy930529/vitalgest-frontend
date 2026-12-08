@@ -1,4 +1,4 @@
-import Breadcrumbs from "@/app/ui/breadcrumbs";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
 
 export default function InventoriesPage() {
   return (

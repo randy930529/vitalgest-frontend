@@ -11,9 +11,12 @@ import {
 import { formatDateToDDMMYYYY } from "@/app/lib/utils";
 import { updateSupplyInAmbulance } from "@/app/lib/actions/supply";
 import { SupplyAmbulanceState } from "@/app/lib/config/stateConfigs";
-import { FormInputSingle, FormSelect } from "@/app/ui/dashboard/form-fields";
+import {
+  FormInputSingle,
+  FormSelect,
+} from "@/app/ui/components/forms/form-fields";
 import { useFormNotifications } from "@/app/lib/hooks/useFormNotifications";
-import { FormButtons } from "@/app/ui/button";
+import { FormButtons } from "@/app/ui/components/buttons/button";
 
 export default function SupplyEditForm({
   data,

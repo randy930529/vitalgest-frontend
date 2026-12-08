@@ -2,7 +2,7 @@
 
 import { updateUserPassword } from "@/app/lib/actions/user";
 import { getFormConfigFields } from "@/app/lib/config/formConfigs";
-import { GenericForm } from "@/app/ui/components/generic-form";
+import { GenericForm } from "@/app/ui/components/forms/generic-form";
 
 export default function ChangePasswordForm({
   userId,
