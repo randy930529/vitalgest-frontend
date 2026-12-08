@@ -1,13 +1,13 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
-import { TrashIcon } from "@heroicons/react/24/outline";
-import toast from "react-hot-toast";
+import { useState } from "react";
 import clsx from "clsx";
-import { StateType } from "@/app/lib/definitions";
-import { Button } from "@/app/ui/components/buttons/button";
-import ModalTrigger from "@/app/ui/components/buttons/button-modal";
+import toast from "react-hot-toast";
+import { TrashIcon } from "@heroicons/react/24/outline";
 import { STYLES } from "@/app/lib/config/constants";
+import { StateType } from "@/app/lib/definitions";
+import { FormButtons } from "@/app/ui/components/buttons/button";
+import ModalTrigger from "@/app/ui/components/buttons/button-modal";
 
 type TableActionDeleteProps = {
   id: string;
@@ -15,7 +15,10 @@ type TableActionDeleteProps = {
   question?: string;
   details?: string;
   icon?: React.ElementType;
-  actionDelete: (id: string, prevState: StateType<{}>) => Promise<void | any>;
+  actionDelete: (
+    id: string,
+    prevState: StateType<{ success?: string[] }>,
+  ) => Promise<StateType<{ success?: string[] }> | void>;
 };
 
 export default function TableActionDelete({
@@ -44,47 +47,39 @@ function DeleteForm({
   onClose,
 }: {
   id: string;
-  actionDelete: (id: string, prevState: StateType<{}>) => Promise<void | any>;
+  actionDelete: (
+    id: string,
+    prevState: StateType<{ success?: string[] }>,
+  ) => Promise<StateType<{ success?: string[] }> | void>;
   onClose?: () => void;
 }) {
-  const initialState = { errors: {}, message: null };
-  const deleteUserWithId = actionDelete.bind(null, id);
-  const [state, formAction] = useActionState(deleteUserWithId, initialState);
+  const [isPending, setIsPending] = useState(false);
 
-  useEffect(() => {
-    if (state.message) {
-      toast.success(state.message);
-      onClose && onClose();
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    setIsPending(true);
+    try {
+      const state = await actionDelete(id, { errors: {}, message: null });
+      if (state?.message) {
+        toast.success(state.message);
+        onClose?.();
+      } else {
+        state?.errors?.success?.forEach((error) => toast.error(error));
+      }
+    } finally {
+      setIsPending(false);
     }
-  }, [state.message]);
-
-  useEffect(() => {
-    state.errors?.success &&
-      state.errors?.success.map((error: string) => toast.error(error));
-  }, [state.errors?.success]);
-
-  function handleSubmit() {
-    formAction();
   }
 
   return (
-    <form action={handleSubmit}>
-      <div className="w-full flex justify-end gap-4">
-        <Button
-          type="reset"
-          onMouseDown={onClose}
-          className="text-white inline-flex items-center bg-red-500 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800"
-        >
-          Cancelar
-        </Button>
-        <Button
-          type="submit"
-          id={`user-${id}-delete`}
-          className="text-white inline-flex items-center bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-        >
-          Aceptar
-        </Button>
-      </div>
+    <form onSubmit={handleSubmit}>
+      <FormButtons
+        onCancel={onClose}
+        submitText="Aceptar"
+        submitIcon={<TrashIcon className="h-4 w-4" />}
+        isLoading={isPending}
+      />
     </form>
   );
 }
