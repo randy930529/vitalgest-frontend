@@ -3,10 +3,10 @@ import { Metadata } from "next";
 import { fetchDelegations } from "@/app/lib/data/delegations";
 import { fetchUsers } from "@/app/lib/data/users";
 import { getPaginationParams } from "@/app/lib/utils";
-import Breadcrumbs from "@/app/ui/breadcrumbs";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
 import { TableSkeleton } from "@/app/ui/components/skeletons";
 import UserTable from "@/app/ui/dashboard/users/user-table";
-import { WrapperTable } from "@/app/ui/dashboard/wrappers";
+import { WrapperTable } from "@/app/ui/components/wrappers";
 import UserForm from "@/app/ui/dashboard/users/create/user-form";
 
 export const metadata: Metadata = {

@@ -15,11 +15,11 @@ import {
   fetchDelegations,
   fetchDelegationsByIds,
 } from "@/app/lib/data/delegations";
-import Breadcrumbs from "@/app/ui/breadcrumbs";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
 import GuardsTable from "@/app/ui/dashboard/guards/guards-table";
 import { TableSkeletonBase } from "@/app/ui/components/skeletons";
-import { WrapperTable } from "@/app/ui/dashboard/wrappers";
-import Filters from "@/app/ui/dashboard/table-filters";
+import { WrapperTable } from "@/app/ui/components/wrappers";
+import Filters from "@/app/ui/components/tables/table-filters";
 
 export const metadata: Metadata = {
   title: "Historial de Guardias",

@@ -12,8 +12,11 @@ import { createSupplyInAmbulance } from "@/app/lib/actions/supply";
 import { getFormConfigFields } from "@/app/lib/config/formConfigs";
 import { SupplyAmbulanceState } from "@/app/lib/config/stateConfigs";
 import { Badge } from "@/app/ui/components/badges";
-import { GenericForm } from "@/app/ui/components/generic-form";
-import { FormInputSingle, FormSelect } from "@/app/ui/dashboard/form-fields";
+import { GenericForm } from "@/app/ui/components/forms/generic-form";
+import {
+  FormInputSingle,
+  FormSelect,
+} from "@/app/ui/components/forms/form-fields";
 
 export default function SupplyForm({
   ambulances,

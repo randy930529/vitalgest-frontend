@@ -5,8 +5,8 @@ import { CustomOptions, ShiftType, UserType } from "@/app/lib/definitions";
 import { ShiftState } from "@/app/lib/config/stateConfigs";
 import { createShift, updateShift } from "@/app/lib/actions/shift";
 import { useFormNotifications } from "@/app/lib/hooks/useFormNotifications";
-import { Button } from "@/app/ui/button";
-import { FormSelect } from "@/app/ui/dashboard/form-fields";
+import { Button } from "@/app/ui/components/buttons/button";
+import { FormSelect } from "@/app/ui/components/forms/form-fields";
 import { SaveIcon } from "@/app/ui/components/icons";
 
 type ShiftAssignmentFormProps = {

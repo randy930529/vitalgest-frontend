@@ -3,7 +3,7 @@
 import { DelegationType } from "@/app/lib/definitions";
 import { createSupplyInPharmacy } from "@/app/lib/actions/supply";
 import { getFormConfigFields } from "@/app/lib/config/formConfigs";
-import { GenericForm } from "@/app/ui/components/generic-form";
+import { GenericForm } from "@/app/ui/components/forms/generic-form";
 
 export default function SupplyForm({
   pharmacyId,

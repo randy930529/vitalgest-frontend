@@ -6,7 +6,7 @@ import { GuardType } from "@/app/lib/definitions";
 import { initGuard } from "@/app/lib/actions/guard";
 import { useFormNotifications } from "@/app/lib/hooks/useFormNotifications";
 import { Badge, BadgeVariant } from "@/app/ui/components/badges";
-import { Button } from "@/app/ui/button";
+import { Button } from "@/app/ui/components/buttons/button";
 
 type InitGuardTriggerProps = {
   guard: GuardType;

@@ -10,7 +10,7 @@ import {
   GuardType,
 } from "@/app/lib/definitions";
 import { ChartHeader } from "@/app/ui/dashboard/operations-charts";
-import { SummaryCard } from "@/app/ui/cards";
+import { SummaryCard } from "@/app/ui/dashboard/cards";
 import { Badge } from "@/app/ui/components/badges";
 
 export async function AdminDashboard({

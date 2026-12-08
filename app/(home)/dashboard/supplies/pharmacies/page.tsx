@@ -3,9 +3,9 @@ import { Metadata } from "next";
 import { fetchDelegations } from "@/app/lib/data/delegations";
 import { fetchSuppliesByPharmacyId } from "@/app/lib/data/supplies";
 import { getPaginationParams } from "@/app/lib/utils";
-import Breadcrumbs from "@/app/ui/breadcrumbs";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
 import { TableSkeleton } from "@/app/ui/components/skeletons";
-import { WrapperTable } from "@/app/ui/dashboard/wrappers";
+import { WrapperTable } from "@/app/ui/components/wrappers";
 import PharmacySuppliesTable from "@/app/ui/dashboard/supplies/pharmacies/supplies-table";
 import SupplyForm from "@/app/ui/dashboard/supplies/pharmacies/create/supply-form";
 

@@ -10,10 +10,10 @@ import { modalComponents } from "@/app/lib/config/modalConfig";
 import { customUnits } from "@/app/lib/config/selectOptions";
 import { formatDateToDDMMYYYY } from "@/app/lib/utils";
 import { STYLES } from "@/app/lib/config/constants";
-import ModalTrigger from "@/app/ui/button-modal";
-import TableActions from "@/app/ui/dashboard/tabla-actions";
-import EmptyTableRow from "@/app/ui/components/empty-table-row";
-import { ButtonFallback } from "@/app/ui/components/buttons";
+import ModalTrigger from "@/app/ui/components/buttons/button-modal";
+import TableActions from "@/app/ui/components/tables/tabla-actions";
+import EmptyTableRow from "@/app/ui/components/tables/empty-table-row";
+import { ButtonFallback } from "@/app/ui/components/buttons/button-fallback";
 import { CountBadge } from "@/app/ui/components/badges";
 
 const customHeaders = [

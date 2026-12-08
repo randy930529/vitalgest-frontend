@@ -12,17 +12,17 @@ import { deleteSupplyInPharmacy } from "@/app/lib/actions/supply";
 import { useTableSelection } from "@/app/lib/hooks/useTableSelection";
 import { modalComponents } from "@/app/lib/config/modalConfig";
 import { formatDateToDDMMYYYY } from "@/app/lib/utils";
-import ModalTrigger from "@/app/ui/button-modal";
-import TableActionEdit from "@/app/ui/dashboard/botton-edit";
-import TableActionDelete from "@/app/ui/dashboard/button-delete";
+import ModalTrigger from "@/app/ui/components/buttons/button-modal";
+import TableActionEdit from "@/app/ui/components/buttons/botton-edit";
+import TableActionDelete from "@/app/ui/components/buttons/button-delete";
 import TablePagination from "@/app/ui/components/pagination";
-import TableActions from "@/app/ui/dashboard/tabla-actions";
-import Filters from "@/app/ui/dashboard/table-filters";
-import TableActionDeleteAllSelected from "@/app/ui/dashboard/button-delete-all";
-import { SearchPharmacieSupplies } from "@/app/ui/dashboard/search";
+import TableActions from "@/app/ui/components/tables/tabla-actions";
+import Filters from "@/app/ui/components/tables/table-filters";
+import TableActionDeleteAllSelected from "@/app/ui/components/buttons/button-delete-all";
+import { SearchPharmacieSupplies } from "@/app/ui/components/search";
 import { runBulkDeleteWithFeedback } from "@/app/lib/bulk-delete-feedback";
-import EmptyTableRow from "@/app/ui/components/empty-table-row";
-import TableCheckbox from "@/app/ui/dashboard/table-checkbox";
+import EmptyTableRow from "@/app/ui/components/tables/empty-table-row";
+import TableCheckbox from "@/app/ui/components/tables/table-checkbox";
 
 const ModalComponent = modalComponents.supplyPharmacyForm;
 const customHeaders = [

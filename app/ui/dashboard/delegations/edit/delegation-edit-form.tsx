@@ -10,8 +10,11 @@ import {
 } from "@/app/lib/definitions";
 import { updateDelegation } from "@/app/lib/actions/delegation";
 import { DelegationState } from "@/app/lib/config/stateConfigs";
-import { FormButtons } from "@/app/ui/button";
-import { FormInputSingle, FormSelect } from "@/app/ui/dashboard/form-fields";
+import { FormButtons } from "@/app/ui/components/buttons/button";
+import {
+  FormInputSingle,
+  FormSelect,
+} from "@/app/ui/components/forms/form-fields";
 import { getMunicipalitiesOfState } from "@/app/lib/utils";
 import { useFormNotifications } from "@/app/lib/hooks/useFormNotifications";
 

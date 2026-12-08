@@ -1,9 +1,9 @@
 import { redirect } from "next/navigation";
 import { getSession } from "@/app/lib/dal";
 import { ROLE_MANAGER } from "@/app/lib/config/constants";
-import SectionHeader from "@/app/ui/dashboard/section-header";
-import NavBar from "@/app/ui/dashboard/nav-bar";
-import SideNav from "@/app/ui/dashboard/sidenav";
+import SectionHeader from "@/app/ui/components/section-header";
+import NavBar from "@/app/ui/components/navigations/nav-bar";
+import SideNav from "@/app/ui/components/navigations/sidenav";
 
 export const dynamic = "force-dynamic";
 

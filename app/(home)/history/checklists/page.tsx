@@ -1,12 +1,12 @@
 import { Suspense } from "react";
 import { Metadata } from "next";
-import Breadcrumbs from "@/app/ui/breadcrumbs";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
 import { TableSkeletonBase } from "@/app/ui/components/skeletons";
 import { getPaginationParams } from "@/app/lib/utils";
-import { WrapperTable } from "@/app/ui/dashboard/wrappers";
+import { WrapperTable } from "@/app/ui/components/wrappers";
 import { fetchGuardsChecklistsUserMe } from "@/app/lib/data/guards";
 import ChecklistHistoryTable from "@/app/ui/checklists/checklist-history-table";
-import Filters from "@/app/ui/dashboard/table-filters";
+import Filters from "@/app/ui/components/tables/table-filters";
 
 export const metadata: Metadata = {
   title: "Historial de Checklists",

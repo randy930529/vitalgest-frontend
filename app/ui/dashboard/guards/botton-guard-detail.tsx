@@ -19,8 +19,8 @@ import { ROLE_MANAGER, STYLES } from "@/app/lib/config/constants";
 import { closeGuard } from "@/app/lib/actions/guard";
 import { useFormNotifications } from "@/app/lib/hooks/useFormNotifications";
 import InitGuardTrigger from "@/app/ui/components/guard/init-guard-trigger";
-import ModalTrigger from "@/app/ui/button-modal";
-import { Button } from "@/app/ui/button";
+import ModalTrigger from "@/app/ui/components/buttons/button-modal";
+import { Button } from "@/app/ui/components/buttons/button";
 
 type GuardDetailProps = {
   guard: GuardType;

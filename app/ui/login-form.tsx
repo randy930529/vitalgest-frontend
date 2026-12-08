@@ -10,8 +10,8 @@ import {
 import clsx from "clsx";
 import { login } from "@/app/lib/actions/auth";
 import { STYLES } from "@/app/lib/config/constants";
-import { Button } from "@/app/ui/button";
-import { PasswordInput } from "@/app/ui/components/password-input";
+import { Button } from "@/app/ui/components/buttons/button";
+import { PasswordInput } from "@/app/ui/components/forms/password-input";
 
 export default function LoginForm() {
   const searchParams = useSearchParams();

@@ -7,9 +7,9 @@ import {
   FormInput,
   FormSelect,
   FormDatepicker,
-} from "@/app/ui/dashboard/form-fields";
-import { FormButtons } from "@/app/ui/button";
-import { PasswordInput } from "@/app/ui/components/password-input";
+} from "@/app/ui/components/forms/form-fields";
+import { FormButtons } from "@/app/ui/components/buttons/button";
+import { PasswordInput } from "@/app/ui/components/forms/password-input";
 
 export interface GenericFormProps<
   T extends StateType<Record<string, string[]>>,

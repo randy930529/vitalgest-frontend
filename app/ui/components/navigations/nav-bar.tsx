@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import { BellIcon } from "@heroicons/react/24/outline";
 import { UserType } from "@/app/lib/definitions";
-import ButtonHelp from "@/app/ui/dashboard/button-help";
+import ButtonHelp from "@/app/ui/components/buttons/button-help";
 import UserMenuDropdown from "@/app/ui/profile/user-menu-dropdown";
-import { WrapperNotifications } from "@/app/ui/dashboard/wrappers";
-import LinkAdminDashboard from "@/app/ui/dashboard/link-admin-dashboard";
+import { WrapperNotifications } from "@/app/ui/components/wrappers";
+import LinkAdminDashboard from "@/app/ui/components/navigations/link-admin-dashboard";
 import NotificationsMenuDropdown from "@/app/ui/profile/notifications-menu-dropdown";
 
 export default function NavBar({

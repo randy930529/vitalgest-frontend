@@ -8,10 +8,10 @@ import { UserState } from "@/app/lib/config/stateConfigs";
 import { ROLE_MANAGER } from "@/app/lib/config/constants";
 import { updateUser } from "@/app/lib/actions/user";
 import { useFormNotifications } from "@/app/lib/hooks/useFormNotifications";
-import { PasswordInput } from "@/app/ui/components/password-input";
-import { FormInput } from "@/app/ui/dashboard/form-fields";
-import { InlineErrors } from "@/app/ui/custom-errors";
-import { FormButtons } from "@/app/ui/button";
+import { PasswordInput } from "@/app/ui/components/forms/password-input";
+import { FormInput } from "@/app/ui/components/forms/form-fields";
+import { InlineErrors } from "@/app/ui/components/errors/custom-errors";
+import { FormButtons } from "@/app/ui/components/buttons/button";
 import DelegationsSelector from "@/app/ui/dashboard/delegations/delegations-selector";
 
 const customFormInput = {

@@ -3,8 +3,8 @@ import { UserIcon } from "@heroicons/react/24/outline";
 import { ProfileFormData } from "@/app/lib/definitions";
 import { ROLE_MANAGER } from "@/app/lib/config/constants";
 import { UserState } from "@/app/lib/config/stateConfigs";
-import { FormButtons } from "@/app/ui/button";
-import { InlineErrors } from "@/app/ui/custom-errors";
+import { FormButtons } from "@/app/ui/components/buttons/button";
+import { InlineErrors } from "@/app/ui/components/errors/custom-errors";
 import { ImageUploader } from "@/app/ui/components/profile/ImageUploader";
 
 interface ProfileEditViewProps {

@@ -5,7 +5,7 @@ import { useActionState } from "react";
 import clsx from "clsx";
 import { CameraIcon } from "@heroicons/react/24/outline";
 import { verifySignature } from "@/app/lib/actions/signit";
-import { Button } from "@/app/ui/button";
+import { Button } from "@/app/ui/components/buttons/button";
 import { VerifySignatureResult } from "@/app/lib/definitions";
 
 export default function Signit({

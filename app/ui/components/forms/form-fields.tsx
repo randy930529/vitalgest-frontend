@@ -3,9 +3,9 @@ import clsx from "clsx";
 import { ArrowRightIcon, PaperClipIcon } from "@heroicons/react/24/outline";
 import { CustomOptions, FormInputType } from "@/app/lib/definitions";
 import { CHECKLIST_RESPONSE_TYPE, STYLES } from "@/app/lib/config/constants";
-import { InlineErrors } from "@/app/ui/custom-errors";
-import Signit from "@/app/ui/components/signit";
-import { Button } from "@/app/ui/button";
+import { InlineErrors } from "@/app/ui/components/errors/custom-errors";
+import Signit from "@/app/ui/components/forms/signit";
+import { Button } from "@/app/ui/components/buttons/button";
 
 export function FormInput({
   name,

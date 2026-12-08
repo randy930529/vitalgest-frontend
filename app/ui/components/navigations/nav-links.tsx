@@ -3,7 +3,7 @@ import {
   NavLink,
   NavSubLinks,
   type NavLinkData,
-} from "@/app/ui/components/navigation";
+} from "@/app/ui/components/navigations";
 
 type LinkProp = NavLinkData & {
   sublinks?: readonly {

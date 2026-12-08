@@ -1,1 +1,1 @@
-export { ChecklistNotFound as default } from "@/app/ui/components/not-found-pages";
+export { ChecklistNotFound as default } from "@/app/ui/components/errors/not-found-pages";

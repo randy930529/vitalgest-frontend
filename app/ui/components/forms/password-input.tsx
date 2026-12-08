@@ -4,7 +4,7 @@ import { useState } from "react";
 import clsx from "clsx";
 import { EyeIcon, EyeSlashIcon, KeyIcon } from "@heroicons/react/24/outline";
 import { STYLES } from "@/app/lib/config/constants";
-import { InlineErrors } from "@/app/ui/custom-errors";
+import { InlineErrors } from "@/app/ui/components/errors/custom-errors";
 
 interface PasswordInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;

@@ -12,7 +12,7 @@ import {
   FormInputSingle,
   FormSelect,
   FormUploadFile,
-} from "@/app/ui/dashboard/form-fields";
+} from "@/app/ui/components/forms/form-fields";
 
 export default function ChecklistAmbulanceForm({
   data,

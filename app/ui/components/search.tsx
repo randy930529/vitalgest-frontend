@@ -4,7 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDebouncedCallback } from "use-debounce";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { AmbulanceType, DelegationType } from "@/app/lib/definitions";
-import { FormSelect } from "@/app/ui/dashboard/form-fields";
+import { FormSelect } from "@/app/ui/components/forms/form-fields";
 
 export default function Search({
   placeholder = "Buscar",

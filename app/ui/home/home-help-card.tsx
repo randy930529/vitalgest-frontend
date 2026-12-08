@@ -3,7 +3,7 @@ import {
   ChevronRightIcon,
   QuestionMarkCircleIcon,
 } from "@heroicons/react/24/outline";
-import ButtonHelp from "@/app/ui/dashboard/button-help";
+import ButtonHelp from "@/app/ui/components/buttons/button-help";
 
 const frequentlyAskedQuestions = [
   {

@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { StepItemType } from "@/app/lib/definitions";
 import { fetchChecklistSupplies } from "@/app/lib/data/checklist";
-import { ButtonFallback } from "@/app/ui/components/buttons";
+import { ButtonFallback } from "@/app/ui/components/buttons/button-fallback";
 import { PrintButton } from "@/app/ui/components/checklists/print-button";
 import { ReportHeader } from "@/app/ui/components/checklists/report-header";
 import { ReportSignature } from "@/app/ui/components/checklists/report-signature";

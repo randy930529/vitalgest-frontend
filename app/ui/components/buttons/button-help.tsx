@@ -6,7 +6,7 @@ import {
   QuestionMarkCircleIcon,
 } from "@heroicons/react/24/outline";
 import { STYLES } from "@/app/lib/config/constants";
-import ModalTrigger from "@/app/ui/button-modal";
+import ModalTrigger from "@/app/ui/components/buttons/button-modal";
 
 export default function ButtonHelp({
   className,

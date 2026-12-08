@@ -12,10 +12,10 @@ import { STYLES } from "@/app/lib/config/constants";
 import { formatDateToDDMMYYYY } from "@/app/lib/utils";
 import { modalComponents } from "@/app/lib/config/modalConfig";
 import TablePagination from "@/app/ui/components/pagination";
-import EmptyTableRow from "@/app/ui/components/empty-table-row";
-import Filters from "@/app/ui/dashboard/table-filters";
-import ModalTrigger from "@/app/ui/button-modal";
-import { Button } from "@/app/ui/button";
+import EmptyTableRow from "@/app/ui/components/tables/empty-table-row";
+import Filters from "@/app/ui/components/tables/table-filters";
+import ModalTrigger from "@/app/ui/components/buttons/button-modal";
+import { Button } from "@/app/ui/components/buttons/button";
 
 const ModalComponent = modalComponents.logsFiltersForm;
 

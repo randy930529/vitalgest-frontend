@@ -1,5 +1,5 @@
 import { FaceFrownIcon } from "@heroicons/react/24/outline";
-import { Notfound404 } from "@/app/ui/page-error";
+import { Notfound404 } from "@/app/ui/components/errors/page-error";
 
 export default function NotFound() {
   return (

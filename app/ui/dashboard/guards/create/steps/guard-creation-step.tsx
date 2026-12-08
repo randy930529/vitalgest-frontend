@@ -10,11 +10,14 @@ import {
 } from "@/app/lib/definitions";
 import { createGuard } from "@/app/lib/actions/guard";
 import { GuardState } from "@/app/lib/config/stateConfigs";
-import { Button } from "@/app/ui/button";
+import { Button } from "@/app/ui/components/buttons/button";
 import GuardInfoCard, {
   GuardDisplayInfo,
 } from "@/app/ui/dashboard/guards/create/guard-info-card";
-import { FormDatepicker, FormSelect } from "@/app/ui/dashboard/form-fields";
+import {
+  FormDatepicker,
+  FormSelect,
+} from "@/app/ui/components/forms/form-fields";
 import { useFormNotifications } from "@/app/lib/hooks/useFormNotifications";
 
 interface GuardCreationStepProps {

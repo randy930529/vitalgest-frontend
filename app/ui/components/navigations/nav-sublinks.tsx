@@ -3,7 +3,7 @@
 import { useState } from "react";
 import clsx from "clsx";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
-import { NAV_ICONS, type NavIconName } from "@/app/ui/components/navigation";
+import { NAV_ICONS, type NavIconName } from "@/app/ui/components/navigations";
 
 export interface NavSubLinksProps {
   name: string;

@@ -5,8 +5,8 @@ import { TrashIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
 import clsx from "clsx";
 import { StateType } from "@/app/lib/definitions";
-import { Button } from "@/app/ui/button";
-import ModalTrigger from "@/app/ui/button-modal";
+import { Button } from "@/app/ui/components/buttons/button";
+import ModalTrigger from "@/app/ui/components/buttons/button-modal";
 import { STYLES } from "@/app/lib/config/constants";
 
 type TableActionDeleteProps = {

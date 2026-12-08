@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSelectedLayoutSegments } from "next/navigation";
 import clsx from "clsx";
-import { NAV_ICONS, type NavIconName } from "@/app/ui/components/navigation";
+import { NAV_ICONS, type NavIconName } from "@/app/ui/components/navigations";
 
 export interface NavLinkData {
   name: string;

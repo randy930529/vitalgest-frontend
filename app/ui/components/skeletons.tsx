@@ -1,8 +1,8 @@
 import Link from "next/link";
 import clsx from "clsx";
 import { PencilSquareIcon, PhotoIcon } from "@heroicons/react/24/outline";
-import Filters from "@/app/ui/dashboard/table-filters";
-import ModalTrigger from "@/app/ui/button-modal";
+import Filters from "@/app/ui/components/tables/table-filters";
+import ModalTrigger from "@/app/ui/components/buttons/button-modal";
 import TablePagination from "@/app/ui/components/pagination";
 
 export function SkeletonLine({ className }: { className?: string }) {

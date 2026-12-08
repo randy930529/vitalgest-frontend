@@ -6,9 +6,12 @@ import { updateGuard } from "@/app/lib/actions/guard";
 import { GuardState } from "@/app/lib/config/stateConfigs";
 import { useFormNotifications } from "@/app/lib/hooks/useFormNotifications";
 import { DelegationGuardChiefSelector } from "@/app/ui/dashboard/guards/create/steps/guard-creation-step";
-import { FormDatepicker, FormSelect } from "@/app/ui/dashboard/form-fields";
+import {
+  FormDatepicker,
+  FormSelect,
+} from "@/app/ui/components/forms/form-fields";
 import { SaveIcon } from "@/app/ui/components/icons";
-import { Button } from "@/app/ui/button";
+import { Button } from "@/app/ui/components/buttons/button";
 
 interface GuardEditionStepProps {
   guardChiefs: UserType[];

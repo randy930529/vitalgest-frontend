@@ -3,7 +3,7 @@
 import { cloneElement, ReactElement, useState } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import { Button } from "./button";
-import Modal from "./modal";
+import Modal from "../modal";
 
 export default function ModalTrigger({
   title,

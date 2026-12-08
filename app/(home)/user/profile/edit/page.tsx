@@ -7,7 +7,7 @@ import { fetchDelegationById } from "@/app/lib/data/delegations";
 import { fetchUserMe } from "@/app/lib/data/users";
 import { createSignatureURL } from "@/app/lib/utils";
 import { ROLE_MANAGER } from "@/app/lib/config/constants";
-import Breadcrumbs from "@/app/ui/breadcrumbs";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
 import ProfileForm from "@/app/ui/profile/profile-form";
 import { ProfileEditSkeleton } from "@/app/ui/components/skeletons";
 

@@ -11,7 +11,7 @@ import {
   StepItemType,
   UserType,
 } from "@/app/lib/definitions";
-import { Button } from "@/app/ui/button";
+import { Button } from "@/app/ui/components/buttons/button";
 import StepIndicator from "@/app/ui/dashboard/guards/create/step-indicator";
 import ShiftsAssignmentStep from "@/app/ui/dashboard/guards/create/steps/shifts-assignment-step";
 import GuardSummaryStep from "@/app/ui/dashboard/guards/create/steps/guard-summary-step";

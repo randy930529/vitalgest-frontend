@@ -7,7 +7,7 @@ import {
   ShiftType,
   UserType,
 } from "@/app/lib/definitions";
-import { Button } from "@/app/ui/button";
+import { Button } from "@/app/ui/components/buttons/button";
 import GuardInfoCard, {
   GuardDisplayInfo,
 } from "@/app/ui/dashboard/guards/create/guard-info-card";

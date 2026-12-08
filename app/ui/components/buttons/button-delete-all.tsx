@@ -1,5 +1,5 @@
 import { Tooltip } from "react-tooltip";
-import TableActionDelete from "@/app/ui/dashboard/button-delete";
+import TableActionDelete from "@/app/ui/components/buttons/button-delete";
 import { CountBadge } from "@/app/ui/components/badges";
 
 export default function TableActionDeleteAllSelected({

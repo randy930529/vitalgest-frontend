@@ -4,8 +4,8 @@ import {
   fetchAmbulanceAreas,
   fetchAmbulances,
 } from "@/app/lib/data/ambulances";
-import Breadcrumbs from "@/app/ui/breadcrumbs";
-import { WrapperForm } from "@/app/ui/dashboard/wrappers";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
+import { WrapperForm } from "@/app/ui/components/wrappers";
 import { FormSkeleton } from "@/app/ui/components/skeletons";
 import SupplyEditForm from "@/app/ui/dashboard/supplies/ambulances/edit/supply-edit-form";
 

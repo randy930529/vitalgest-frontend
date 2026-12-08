@@ -6,10 +6,10 @@ import {
 } from "@/app/lib/definitions";
 import { STYLES } from "@/app/lib/config/constants";
 import { formatDateToDDMMYYYY } from "@/app/lib/utils";
-import TableActions from "@/app/ui/dashboard/tabla-actions";
-import TableActionEdit from "@/app/ui/dashboard/botton-edit";
-import Filters from "@/app/ui/dashboard/table-filters";
-import EmptyTableRow from "@/app/ui/components/empty-table-row";
+import TableActions from "@/app/ui/components/tables/tabla-actions";
+import TableActionEdit from "@/app/ui/components/buttons/botton-edit";
+import Filters from "@/app/ui/components/tables/table-filters";
+import EmptyTableRow from "@/app/ui/components/tables/empty-table-row";
 import TablePagination from "@/app/ui/components/pagination";
 import { Badge } from "@/app/ui/components/badges";
 

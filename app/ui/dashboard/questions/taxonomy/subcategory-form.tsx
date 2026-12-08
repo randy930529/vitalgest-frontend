@@ -2,7 +2,7 @@
 
 import { createQuestionSubcategory } from "@/app/lib/actions/question-taxonomy";
 import { QuestionCategoryType } from "@/app/lib/definitions";
-import { GenericForm } from "@/app/ui/components/generic-form";
+import { GenericForm } from "@/app/ui/components/forms/generic-form";
 import { getFormConfigFields } from "@/app/lib/config/formConfigs";
 
 export function SubcategoryForm({

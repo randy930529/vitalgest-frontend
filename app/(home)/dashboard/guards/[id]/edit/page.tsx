@@ -8,8 +8,8 @@ import { fetchGuardById } from "@/app/lib/data/guards";
 import { fetchShiftsByGuardId } from "@/app/lib/data/shifts";
 import { fetchAmbulances } from "@/app/lib/data/ambulances";
 import { fetchStaffMembers } from "@/app/lib/data/users";
-import Breadcrumbs from "@/app/ui/breadcrumbs";
-import { WrapperForm } from "@/app/ui/dashboard/wrappers";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
+import { WrapperForm } from "@/app/ui/components/wrappers";
 import { GuardFormSkeleton } from "@/app/ui/components/skeletons";
 import GuardEditForm from "@/app/ui/dashboard/guards/edit/guard-edit-form";
 

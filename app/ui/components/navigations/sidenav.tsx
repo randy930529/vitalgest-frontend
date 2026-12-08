@@ -1,5 +1,5 @@
 import Link from "next/link";
-import NavLinks from "@/app/ui/dashboard/nav-links";
+import NavLinks from "@/app/ui/components/navigations/nav-links";
 import { VitalGestLogo } from "@/app/ui/logos";
 
 export default function SideNav({ isAdmin }: { isAdmin: boolean }) {

@@ -1,6 +1,6 @@
 import clsx from "clsx";
-import type { ButtonVariant } from "@/app/ui/button-variants";
-import { buttonVariants } from "@/app/ui/button-variants";
+import type { ButtonVariant } from "@/app/ui/components/buttons/button-variants";
+import { buttonVariants } from "@/app/ui/components/buttons/button-variants";
 import { SaveIcon } from "@/app/ui/components/icons";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

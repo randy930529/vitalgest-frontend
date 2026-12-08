@@ -10,8 +10,8 @@ import {
   UserType,
 } from "@/app/lib/definitions";
 import { getFormConfigFields } from "@/app/lib/config/formConfigs";
-import { GenericForm } from "@/app/ui/components/generic-form";
-import { FormSelect } from "@/app/ui/dashboard/form-fields";
+import { GenericForm } from "@/app/ui/components/forms/generic-form";
+import { FormSelect } from "@/app/ui/components/forms/form-fields";
 
 export default function LogsFiltersForm({
   filters,

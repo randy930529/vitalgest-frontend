@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 import { Metadata } from "next";
 import { fetchOrderById } from "@/app/lib/data/orders";
-import Breadcrumbs from "@/app/ui/breadcrumbs";
+import Breadcrumbs from "@/app/ui/components/breadcrumbs";
 import { TableSkeletonBase } from "@/app/ui/components/skeletons";
-import { WrapperForm } from "@/app/ui/dashboard/wrappers";
+import { WrapperForm } from "@/app/ui/components/wrappers";
 import OrderDetailsTable from "@/app/ui/dashboard/orders/order-details-table";
-import { ButtonFallback } from "@/app/ui/components/buttons";
+import { ButtonFallback } from "@/app/ui/components/buttons/button-fallback";
 import { getSession } from "@/app/lib/dal";
 import { redirect } from "next/navigation";
 import { ROLE_MANAGER } from "@/app/lib/config/constants";

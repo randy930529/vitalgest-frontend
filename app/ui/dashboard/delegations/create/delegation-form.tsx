@@ -6,8 +6,8 @@ import { CustomMxState, CustomOptions } from "@/app/lib/definitions";
 import { getMunicipalitiesOfState } from "@/app/lib/utils";
 import { getFormConfigFields } from "@/app/lib/config/formConfigs";
 import { DelegationState } from "@/app/lib/config/stateConfigs";
-import { FormSelect } from "@/app/ui/dashboard/form-fields";
-import { GenericForm } from "@/app/ui/components/generic-form";
+import { FormSelect } from "@/app/ui/components/forms/form-fields";
+import { GenericForm } from "@/app/ui/components/forms/generic-form";
 
 export default function DelegationForm({
   customMxStates,

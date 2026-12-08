@@ -7,7 +7,7 @@ import { PrintButton } from "@/app/ui/components/checklists/print-button";
 import { ReportHeader } from "@/app/ui/components/checklists/report-header";
 import { CHECKLIST_RESPONSE_TYPE } from "@/app/lib/config/constants";
 import { ReportSignature } from "@/app/ui/components/checklists/report-signature";
-import { ButtonFallback } from "@/app/ui/components/buttons";
+import { ButtonFallback } from "@/app/ui/components/buttons/button-fallback";
 
 export const metadata: Metadata = {
   title: "Reporte de Inspección de Ambulancia",

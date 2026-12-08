@@ -10,7 +10,7 @@ import { formatDateToDDMMYYYY } from "@/app/lib/utils";
 import {
   ChecklistStartButton,
   FormSelect,
-} from "@/app/ui/dashboard/form-fields";
+} from "@/app/ui/components/forms/form-fields";
 import { Timer } from "@/app/ui/checklists/ambulances/create/checklist-ambulance-form";
 
 export default function ChecklistSuppliesForm({
