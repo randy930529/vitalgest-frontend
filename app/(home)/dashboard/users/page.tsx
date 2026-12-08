@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { Metadata } from "next";
+import { QueryParamsType } from "@/app/lib/definitions";
 import { fetchDelegations } from "@/app/lib/data/delegations";
 import { fetchUsers } from "@/app/lib/data/users";
 import { getPaginationParams } from "@/app/lib/utils";
@@ -16,16 +17,16 @@ export const metadata: Metadata = {
 export default async function UserPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string; display?: string }>;
+  searchParams: Promise<QueryParamsType>;
 }) {
   // (Página) Listado de usuarios - [SSR]
 
-  const { page, display } = await searchParams;
-  const params = getPaginationParams(Number(page), Number(display));
+  const { page, display, search = "" } = await searchParams;
+  const pagination = getPaginationParams(Number(page), Number(display));
 
   const fetchDataUsersAndDelegations = async () =>
     await Promise.all([
-      fetchUsers(params),
+      fetchUsers({ ...pagination, search }),
       fetchDelegations().then((result) => result.data),
     ]);
 

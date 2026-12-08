@@ -17,6 +17,7 @@ type LogsSearchParams = QueryParamsType & {
   entity?: string;
   action?: string;
   userId?: string;
+  userSearch?: string;
   from?: string;
   to?: string;
 };
@@ -34,9 +35,10 @@ export default async function LogsPage({
     entity,
     action,
     userId,
-    query: userSearch,
+    userSearch,
     from,
     to,
+    search = "",
   } = await searchParams;
 
   const pagination = getPaginationParams(Number(page), Number(display));
@@ -51,7 +53,7 @@ export default async function LogsPage({
 
   const fetchLogsAndFilters = async () =>
     await Promise.all([
-      fetchLogs({ ...pagination, ...filters }),
+      fetchLogs({ ...pagination, ...filters, search }),
       fetchUsers().then((res) => res.data),
       fetchLogsFilters(),
     ]);

@@ -25,12 +25,12 @@ export default async function GuardsPage({
 }) {
   // (Página) Gestionar guardias - [SSR]
 
-  const { page, display } = await searchParams;
-  const params = getPaginationParams(Number(page), Number(display));
+  const { page, display, search = "" } = await searchParams;
+  const pagination = getPaginationParams(Number(page), Number(display));
 
   const fetchGuardsGuardChiefsAndDelegations = async () =>
     await Promise.all([
-      fetchGuards(params),
+      fetchGuards({ ...pagination, search }),
       fetchAmbulances().then((result) => result.data),
       fetchDelegations().then((result) => result.data),
       fetchStaffMembers("", true),

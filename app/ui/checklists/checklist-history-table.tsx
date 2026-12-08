@@ -14,8 +14,8 @@ import TablePagination from "@/app/ui/components/pagination";
 import { Badge } from "@/app/ui/components/badges";
 
 const customHeaders = [
-  { id: 1, label: "Fecha" },
-  { id: 2, label: "Ambulancia" },
+  { id: 1, label: "Ambulancia" },
+  { id: 2, label: "Fecha" },
   { id: 3, label: "Estado" },
   { id: 4, label: "Notas" },
 ];
@@ -27,6 +27,7 @@ export default function ChecklistHistoryTable({
 }) {
   // (Component) Historial de Checklists - [CSR]
   const [{ data: checklist, totalRecords }] = data;
+  console.log(checklist);
 
   return (
     <main className={clsx(STYLES.mainTable)}>
@@ -60,7 +61,13 @@ export default function ChecklistHistoryTable({
               const ambulance =
                 "ambulance" in checklistItem
                   ? checklistItem.ambulance
-                  : undefined;
+                  : "shift" in checklistItem
+                    ? (
+                        checklistItem.shift as {
+                          ambulance?: CheckListAmbulanceType["ambulance"];
+                        }
+                      ).ambulance
+                    : undefined;
               const notes =
                 "notes" in checklistItem ? checklistItem.notes : undefined;
 
@@ -70,7 +77,7 @@ export default function ChecklistHistoryTable({
                     scope="row"
                     className="whitespace-nowrap px-4 py-3.5 font-medium text-slate-900"
                   >
-                    {ambulance?.brand}-{ambulance?.number}
+                    {ambulance?.number}
                   </th>
                   <td className="px-4 py-3.5">
                     {formatDateToDDMMYYYY(updatedAt || createdAt)}

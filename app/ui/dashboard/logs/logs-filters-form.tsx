@@ -44,13 +44,20 @@ export default function LogsFiltersForm({
       name: "name",
       component: <CustomFilters categories={filters?.categories ?? []} />,
     },
-
     {
       type: "select",
       name: "userId",
       title: "Usuario",
       defaultValue: searchParams.get("userId") ?? "",
       options: customUsers,
+      required: true,
+    },
+    {
+      type: "text",
+      name: "userSearch",
+      title: "Búsqueda de usuario",
+      defaultValue: searchParams.get("userSearch") ?? "",
+      placeholder: "Buscar responsable por nombre, apellido o correo",
       required: true,
     },
     {

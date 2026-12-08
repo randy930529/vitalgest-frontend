@@ -41,8 +41,8 @@ export default async function GuardsPage({
   const isAdmin = ROLE_MANAGER.isAdmin(user.role);
   const readonly = !ROLE_MANAGER.isHeadGuard(user.role) && !isAdmin;
 
-  const { page, display } = await searchParams;
-  const params = getPaginationParams(Number(page), Number(display));
+  const { page, display, search = "" } = await searchParams;
+  const pagination = getPaginationParams(Number(page), Number(display));
 
   const getAmbulances = isAdmin
     ? () => fetchAmbulances()
@@ -53,7 +53,7 @@ export default async function GuardsPage({
 
   const fetchGuardsGuardChiefsAndDelegations = async () =>
     await Promise.all([
-      fetchGuardsUserMe(params),
+      fetchGuardsUserMe({ ...pagination, search }),
       getAmbulances().then((result) => result.data),
       getDelegations().then((result) => result.data),
       fetchStaffMembers(user.delegationId, isAdmin).then<

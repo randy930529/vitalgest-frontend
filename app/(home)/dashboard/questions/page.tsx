@@ -11,31 +11,39 @@ import {
 } from "@/app/lib/data/checklist";
 import QuestionTable from "@/app/ui/dashboard/questions/question-table";
 import { getPaginationParams } from "@/app/lib/utils";
+import { QueryParamsType } from "@/app/lib/definitions";
 
 export const metadata: Metadata = {
   title: "Gestión de Preguntas",
 };
 
+type QuestionSearchParams = QueryParamsType & {
+  categoryId?: string;
+  subcategoryId?: string;
+};
+
 export default async function QuestionPage({
   searchParams,
 }: {
-  searchParams: Promise<{
-    page?: string;
-    display?: string;
-    categoryId?: string;
-    subcategoryId?: string;
-  }>;
+  searchParams: Promise<QuestionSearchParams>;
 }) {
   // (Página) Listado de preguntas - [SSR]
 
-  const { page, display, categoryId, subcategoryId } = await searchParams;
-  const params = getPaginationParams(Number(page), Number(display));
+  const {
+    page,
+    display,
+    categoryId,
+    subcategoryId,
+    search = "",
+  } = await searchParams;
+  const pagination = getPaginationParams(Number(page), Number(display));
   const fetchQuestionsAndCategories = async () =>
     await Promise.all([
       fetchQuestions({
-        ...params,
+        ...pagination,
         ...(categoryId ? { categoryId } : {}),
         ...(subcategoryId ? { subcategoryId } : {}),
+        search,
       }),
       fetchQuestionCategories(),
       fetchQuestionSubcategories(),
