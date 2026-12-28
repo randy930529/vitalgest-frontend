@@ -25,10 +25,44 @@ export default function Modal({
   onClose,
 }: ModalProps) {
   const [mounted, setMounted] = useState(false);
+  const [shouldRender, setShouldRender] = useState(isOpen);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
+
+    let frameId: number | undefined;
+    let nextFrameId: number | undefined;
+    let timeoutId: number | undefined;
+
+    if (isOpen) {
+      setShouldRender(true);
+      frameId = window.requestAnimationFrame(() => {
+        nextFrameId = window.requestAnimationFrame(() => setIsVisible(true));
+      });
+    } else {
+      setIsVisible(false);
+      const exitDuration = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches
+        ? 0
+        : 150;
+      timeoutId = window.setTimeout(
+        () => setShouldRender(false),
+        exitDuration,
+      );
+    }
+
+    return () => {
+      if (frameId !== undefined) window.cancelAnimationFrame(frameId);
+      if (nextFrameId !== undefined) window.cancelAnimationFrame(nextFrameId);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
+  }, [isOpen, mounted]);
 
   useEffect(() => {
     if (!mounted) return;
@@ -43,8 +77,7 @@ export default function Modal({
     };
   }, [isOpen, mounted]);
 
-  if (!isOpen) return null;
-  if (!mounted) return null;
+  if (!mounted || !shouldRender) return null;
 
   const modalContent = (
     // <!-- Main modal -->
@@ -52,10 +85,21 @@ export default function Modal({
       id="defaultModal"
       tabIndex={-1}
       aria-hidden="true"
-      className="fixed inset-0 z-[120] flex h-screen w-screen items-start justify-center overflow-y-auto overflow-x-hidden bg-black/50 px-2 py-4 sm:px-4 sm:py-6"
+      className={clsx(
+        "fixed inset-0 z-[120] flex h-screen w-screen items-start justify-center overflow-y-auto overflow-x-hidden px-2 py-4 transition-colors duration-150 ease-out sm:px-4 sm:py-6 motion-reduce:transition-none",
+        isVisible ? "bg-black/50" : "bg-transparent",
+        !isOpen && "pointer-events-none",
+      )}
       onClick={onClose}
     >
-      <div className="relative w-full max-w-2xl md:h-auto">
+      <div
+        className={clsx(
+          "relative w-full max-w-2xl transition-[opacity,transform] motion-reduce:transition-none motion-reduce:translate-y-0 md:h-auto",
+          isVisible
+            ? "translate-y-0 opacity-100 duration-200 ease-[cubic-bezier(0,0,0.38,0.9)]"
+            : "translate-y-2 opacity-0 duration-150 ease-[cubic-bezier(0.2,0,1,0.9)]",
+        )}
+      >
         {/* <!-- Modal content --> */}
         <div className="relative max-h-[calc(100vh-2rem)] overflow-hidden rounded-lg bg-white shadow dark:bg-gray-800 sm:max-h-[calc(100vh-3rem)]">
           {/* <!-- Modal header --> */}
