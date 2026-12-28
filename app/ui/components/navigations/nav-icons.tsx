@@ -1,5 +1,6 @@
 import {
   ArchiveBoxIcon,
+  ArchiveBoxArrowDownIcon,
   BuildingOfficeIcon,
   ClipboardDocumentCheckIcon,
   ClipboardDocumentListIcon,
@@ -25,6 +26,7 @@ export const NAV_ICONS = {
   InboxArrowDown: InboxArrowDownIcon,
   ClipboardDocumentCheck: ClipboardDocumentCheckIcon,
   ArchiveBox: ArchiveBoxIcon,
+  ArchiveBoxArrowDown: ArchiveBoxArrowDownIcon,
 } as const satisfies Record<string, ComponentType<SVGProps<SVGSVGElement>>>;
 
 export type NavIconName = keyof typeof NAV_ICONS;

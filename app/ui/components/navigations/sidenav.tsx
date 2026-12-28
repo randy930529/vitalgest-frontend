@@ -1,5 +1,6 @@
 import Link from "next/link";
 import NavLinks from "@/app/ui/components/navigations/nav-links";
+import MobileNavScroller from "@/app/ui/components/navigations/mobile-nav-scroller";
 import { VitalGestLogo } from "@/app/ui/logos";
 
 export default function SideNav({ isAdmin }: { isAdmin: boolean }) {
@@ -13,10 +14,10 @@ export default function SideNav({ isAdmin }: { isAdmin: boolean }) {
           <VitalGestLogo width={124} height={124} />
         </div>
       </Link>
-      <div className="isolate flex grow flex-row flex-nowrap items-center justify-between rounded-[24px] border border-white/70 bg-white/90 p-2 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] backdrop-blur-sm md:flex-col md:items-stretch md:justify-start md:gap-0 md:space-y-2 md:space-x-0">
+      <MobileNavScroller>
         <NavLinks isAdmin={isAdmin} />
         <div className="hidden h-auto w-full grow rounded-2xl bg-[linear-gradient(180deg,rgba(255,255,255,1),rgba(248,250,252,1))] md:block"></div>
-      </div>
+      </MobileNavScroller>
     </div>
   );
 }
