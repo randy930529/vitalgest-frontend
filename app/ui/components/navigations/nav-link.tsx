@@ -11,12 +11,26 @@ export interface NavLinkData {
   icon?: NavIconName;
 }
 
-export function NavLink({ link }: { link: NavLinkData }) {
+export function NavLink({
+  link,
+  showLabelOnMobile = false,
+}: {
+  link: NavLinkData;
+  showLabelOnMobile?: boolean;
+}) {
   const Icon = link.icon ? NAV_ICONS[link.icon] : undefined;
-  const labelClass = Icon ? "sr-only md:not-sr-only md:block" : "block";
-  const linkClass = !Icon
-    ? "group flex h-[48px] w-full items-center justify-start gap-2 rounded-2xl bg-slate-50 px-4 text-sm font-semibold text-slate-800 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 md:justify-start md:px-3"
-    : "group flex h-[52px] w-[52px] flex-none items-center justify-center gap-2 rounded-2xl bg-slate-50 p-3 text-sm font-semibold text-slate-800 transition hover:-translate-y-0.5 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 md:h-[48px] md:w-full md:justify-start md:px-3";
+  const labelClass =
+    Icon && !showLabelOnMobile ? "sr-only md:not-sr-only md:block" : "block";
+  const linkClass = clsx(
+    "group flex items-center gap-2 rounded-2xl bg-slate-50 text-sm font-semibold text-slate-800 transition snap-start hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700",
+    {
+      "h-[48px] w-full justify-start px-4 md:px-3": !Icon,
+      "h-[48px] w-full flex-none justify-start px-3":
+        Icon && showLabelOnMobile,
+      "h-[52px] w-[52px] flex-none justify-center p-3 hover:-translate-y-0.5 md:h-[48px] md:w-full md:justify-start md:px-3":
+        Icon && !showLabelOnMobile,
+    },
+  );
 
   const segment = useSelectedLayoutSegments();
   const isActive =

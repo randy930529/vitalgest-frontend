@@ -32,7 +32,7 @@ export default function NavLinks({ isAdmin }: { isAdmin: boolean }) {
                   animationFillMode: "both",
                 }}
               >
-                <NavLink key={`sub-${sublink.name}`} link={sublink} />
+                <NavLink link={sublink} showLabelOnMobile />
               </li>
             ))}
           </NavSubLinks>

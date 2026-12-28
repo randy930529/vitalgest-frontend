@@ -222,6 +222,7 @@ export const NAVLINKS = {
     {
       name: "Insumos",
       href: "",
+      icon: "ArchiveBoxArrowDown",
       sublinks: [
         {
           name: "Farmacias",
