@@ -9,10 +9,13 @@ import { WrapperTable } from "@/app/ui/components/wrappers";
 import { TableSkeleton } from "@/app/ui/components/skeletons";
 import DelegationTable from "@/app/ui/dashboard/delegations/delegation-table";
 import DelegationForm from "@/app/ui/dashboard/delegations/create/delegation-form";
+import { TABLE_HEADERS } from "@/app/lib/config/constants";
 
 export const metadata: Metadata = {
   title: "Gestión de Delegaciones",
 };
+
+const customHeaders = TABLE_HEADERS.delegations;
 
 export default async function DelegationsPage({
   searchParams,
@@ -46,6 +49,7 @@ export default async function DelegationsPage({
         fallback={
           <TableSkeleton
             title="Crear Delegación"
+            customHeaders={customHeaders}
             modelContent={<DelegationForm customMxStates={[]} />}
           />
         }

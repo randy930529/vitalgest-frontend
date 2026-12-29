@@ -9,10 +9,13 @@ import { TableSkeleton } from "@/app/ui/components/skeletons";
 import { WrapperTable } from "@/app/ui/components/wrappers";
 import AmbulanceTable from "@/app/ui/dashboard/ambulances/ambulance-table";
 import AmbulanceForm from "@/app/ui/dashboard/ambulances/create/ambulance-form";
+import { TABLE_HEADERS } from "@/app/lib/config/constants";
 
 export const metadata: Metadata = {
   title: "Gestión de Ambulancias",
 };
+
+const customHeaders = TABLE_HEADERS.ambulances;
 
 export default async function AmbulancePage({
   searchParams,
@@ -42,6 +45,7 @@ export default async function AmbulancePage({
         fallback={
           <TableSkeleton
             title="Crear Ambulancia"
+            customHeaders={customHeaders}
             modelContent={<AmbulanceForm />}
           />
         }

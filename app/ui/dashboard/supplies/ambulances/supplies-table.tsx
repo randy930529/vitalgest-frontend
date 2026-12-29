@@ -29,18 +29,10 @@ import TableActions from "@/app/ui/components/tables/tabla-actions";
 import Filters from "@/app/ui/components/tables/table-filters";
 import TableActionDeleteAllSelected from "@/app/ui/components/buttons/button-delete-all";
 import { SearchAmbulanceSupplies } from "@/app/ui/components/search";
+import { TABLE_HEADERS } from "@/app/lib/config/constants";
 
 const ModalComponent = modalComponents.supplyAmbulanceForm;
-const customHeaders = [
-  { id: 0, label: "Categoría" },
-  { id: 1, label: "Especificación" },
-  { id: 2, label: "Área" },
-  { id: 3, label: "Fecha de Caducidad" },
-  { id: 4, label: "Cantidad" },
-  { id: 5, label: "Cantidad Mínima" },
-  { id: 6, label: "Fecha de entrada" },
-  // { id: 6, label: "Registrado por" },
-];
+const customHeaders = TABLE_HEADERS.ambulanceSupplies;
 
 export default function AmbulanceSuppliesTable({
   data,

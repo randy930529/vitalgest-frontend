@@ -23,16 +23,10 @@ import { SearchPharmacieSupplies } from "@/app/ui/components/search";
 import { runBulkDeleteWithFeedback } from "@/app/lib/bulk-delete-feedback";
 import EmptyTableRow from "@/app/ui/components/tables/empty-table-row";
 import TableCheckbox from "@/app/ui/components/tables/table-checkbox";
+import { TABLE_HEADERS } from "@/app/lib/config/constants";
 
 const ModalComponent = modalComponents.supplyPharmacyForm;
-const customHeaders = [
-  { id: 0, label: "Categoría" },
-  { id: 1, label: "Especificación" },
-  { id: 2, label: "Fecha de Caducidad" },
-  { id: 3, label: "Cantidad" },
-  { id: 4, label: "Fecha de entrada" },
-  // { id: 5, label: "Registrado por" },
-];
+const customHeaders = TABLE_HEADERS.pharmacySupplies;
 
 export default function PharmacySuppliesTable({
   data,

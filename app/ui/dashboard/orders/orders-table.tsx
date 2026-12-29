@@ -8,7 +8,7 @@ import {
   PaginatedResult,
   ToneVariants,
 } from "@/app/lib/definitions";
-import { STYLES } from "@/app/lib/config/constants";
+import { STYLES, TABLE_HEADERS } from "@/app/lib/config/constants";
 import { formatDateToDDMMYYYY } from "@/app/lib/utils";
 import { attendOrder } from "@/app/lib/actions/order";
 import { useTableSelection } from "@/app/lib/hooks/useTableSelection";
@@ -21,12 +21,7 @@ import TableCheckbox from "@/app/ui/components/tables/table-checkbox";
 import TableActionDelete from "@/app/ui/components/buttons/button-delete";
 import { Badge } from "@/app/ui/components/badges";
 
-const customHeaders = [
-  { id: 0, label: "Fecha" },
-  { id: 1, label: "Ambulancia" },
-  { id: 2, label: "Estado" },
-  { id: 3, label: "Notas" },
-];
+const customHeaders = TABLE_HEADERS.orders;
 
 export default function OrdersTable({
   data,

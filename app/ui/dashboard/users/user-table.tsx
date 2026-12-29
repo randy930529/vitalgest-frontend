@@ -8,7 +8,11 @@ import {
   UserType,
 } from "@/app/lib/definitions";
 import { deleteUser } from "@/app/lib/actions/user";
-import { STYLES, ROLE_MANAGER } from "@/app/lib/config/constants";
+import {
+  STYLES,
+  ROLE_MANAGER,
+  TABLE_HEADERS,
+} from "@/app/lib/config/constants";
 import { useTableSelection } from "@/app/lib/hooks/useTableSelection";
 import TableActionDeleteAllSelected from "@/app/ui/components/buttons/button-delete-all";
 import Filters from "@/app/ui/components/tables/table-filters";
@@ -25,14 +29,7 @@ import { formatDateToDDMMYYYY } from "@/app/lib/utils";
 
 const ModalComponent = modalComponents.userForm;
 
-const customHeaders = [
-  { id: 0, label: "Nombre" },
-  { id: 1, label: "Apellidos" },
-  { id: 2, label: "Correo" },
-  { id: 3, label: "Rol" },
-  { id: 4, label: "Estado" },
-  { id: 5, label: "Registro" },
-];
+const customHeaders = TABLE_HEADERS.users;
 
 export default function UserTable({
   data,

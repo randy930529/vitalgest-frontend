@@ -4,6 +4,9 @@ import { PencilSquareIcon, PhotoIcon } from "@heroicons/react/24/outline";
 import Filters from "@/app/ui/components/tables/table-filters";
 import ModalTrigger from "@/app/ui/components/buttons/button-modal";
 import TablePagination from "@/app/ui/components/pagination";
+import { PAGINATION_ITEMS } from "@/app/lib/config/constants";
+
+const { ITEMS_PER_PAGE } = PAGINATION_ITEMS;
 
 export function SkeletonLine({ className }: { className?: string }) {
   return (
@@ -27,41 +30,75 @@ export function SkeletonBlock({ className }: { className?: string }) {
   );
 }
 
-export function TableSkeletonBase({
-  children,
-}: {
+interface TableSkeletonProps {
+  rowCount?: number;
+  customHeaders: readonly { readonly id: number; readonly label: string }[];
+  showSelection?: boolean;
+  showActions?: boolean;
   children?: React.ReactNode;
-}) {
+}
+
+export function TableSkeletonBase({
+  rowCount = ITEMS_PER_PAGE,
+  customHeaders,
+  showSelection = true,
+  showActions = true,
+  children,
+}: TableSkeletonProps) {
   return (
     <div className="relative mt-7 overflow-hidden rounded-[26px] border border-white/80 bg-white/90 shadow-[0_25px_60px_-40px_rgba(15,23,42,0.35)] backdrop-blur-sm">
       {children}
+      {showSelection && <SkeletonLine className="h-4 w-1/3 mx-4 my-2" />}
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm text-slate-500">
-          <thead className="bg-slate-100/80 text-xs uppercase text-slate-600">
+          <thead className="bg-slate-100/80 text-xs uppercase tracking-[0.08em] text-slate-600">
             <tr>
-              <th scope="col" className="px-6 py-3">
-                <SkeletonLine className="h-4" />
-              </th>
-              <th scope="col" className="px-6 py-3">
-                <SkeletonLine className="h-4" />
-              </th>
-              <th scope="col" className="px-6 py-3">
-                <SkeletonLine className="h-4" />
-              </th>
+              {showSelection && (
+                <th scope="col" className="px-4 py-3">
+                  <SkeletonLine className="h-4 w-4 rounded-none" />
+                </th>
+              )}
+              {customHeaders?.map(({ id, label }) => (
+                <th key={id} scope="col" className="px-6 py-3">
+                  {label}
+                </th>
+              ))}
+              {showActions && (
+                <th scope="col" className="px-4 py-3 text-right">
+                  Acciones
+                </th>
+              )}
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td className="px-6 py-4">
-                <SkeletonLine className="h-4" />
-              </td>
-              <td className="px-6 py-4">
-                <SkeletonLine className="h-4" />
-              </td>
-              <td className="px-6 py-4">
-                <SkeletonLine className="h-4" />
-              </td>
-            </tr>
+            {Array.from({ length: rowCount }).map((_, rowIndex) => (
+              <tr key={"row-" + rowIndex}>
+                {showSelection && (
+                  <td scope="col" className="px-4 py-3">
+                    <SkeletonLine className="h-4 w-4 rounded-none" />
+                  </td>
+                )}
+                {customHeaders?.map((_, colIndex) => (
+                  <td
+                    key={`col-${rowIndex}-${colIndex}`}
+                    scope="row"
+                    className="px-6 py-3"
+                  >
+                    <SkeletonLine className="h-4" />
+                  </td>
+                ))}
+                {showActions && (
+                  <td
+                    key={`col-${rowIndex}-actions`}
+                    scope="row"
+                    className="inline-flex w-full px-4 py-3.5 justify-end gap-2"
+                  >
+                    <SkeletonLine className="h-8 w-8 rounded-lg" />
+                    <SkeletonLine className="h-8 w-8 rounded-lg" />
+                  </td>
+                )}
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
@@ -72,13 +109,17 @@ export function TableSkeletonBase({
 
 export function TableSkeleton({
   title,
+  rowCount,
+  customHeaders,
   modelContent,
 }: {
   title: string;
+  rowCount?: number;
+  customHeaders: readonly { readonly id: number; readonly label: string }[];
   modelContent: React.ReactElement<{ onClose: () => void }>;
 }) {
   return (
-    <TableSkeletonBase>
+    <TableSkeletonBase rowCount={rowCount} customHeaders={customHeaders}>
       <Filters>
         <ModalTrigger title={title} modelContent={modelContent} />
       </Filters>

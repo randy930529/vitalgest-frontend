@@ -8,7 +8,7 @@ import OrderDetailsTable from "@/app/ui/dashboard/orders/order-details-table";
 import { ButtonFallback } from "@/app/ui/components/buttons/button-fallback";
 import { getSession } from "@/app/lib/dal";
 import { redirect } from "next/navigation";
-import { ROLE_MANAGER } from "@/app/lib/config/constants";
+import { ROLE_MANAGER, TABLE_HEADERS } from "@/app/lib/config/constants";
 
 export const metadata: Metadata = {
   title: "Detalles del pedido",
@@ -53,7 +53,11 @@ export default async function OrderDetailsPage(props: {
 
 function OrderDetailsSkeleton() {
   return (
-    <TableSkeletonBase>
+    <TableSkeletonBase
+      customHeaders={TABLE_HEADERS.orderDetails}
+      showSelection={false}
+      showActions={false}
+    >
       <div className="flex flex-col gap-3 p-5 border-b border-slate-200/80 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">

@@ -8,7 +8,11 @@ import {
   QuestionSubcategoryType,
   PaginatedResult,
 } from "@/app/lib/definitions";
-import { STYLES, CHECKLIST_RESPONSE_TYPES } from "@/app/lib/config/constants";
+import {
+  STYLES,
+  CHECKLIST_RESPONSE_TYPES,
+  TABLE_HEADERS,
+} from "@/app/lib/config/constants";
 import { useTableSelection } from "@/app/lib/hooks/useTableSelection";
 import { modalComponents } from "@/app/lib/config/modalConfig";
 import { deleteQuestion } from "@/app/lib/actions/question";
@@ -24,12 +28,7 @@ import EmptyTableRow from "@/app/ui/components/tables/empty-table-row";
 import TableCheckbox from "@/app/ui/components/tables/table-checkbox";
 
 const ModalComponent = modalComponents.questionForm;
-const customHeaders = [
-  { id: 0, label: "Pregunta" },
-  { id: 1, label: "Categoría" },
-  { id: 2, label: "Subcategoría" },
-  { id: 3, label: "Tipo de Respuesta" },
-];
+const customHeaders = TABLE_HEADERS.questions;
 
 export default function QuestionTable({
   data,

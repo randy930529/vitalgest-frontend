@@ -13,10 +13,13 @@ import {
   TableSkeleton,
 } from "@/app/ui/components/skeletons";
 import { WrapperTable } from "@/app/ui/components/wrappers";
+import { TABLE_HEADERS } from "@/app/lib/config/constants";
 
 export const metadata: Metadata = {
   title: "Gestión de Guardias",
 };
+
+const customHeaders = TABLE_HEADERS.guards;
 
 export default async function GuardsPage({
   searchParams,
@@ -48,6 +51,7 @@ export default async function GuardsPage({
         fallback={
           <TableSkeleton
             title="Crear Guardia"
+            customHeaders={customHeaders}
             modelContent={<GuardFormSkeleton />}
           />
         }

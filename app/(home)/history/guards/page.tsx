@@ -20,10 +20,13 @@ import GuardsTable from "@/app/ui/dashboard/guards/guards-table";
 import { TableSkeletonBase } from "@/app/ui/components/skeletons";
 import { WrapperTable } from "@/app/ui/components/wrappers";
 import Filters from "@/app/ui/components/tables/table-filters";
+import { TABLE_HEADERS } from "@/app/lib/config/constants";
 
 export const metadata: Metadata = {
   title: "Historial de Guardias",
 };
+
+const customHeaders = TABLE_HEADERS.guards;
 
 export default async function GuardsPage({
   searchParams,
@@ -79,7 +82,10 @@ export default async function GuardsPage({
       />
       <Suspense
         fallback={
-          <TableSkeletonBase>
+          <TableSkeletonBase
+            customHeaders={customHeaders}
+            showSelection={false}
+          >
             <Filters></Filters>
           </TableSkeletonBase>
         }

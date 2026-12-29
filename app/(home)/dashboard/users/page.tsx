@@ -9,10 +9,13 @@ import { TableSkeleton } from "@/app/ui/components/skeletons";
 import UserTable from "@/app/ui/dashboard/users/user-table";
 import { WrapperTable } from "@/app/ui/components/wrappers";
 import UserForm from "@/app/ui/dashboard/users/create/user-form";
+import { TABLE_HEADERS } from "@/app/lib/config/constants";
 
 export const metadata: Metadata = {
   title: "Gestión de Usuarios",
 };
+
+const customHeaders = TABLE_HEADERS.users;
 
 export default async function UserPage({
   searchParams,
@@ -40,7 +43,11 @@ export default async function UserPage({
       />
       <Suspense
         fallback={
-          <TableSkeleton title="Crear Usuario" modelContent={<UserForm />} />
+          <TableSkeleton
+            title="Crear Usuario"
+            customHeaders={customHeaders}
+            modelContent={<UserForm />}
+          />
         }
       >
         <WrapperTable

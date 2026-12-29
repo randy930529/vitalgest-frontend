@@ -28,7 +28,7 @@ export default function NavLinks({ isAdmin }: { isAdmin: boolean }) {
                 key={sublink.name}
                 className="animate-submenu-enter w-full motion-reduce:animate-none"
                 style={{
-                  animationDelay: `${index * 55}ms`,
+                  animationDelay: `${index * 200}ms`,
                   animationFillMode: "both",
                 }}
               >

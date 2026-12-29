@@ -16,17 +16,11 @@ import EmptyTableRow from "@/app/ui/components/tables/empty-table-row";
 import Filters from "@/app/ui/components/tables/table-filters";
 import ModalTrigger from "@/app/ui/components/buttons/button-modal";
 import { Button } from "@/app/ui/components/buttons/button";
+import { TABLE_HEADERS } from "@/app/lib/config/constants";
 
 const ModalComponent = modalComponents.logsFiltersForm;
 
-const customHeaders = [
-  { id: 0, label: "Fecha" },
-  { id: 1, label: "Usuario" },
-  { id: 2, label: "Entidad" },
-  { id: 3, label: "Acción" },
-  { id: 4, label: "Descripción" },
-  { id: 5, label: "Afectado" },
-];
+const customHeaders = TABLE_HEADERS.logs;
 
 export default function LogsTable({
   data,

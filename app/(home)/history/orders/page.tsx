@@ -10,11 +10,14 @@ import { WrapperTable } from "@/app/ui/components/wrappers";
 import OrdersTable from "@/app/ui/dashboard/orders/orders-table";
 import { TableSkeletonBase } from "@/app/ui/components/skeletons";
 import Filters from "@/app/ui/components/tables/table-filters";
+import { TABLE_HEADERS } from "@/app/lib/config/constants";
 import { QueryParamsType } from "@/app/lib/definitions";
 
 export const metadata: Metadata = {
   title: "Pedidos a Farmacia",
 };
+
+const customHeaders = TABLE_HEADERS.orders;
 
 export default async function OrdersPage({
   searchParams,
@@ -46,7 +49,10 @@ export default async function OrdersPage({
       />
       <Suspense
         fallback={
-          <TableSkeletonBase>
+          <TableSkeletonBase
+            customHeaders={customHeaders}
+            showSelection={false}
+          >
             <Filters />
           </TableSkeletonBase>
         }

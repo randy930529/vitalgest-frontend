@@ -8,10 +8,14 @@ import { TableSkeletonBase } from "@/app/ui/components/skeletons";
 import LogsTable from "@/app/ui/dashboard/logs/logs-table";
 import { WrapperTable } from "@/app/ui/components/wrappers";
 import Breadcrumbs from "@/app/ui/components/breadcrumbs";
+import Filters from "@/app/ui/components/tables/table-filters";
+import { TABLE_HEADERS } from "@/app/lib/config/constants";
 
 export const metadata: Metadata = {
   title: "Historial de Logs",
 };
+
+const customHeaders = TABLE_HEADERS.logs;
 
 type LogsSearchParams = QueryParamsType & {
   entity?: string;
@@ -67,7 +71,18 @@ export default async function LogsPage({
         ]}
       />
 
-      <Suspense fallback={<TableSkeletonBase />}>
+      <Suspense
+        fallback={
+          <TableSkeletonBase
+            customHeaders={customHeaders}
+            rowCount={1}
+            showSelection={false}
+            showActions={false}
+          >
+            <Filters></Filters>
+          </TableSkeletonBase>
+        }
+      >
         <WrapperTable
           fetchData={fetchLogsAndFilters}
           WrappedComponent={LogsTable}
