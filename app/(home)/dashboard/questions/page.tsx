@@ -12,6 +12,7 @@ import {
 import QuestionTable from "@/app/ui/dashboard/questions/question-table";
 import { getPaginationParams } from "@/app/lib/utils";
 import { QueryParamsType } from "@/app/lib/definitions";
+import { TABLE_HEADERS } from "@/app/lib/config/constants";
 
 export const metadata: Metadata = {
   title: "Gestión de Preguntas",
@@ -21,6 +22,8 @@ type QuestionSearchParams = QueryParamsType & {
   categoryId?: string;
   subcategoryId?: string;
 };
+
+const customHeaders = TABLE_HEADERS.questions;
 
 export default async function QuestionPage({
   searchParams,
@@ -61,6 +64,7 @@ export default async function QuestionPage({
         fallback={
           <TableSkeleton
             title="Crear Pregunta"
+            customHeaders={customHeaders}
             modelContent={<QuestionForm categories={[]} subcategories={[]} />}
           />
         }

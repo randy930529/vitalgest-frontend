@@ -15,13 +15,9 @@ import TableActions from "@/app/ui/components/tables/tabla-actions";
 import EmptyTableRow from "@/app/ui/components/tables/empty-table-row";
 import { ButtonFallback } from "@/app/ui/components/buttons/button-fallback";
 import { CountBadge } from "@/app/ui/components/badges";
+import { TABLE_HEADERS } from "@/app/lib/config/constants";
 
-const customHeaders = [
-  { id: 0, label: "Insumo" },
-  { id: 1, label: "Especificación" },
-  { id: 2, label: "Reportado" },
-  { id: 3, label: "Pedido" },
-];
+const customHeaders = TABLE_HEADERS.orderDetails;
 
 const ModalComponent = modalComponents.orderEditForm;
 

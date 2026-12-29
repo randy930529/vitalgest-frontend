@@ -8,10 +8,13 @@ import OrdersTable from "@/app/ui/dashboard/orders/orders-table";
 import { TableSkeletonBase } from "@/app/ui/components/skeletons";
 import Filters from "@/app/ui/components/tables/table-filters";
 import { QueryParamsType } from "@/app/lib/definitions";
+import { TABLE_HEADERS } from "@/app/lib/config/constants";
 
 export const metadata: Metadata = {
   title: "Pedidos a Farmacia",
 };
+
+const customHeaders = TABLE_HEADERS.orders;
 
 export default async function OrdersPage({
   searchParams,
@@ -35,7 +38,7 @@ export default async function OrdersPage({
       />
       <Suspense
         fallback={
-          <TableSkeletonBase>
+          <TableSkeletonBase customHeaders={customHeaders}>
             <Filters />
           </TableSkeletonBase>
         }

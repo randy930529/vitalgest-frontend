@@ -4,7 +4,7 @@ import {
   ChecklistSuppliesType,
   PaginatedResult,
 } from "@/app/lib/definitions";
-import { STYLES } from "@/app/lib/config/constants";
+import { STYLES, TABLE_HEADERS } from "@/app/lib/config/constants";
 import { formatDateToDDMMYYYY } from "@/app/lib/utils";
 import TableActions from "@/app/ui/components/tables/tabla-actions";
 import TableActionEdit from "@/app/ui/components/buttons/botton-edit";
@@ -13,12 +13,7 @@ import EmptyTableRow from "@/app/ui/components/tables/empty-table-row";
 import TablePagination from "@/app/ui/components/pagination";
 import { Badge } from "@/app/ui/components/badges";
 
-const customHeaders = [
-  { id: 1, label: "Ambulancia" },
-  { id: 2, label: "Fecha" },
-  { id: 3, label: "Estado" },
-  { id: 4, label: "Notas" },
-];
+const customHeaders = TABLE_HEADERS.checklists;
 
 export default function ChecklistHistoryTable({
   data,

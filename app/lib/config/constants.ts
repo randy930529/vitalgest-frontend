@@ -282,6 +282,82 @@ export const FILE_UPLOAD = {
   },
 } as const;
 
+export const TABLE_HEADERS = {
+  users: [
+    { id: 0, label: "Nombre" },
+    { id: 1, label: "Apellidos" },
+    { id: 2, label: "Correo" },
+    { id: 3, label: "Rol" },
+    { id: 4, label: "Estado" },
+    { id: 5, label: "Registro" },
+  ],
+  ambulances: [
+    { id: 0, label: "Numero" },
+    { id: 1, label: "Marca" },
+    { id: 2, label: "Modelo" },
+    { id: 3, label: "Delegación" },
+  ],
+  delegations: [
+    { id: 0, label: "Estado" },
+    { id: 1, label: "Municipio" },
+    { id: 2, label: "Fecha de Registro" },
+  ],
+  guards: [
+    { id: 0, label: "Jefe de Guardia" },
+    { id: 1, label: "Fecha" },
+    { id: 2, label: "Ambulancias" },
+    { id: 3, label: "Estado" },
+  ],
+  questions: [
+    { id: 0, label: "Pregunta" },
+    { id: 1, label: "Categoría" },
+    { id: 2, label: "Subcategoría" },
+    { id: 3, label: "Tipo de Respuesta" },
+  ],
+  orders: [
+    { id: 0, label: "Fecha" },
+    { id: 1, label: "Ambulancia" },
+    { id: 2, label: "Estado" },
+    { id: 3, label: "Notas" },
+  ],
+  orderDetails: [
+    { id: 0, label: "Insumo" },
+    { id: 1, label: "Especificación" },
+    { id: 2, label: "Reportado" },
+    { id: 3, label: "Pedido" },
+  ],
+  logs: [
+    { id: 0, label: "Fecha" },
+    { id: 1, label: "Usuario" },
+    { id: 2, label: "Entidad" },
+    { id: 3, label: "Acción" },
+    { id: 4, label: "Descripción" },
+    { id: 5, label: "Afectado" },
+  ],
+  ambulanceSupplies: [
+    { id: 0, label: "Categoría" },
+    { id: 1, label: "Especificación" },
+    { id: 2, label: "Área" },
+    { id: 3, label: "Fecha de Caducidad" },
+    { id: 4, label: "Cantidad" },
+    { id: 5, label: "Cantidad Mínima" },
+    { id: 6, label: "Fecha de entrada" },
+  ],
+  pharmacySupplies: [
+    { id: 0, label: "Categoría" },
+    { id: 1, label: "Especificación" },
+    { id: 2, label: "Fecha de Caducidad" },
+    { id: 3, label: "Cantidad" },
+    { id: 4, label: "Fecha de entrada" },
+  ],
+  checklists: [
+    { id: 0, label: "Ambulancia" },
+    { id: 1, label: "Fecha" },
+    { id: 2, label: "Estado" },
+    { id: 3, label: "Notas" },
+  ],
+} as const;
+
 export const STYLES = {
   inputFocus: "focus:border-rose-300 focus:ring-4 focus:ring-rose-100",
   boxShadow: "shadow-[0_20px_45px_-30px_rgba(244,63,94,0.45)]",

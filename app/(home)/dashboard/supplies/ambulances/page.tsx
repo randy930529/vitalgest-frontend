@@ -16,10 +16,13 @@ import { TableSkeleton } from "@/app/ui/components/skeletons";
 import { WrapperTable } from "@/app/ui/components/wrappers";
 import SupplyForm from "@/app/ui/dashboard/supplies/ambulances/create/supply-form";
 import AmbulanceSuppliesTable from "@/app/ui/dashboard/supplies/ambulances/supplies-table";
+import { TABLE_HEADERS } from "@/app/lib/config/constants";
 
 export const metadata: Metadata = {
   title: "Gestión de Insumos en Ambulancias",
 };
+
+const customHeaders = TABLE_HEADERS.ambulanceSupplies;
 
 type AmbulancesSuppliesSearchParams = QueryParamsType & {
   ambulance: string;
@@ -68,6 +71,8 @@ export default async function AmbulancesSuppliesPage({
         fallback={
           <TableSkeleton
             title="Crear Ambulancia"
+            customHeaders={customHeaders}
+            rowCount={1}
             modelContent={
               <SupplyForm ambulances={[]} areas={[]} suppliesPharmacy={[]} />
             }

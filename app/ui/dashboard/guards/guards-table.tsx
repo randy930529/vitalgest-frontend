@@ -28,14 +28,10 @@ import { TableActionDetail } from "@/app/ui/dashboard/guards/botton-guard-detail
 import EmptyTableRow from "@/app/ui/components/tables/empty-table-row";
 import TableCheckbox from "@/app/ui/components/tables/table-checkbox";
 import InitGuardTrigger from "@/app/ui/components/guard/init-guard-trigger";
+import { TABLE_HEADERS } from "@/app/lib/config/constants";
 
 const ModalComponent = modalComponents.guardForm;
-const customHeaders = [
-  { id: 0, label: "Jefe de Guardia" },
-  { id: 1, label: "Fecha" },
-  { id: 2, label: "Ambulancias" },
-  { id: 3, label: "Estado" },
-];
+const customHeaders = TABLE_HEADERS.guards;
 
 export default function GuardsTable({
   data,

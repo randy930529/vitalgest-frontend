@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { fetchOrderById } from "@/app/lib/data/orders";
-import { ROLE_MANAGER } from "@/app/lib/config/constants";
+import { ROLE_MANAGER, TABLE_HEADERS } from "@/app/lib/config/constants";
 import { getSession } from "@/app/lib/dal";
 import Breadcrumbs from "@/app/ui/components/breadcrumbs";
 import { TableSkeletonBase } from "@/app/ui/components/skeletons";
@@ -53,7 +53,10 @@ export default async function OrderDetailsPage(props: {
 
 function OrderDetailsSkeleton() {
   return (
-    <TableSkeletonBase>
+    <TableSkeletonBase
+      customHeaders={TABLE_HEADERS.orderDetails}
+      showSelection={false}
+    >
       <div className="flex flex-col gap-3 p-5 border-b border-slate-200/80 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">

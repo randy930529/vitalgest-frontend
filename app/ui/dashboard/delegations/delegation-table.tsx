@@ -10,7 +10,7 @@ import {
 import { useTableSelection } from "@/app/lib/hooks/useTableSelection";
 import { modalComponents } from "@/app/lib/config/modalConfig";
 import { formatDateToDDMMYYYY } from "@/app/lib/utils";
-import { STYLES } from "@/app/lib/config/constants";
+import { STYLES, TABLE_HEADERS } from "@/app/lib/config/constants";
 import { deleteDelegation } from "@/app/lib/actions/delegation";
 import ModalTrigger from "@/app/ui/components/buttons/button-modal";
 import TableActions from "@/app/ui/components/tables/tabla-actions";
@@ -24,11 +24,7 @@ import EmptyTableRow from "@/app/ui/components/tables/empty-table-row";
 import TableCheckbox from "@/app/ui/components/tables/table-checkbox";
 
 const ModalComponent = modalComponents.delegationForm;
-const customHeaders = [
-  { id: 0, label: "Estado" },
-  { id: 1, label: "Municipio" },
-  { id: 3, label: "Fecha de Registro" },
-];
+const customHeaders = TABLE_HEADERS.delegations;
 
 export default function DelegationTable({
   data,

@@ -10,7 +10,7 @@ import {
 import { useTableSelection } from "@/app/lib/hooks/useTableSelection";
 import { modalComponents } from "@/app/lib/config/modalConfig";
 import { deleteAmbulance } from "@/app/lib/actions/ambulance";
-import { STYLES } from "@/app/lib/config/constants";
+import { STYLES, TABLE_HEADERS } from "@/app/lib/config/constants";
 import ModalTrigger from "@/app/ui/components/buttons/button-modal";
 import Filters from "@/app/ui/components/tables/table-filters";
 import TablePagination from "@/app/ui/components/pagination";
@@ -23,12 +23,7 @@ import EmptyTableRow from "@/app/ui/components/tables/empty-table-row";
 import TableCheckbox from "@/app/ui/components/tables/table-checkbox";
 
 const ModalComponent = modalComponents.ambulanceForm;
-const customHeaders = [
-  { id: 0, label: "Numero" },
-  { id: 1, label: "Marca" },
-  { id: 2, label: "Modelo" },
-  { id: 3, label: "Delegación" },
-];
+const customHeaders = TABLE_HEADERS.ambulances;
 
 export default function AmbulanceTable({
   data,

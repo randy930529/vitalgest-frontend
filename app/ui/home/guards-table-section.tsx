@@ -7,15 +7,10 @@ import {
 import { ShiftType, UserType } from "@/app/lib/definitions";
 import { fetchLastGuardsByUserId } from "@/app/lib/data/guards";
 import { formatDateToDDMMYYYY } from "@/app/lib/utils";
-import { STYLES } from "@/app/lib/config/constants";
+import { STYLES, TABLE_HEADERS } from "@/app/lib/config/constants";
 import { GuardStateShow } from "@/app/ui/dashboard/guards/guards-table";
 
-const customHeaders = [
-  { id: 0, label: "Jefe de Guardia" },
-  { id: 1, label: "Fecha" },
-  { id: 2, label: "Ambulancias" },
-  { id: 3, label: "Estado" },
-];
+const customHeaders = TABLE_HEADERS.guards;
 
 export default async function LastGuardsTableSection({
   user,
