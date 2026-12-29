@@ -292,7 +292,7 @@ export const STYLES = {
     "bg-slate-100/80 text-xs uppercase tracking-[0.08em] text-slate-600",
   rowTable: "border-b border-slate-200 transition-colors hover:bg-slate-50/70",
   buttonTableAction:
-    "mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg border",
+    "inline-flex h-8 w-8 items-center justify-center rounded-lg border",
 } as const;
 
 export const CHECKLIST_RESPONSE_TYPES = {
